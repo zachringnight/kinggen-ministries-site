@@ -43,8 +43,6 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-brand-primary/54 via-brand-primary/66 to-brand-primary/80" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(123,163,144,0.12)_0%,transparent_62%)] pointer-events-none" />
 
-        <h1 className="sr-only">KingGen Ministries</h1>
-
         <div className="relative z-10 container mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
           <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
             <div className="mb-2 sm:mb-3 flex justify-center">
@@ -54,9 +52,9 @@ export default function Home() {
             <p className="text-[11px] sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
               {homeContent.hero.eyebrow}
             </p>
-            <p className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
+            <h1 className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
               {referralsOpen ? homeContent.hero.headline : "Free Gospel-centered counseling for women."}
-            </p>
+            </h1>
             <p className="text-sm sm:text-base md:text-lg text-white/95 mt-3 sm:mt-4 max-w-3xl leading-relaxed text-balance">
               {referralsOpen ? homeContent.hero.subheadline : siteConfig.serviceAvailability.notice}
             </p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { MenuIcon, XIcon, HeartIcon, ChevronDownIcon, ExternalLinkIcon } from "./Icons";
+import { MenuIcon, XIcon, HeartIcon, ExternalLinkIcon } from "./Icons";
 import Button from "./Button";
 import { BrandMark } from "./Logo";
 import { primaryNavLinks, secondaryNavLinks } from "../config/site";
@@ -28,7 +28,6 @@ export default function Header({
   secondaryLinks = defaultSecondaryLinks,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -38,14 +37,6 @@ export default function Header({
   const isActiveLink = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
-  const closeResourcesMenu = () => {
-    const resourcesDetails = document.getElementById("desktop-resources-menu") as HTMLDetailsElement | null;
-    if (resourcesDetails) {
-      resourcesDetails.open = false;
-    }
-    setResourcesOpen(false);
   };
 
   useEffect(() => {
@@ -127,8 +118,6 @@ export default function Header({
     };
   }, [mobileMenuOpen]);
 
-  const secondaryActive = secondaryLinks.some((item) => !item.external && isActiveLink(item.href));
-
   return (
     <>
       <header
@@ -143,9 +132,8 @@ export default function Header({
           <div className="flex items-center h-12 md:h-14 gap-4">
             <Link
               href="/"
-              className="flex items-center gap-2.5 flex-shrink-0 pr-1"
+              className="flex min-h-11 items-center gap-2.5 flex-shrink-0 pr-1"
               aria-label="KingGen Ministries Home"
-              onClick={closeResourcesMenu}
             >
               <BrandMark theme="light" size={30} className="shrink-0" />
               <span className="text-brand-primary font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap">
@@ -166,85 +154,43 @@ export default function Header({
                         ? "text-brand-primary bg-white/88 border-brand-light/85"
                         : "text-brand-primary/85 hover:text-brand-primary hover:bg-white/70 hover:border-brand-light/60"
                     }`}
-                    onClick={closeResourcesMenu}
                   >
                     {item.label}
                   </Link>
                 );
               })}
 
-              <details
-                id="desktop-resources-menu"
-                className="relative"
-                onToggle={(event) => {
-                  setResourcesOpen((event.currentTarget as HTMLDetailsElement).open);
-                }}
-              >
-                <summary
-                  className={`list-none px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg border border-transparent cursor-pointer flex items-center gap-1 ${
-                    secondaryActive
-                      ? "text-brand-primary bg-white/88 border-brand-light/85"
-                      : "text-brand-primary/85 hover:text-brand-primary hover:bg-white/70 hover:border-brand-light/60"
-                  }`}
-                  aria-expanded={resourcesOpen}
-                >
-                  Resources
-                  <ChevronDownIcon className={`w-4 h-4 transition-transform ${resourcesOpen ? "rotate-180" : ""}`} />
-                </summary>
-                <div
-                  className="absolute left-0 top-full mt-2 w-72 rounded-2xl border border-brand-light/85 bg-white shadow-lg p-2 z-[9999]"
-                  style={{
-                    backgroundImage: "url('/brand/curated/bg/light-watermark-wide.png')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center right",
-                  }}
-                >
-                  <div className="rounded-xl bg-white/90 backdrop-blur-sm p-1">
-                    {secondaryLinks.map((item) => {
-                      const active = !item.external && isActiveLink(item.href);
-                      const className = `block rounded-xl px-3 py-2 transition-colors ${
-                        active
-                          ? "bg-brand-soft text-brand-primary"
-                          : "text-brand-primary/85 hover:bg-brand-soft/70 hover:text-brand-primary"
-                      }`;
-                      const content = (
-                        <>
-                          <span className="flex items-center gap-1.5 text-sm font-medium">
-                            {item.label}
-                            {item.external && <ExternalLinkIcon className="w-3.5 h-3.5" />}
-                          </span>
-                          {item.description && (
-                            <span className="block text-xs text-text-muted mt-0.5">{item.description}</span>
-                          )}
-                        </>
-                      );
+              {secondaryLinks.map((item) => {
+                const active = !item.external && isActiveLink(item.href);
+                const className = `px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg border border-transparent ${
+                  active
+                    ? "text-brand-primary bg-white/88 border-brand-light/85"
+                    : "text-brand-primary/85 hover:text-brand-primary hover:bg-white/70 hover:border-brand-light/60"
+                }`;
 
-                      return item.external ? (
-                        <a
-                          key={item.href}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={className}
-                          onClick={closeResourcesMenu}
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          aria-current={active ? "page" : undefined}
-                          className={className}
-                          onClick={closeResourcesMenu}
-                        >
-                          {content}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </details>
+                return item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${className} inline-flex items-center gap-1.5`}
+                  >
+                    {item.label}
+                    <ExternalLinkIcon className="w-3.5 h-3.5" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={className}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="hidden lg:block flex-shrink-0">
@@ -254,13 +200,13 @@ export default function Header({
             </div>
 
             <div className="flex items-center gap-2 lg:hidden ml-auto">
-              <Button href="/donate" variant="primary" size="sm" className="text-xs px-3 py-1.5">
+              <Button href="/donate" variant="primary" size="sm" className="text-xs px-4 min-h-11">
                 Donate
               </Button>
               <button
                 ref={mobileMenuButtonRef}
                 type="button"
-                className={`p-2 rounded-lg bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary transition-colors ${
+                className={`p-2.5 rounded-lg bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary transition-colors ${
                   mobileMenuOpen ? "invisible pointer-events-none" : ""
                 }`}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -303,7 +249,7 @@ export default function Header({
               <div className="flex justify-end mb-2">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-lg p-2 text-brand-primary transition-colors hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center rounded-lg p-3 text-brand-primary transition-colors hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
                 >

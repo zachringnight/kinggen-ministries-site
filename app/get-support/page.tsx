@@ -37,6 +37,27 @@ export default function GetSupport() {
         ariaLabel="Information for Clients"
       />
 
+      <div className="bg-white border-b border-brand-light/80">
+        <div className="container mx-auto px-4 py-3">
+          <p className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-base text-text-primary">
+            <span>
+              <strong className="mr-1">In crisis?</strong> Call or text 988, the Suicide &amp; Crisis Lifeline.
+            </span>
+            <span className="inline-flex gap-2">
+              {getSupportContent.crisis.actions.map((action) => (
+                <a
+                  key={action.href}
+                  href={action.href}
+                  className="inline-flex min-h-11 items-center rounded-full border border-brand-primary/30 px-4 font-semibold text-brand-primary hover:bg-brand-soft transition-colors"
+                >
+                  {action.label}
+                </a>
+              ))}
+            </span>
+          </p>
+        </div>
+      </div>
+
       {!siteConfig.serviceAvailability.acceptingExternalReferrals && (
         <Section variant="art-cream" padding="lg">
           <FadeIn>
