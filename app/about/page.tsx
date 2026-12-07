@@ -20,7 +20,7 @@ export default function AboutPage() {
         subtitle={
           siteConfig.serviceAvailability.acceptingExternalReferrals
             ? aboutContent.hero.subtitle
-            : "A Gospel-centered counseling ministry currently serving women in the Venture Church community."
+            : "A Gospel-centered counseling ministry serving women referred through participating churches and ministries."
         }
         background="about"
         ariaLabel="About KingGen Ministries"
@@ -77,7 +77,7 @@ export default function AboutPage() {
             <h2 className="text-2xl md:text-3xl font-bold font-heading text-text-primary mb-4">
               {siteConfig.serviceAvailability.acceptingExternalReferrals
                 ? aboutContent.referrers.title
-                : "Service Availability"}
+                : siteConfig.serviceAvailability.referralPolicy.title}
             </h2>
             <p className="text-lg text-text-secondary mb-8">
               {siteConfig.serviceAvailability.acceptingExternalReferrals

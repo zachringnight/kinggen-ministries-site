@@ -28,13 +28,11 @@ export default function ForGrantWriters() {
       label: "Service Area",
       value: siteConfig.serviceAvailability.acceptingExternalReferrals
         ? "North Texas and surrounding regions"
-        : "Venture Church community in Keller, TX",
+        : "Women referred through participating churches and ministries",
     },
     { label: "Founded", value: "2023" },
   ];
-  const missionStatementPoints = siteConfig.serviceAvailability.acceptingExternalReferrals
-    ? forGrantWritersContent.missionStatement.points
-    : forGrantWritersContent.missionStatement.points.filter((point) => !point.toLowerCase().includes("referral"));
+  const missionStatementPoints = forGrantWritersContent.missionStatement.points;
 
   return (
     <>

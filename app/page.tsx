@@ -57,7 +57,7 @@ export default function Home() {
             <p className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
               {referralsOpen
                 ? homeContent.hero.headline
-                : "Free Gospel-centered counseling for women in the Venture Church community."}
+                : "Free Gospel-centered counseling for women, offered by referral."}
             </p>
             <p className="text-sm sm:text-base md:text-lg text-white/95 mt-3 sm:mt-4 max-w-3xl leading-relaxed text-balance">
               {referralsOpen ? homeContent.hero.subheadline : siteConfig.serviceAvailability.notice}
@@ -126,7 +126,7 @@ export default function Home() {
             subtitle={
               referralsOpen
                 ? homeContent.services.subtitle
-                : "Gospel-centered clinical pastoral counseling for women in the Venture Church community."
+                : "Gospel-centered clinical pastoral counseling for women referred through participating churches and ministries."
             }
           />
         </FadeIn>
@@ -169,7 +169,7 @@ export default function Home() {
             subtitle={
               referralsOpen
                 ? homeContent.impact.subtitle
-                : "Sustaining compassionate, Gospel-centered care in the community KingGen currently serves."
+                : "Sustaining compassionate, Gospel-centered care for the women KingGen serves."
             }
             light
           />
@@ -260,12 +260,12 @@ export default function Home() {
         <FadeIn>
           <div className="max-w-3xl mx-auto text-center brand-panel-dark rounded-3xl p-8 md:p-10 shadow-[0_28px_64px_-28px_rgba(0,0,0,0.65)]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4">
-              {referralsOpen ? homeContent.commitment.title : "Help sustain care in the Venture Church community"}
+              {referralsOpen ? homeContent.commitment.title : "Help sustain care for women in need"}
             </h2>
             <p className="text-base sm:text-lg text-white/95 mb-4 leading-relaxed">
               {referralsOpen
                 ? homeContent.commitment.body1
-                : "Your tax-deductible gift helps KingGen Ministries provide no-cost, Gospel-centered counseling to women in the Venture Church community."}
+                : "Your tax-deductible gift helps KingGen Ministries provide no-cost, Gospel-centered counseling to women referred through participating churches and ministries."}
             </p>
             <p className="text-white/95 mb-6">
               <strong>EIN:</strong> {siteConfig.ein}

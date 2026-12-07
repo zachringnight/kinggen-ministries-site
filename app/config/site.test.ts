@@ -35,20 +35,22 @@ describe("siteConfig", () => {
     expect(siteConfig.ein).toBe("33-3032264");
   });
 
-  it("ships the current Venture Church service boundary", () => {
+  it("ships the current service boundary and referral policy", () => {
     expect(siteConfig.serviceAvailability).toEqual({
       acceptingExternalReferrals: false,
-      notice: "Currently only serving the community of Venture Church in Keller, TX.",
-      memberGuidance:
-        "If you are part of the Venture Church community and would like counseling support, please connect with the church care team for next steps.",
-      memberNextStep: {
-        label: "Contact Venture Church",
-        href: "https://venturechurch.net/contact/",
-      },
+      notice:
+        "Services are available by referral through participating dioceses, churches, pastors, and ministry organizations.",
       currentCommunityDescription:
-        "KingGen Ministries currently provides no-cost, Gospel-centered counseling for women in the Venture Church community through a licensed clinical pastoral counselor.",
-      outsideCommunityGuidance:
-        "If you are outside the Venture Church community, KingGen Ministries is unable to offer counseling services at this time.",
+        "KingGen Ministries provides no-cost, Gospel-centered counseling through a licensed clinical pastoral counselor for women referred by participating dioceses, churches, pastors, and ministry organizations.",
+      referralPolicy: {
+        title: "Services & Referrals",
+        paragraphs: [
+          "Our services are available to individuals referred through participating dioceses, churches, pastors, and ministry organizations.",
+          "To ensure individuals receive appropriate support and are connected with the resources available to them, all appointments are arranged through an established referral process. Individuals seeking services must first be referred by their pastor, church leadership, or an affiliated ministry.",
+        ],
+        noteLabel: "Please Note:",
+        note: "We are unable to accept unsolicited requests for appointments or direct self-referrals. If you are interested in receiving services, please speak with your pastor or ministry representative about initiating a referral on your behalf.",
+      },
     });
   });
 

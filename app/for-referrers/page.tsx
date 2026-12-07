@@ -34,7 +34,7 @@ export default function ForReferrers() {
           subtitle="A current service update from KingGen Ministries."
           background="inner"
           ariaLabel="Service Availability"
-          eyebrow="Current Counseling Community"
+          eyebrow="Referral-Based Care"
         />
 
         <Section variant="art-cream" padding="lg">

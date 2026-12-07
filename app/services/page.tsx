@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     "Explore KingGen Ministries counseling services, including Gospel-centered support for anxiety, grief, trauma, relationships, and spiritual growth.",
 };
 
+const referralPolicy = siteConfig.serviceAvailability.referralPolicy;
+
 const serviceIcons = [HeartIcon, CrossIcon, ShieldIcon, UsersIcon, CheckCircleIcon, ArrowRightIcon];
 
 export default function ServicesPage() {
@@ -32,7 +34,7 @@ export default function ServicesPage() {
         subtitle={
           siteConfig.serviceAvailability.acceptingExternalReferrals
             ? servicesContent.hero.subtitle
-            : "Compassionate, Gospel-centered counseling at no cost for women in the Venture Church community."
+            : "Compassionate, Gospel-centered counseling at no cost for women referred through participating churches and ministries."
         }
         background="inner-logo"
         ariaLabel="Our Services"
@@ -81,13 +83,20 @@ export default function ServicesPage() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4">
               {siteConfig.serviceAvailability.acceptingExternalReferrals
                 ? servicesContent.cta.title
-                : "Service Availability"}
+                : referralPolicy.title}
             </h2>
-            <p className="text-base sm:text-lg text-white/95 mb-8">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? servicesContent.cta.subtitle
-                : siteConfig.serviceAvailability.notice}
-            </p>
+            {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
+              <p className="text-base sm:text-lg text-white/95 mb-8">{servicesContent.cta.subtitle}</p>
+            ) : (
+              <div className="mb-8 space-y-4 text-base sm:text-lg text-white/95 leading-relaxed">
+                {referralPolicy.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <p className="border-t border-white/25 pt-4">
+                  <strong className="text-white">{referralPolicy.noteLabel}</strong> {referralPolicy.note}
+                </p>
+              </div>
+            )}
             {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
               <Button
                 href="/for-referrers"
