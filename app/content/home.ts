@@ -8,11 +8,11 @@ export const homeContent: HomeContent = {
     subheadline:
       "Compassionate, confidential pastoral care offered at no cost. For referrals, donors, and ministry partners.",
     ctaPrimary: "How Referrals Work",
-    ctaSecondary: "Support the Mission",
+    ctaSecondary: "Support the mission",
     trustBadges: [
       "No-cost client services",
       "Licensed clinical pastoral counselor",
-      "Confidential & private",
+      "Confidential care",
       "501(c)(3) Nonprofit",
     ],
     heroMetrics: [
@@ -25,7 +25,7 @@ export const homeContent: HomeContent = {
   about: {
     title: "About our ministry",
     subtitle:
-      "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
+      "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)⁠(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
   },
   services: {
     title: "Our services",
@@ -53,15 +53,15 @@ export const homeContent: HomeContent = {
     subtitle: "Making a difference in women's lives through Gospel-centered care",
   },
   impactStats: [
-    { value: 100, suffix: "%", animate: true, label: "Free Services", description: "No cost to clients" },
+    { value: 100, suffix: "%", animate: true, label: "Free services", description: "No cost to clients" },
     {
       value: 501,
       staticValue: "501(c)(3)",
       animate: false,
-      label: "Nonprofit Status",
+      label: "Nonprofit status",
       description: "Tax-deductible gifts",
     },
-    { value: 15, suffix: "+", animate: true, label: "Years Experience", description: "Clinical pastoral care" },
+    { value: 15, suffix: "+", animate: true, label: "Years of experience", description: "Clinical pastoral care" },
     { value: 24, staticValue: "24/7", animate: false, label: "Confidential", description: "Private & secure" },
   ],
   values: {

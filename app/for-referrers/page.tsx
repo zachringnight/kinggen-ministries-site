@@ -186,7 +186,7 @@ export default function ForReferrers() {
             <p className="text-base sm:text-lg text-white/95 mb-8">{forReferrersContent.partnerCta.subtitle}</p>
             <div className="flex justify-center">
               <Button href="/donate" variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-                Support the Mission
+                Support the mission
               </Button>
             </div>
           </div>

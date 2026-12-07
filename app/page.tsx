@@ -103,7 +103,7 @@ export default function Home() {
           <div className="relative z-10 max-w-3xl mx-auto text-center">
             <SectionHeader title={homeContent.about.title} subtitle={homeContent.about.subtitle} className="mb-8" />
             <Button href="/about" variant="primary" icon={<ArrowRightIcon className="w-5 h-5" />} iconPosition="right">
-              Learn More
+              Read our story
             </Button>
           </div>
         </FadeIn>
@@ -146,7 +146,7 @@ export default function Home() {
               icon={<ArrowRightIcon className="w-5 h-5" />}
               iconPosition="right"
             >
-              View All Services
+              View all services
             </Button>
           </div>
         </FadeIn>
@@ -239,7 +239,7 @@ export default function Home() {
                 icon={<ArrowRightIcon className="w-5 h-5" />}
                 iconPosition="right"
               >
-                Learn More
+                See speaking topics
               </Button>
             </div>
           </FadeIn>
@@ -262,10 +262,10 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button href="/donate" variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-                Donate Now
+                Donate now
               </Button>
               <Button href="/for-grant-writers" variant="outline-white" size="lg">
-                Grant Information
+                Grant information
               </Button>
             </div>
           </div>

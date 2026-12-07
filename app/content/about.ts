@@ -7,17 +7,17 @@ export const aboutContent: AboutContent = {
   },
   mission: {
     title: "Mission",
-    body: "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
+    body: "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)⁠(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
   },
   approach: {
     title: "Our heart and approach",
     body: "We believe the Gospel brings hope, truth, and healing. Counseling is a place to bring what feels heavy into the light, to be met with compassion, and to take wise steps forward.",
     expectationsLabel: "You can expect:",
     expectations: [
-      "kindness and respect",
-      "a steady pace and clear next steps",
-      "faith-rooted care grounded in Scripture",
-      "practical guidance for everyday life",
+      "Kindness and respect",
+      "A steady pace and clear next steps",
+      "Faith-rooted care grounded in Scripture",
+      "Practical guidance for everyday life",
     ],
   },
   referrers: {

@@ -22,7 +22,7 @@ export const donateContent: DonateContent = {
       body: "Give securely through PayPal. One-time or recurring gifts welcome.",
     },
     mail: {
-      title: "By Mail",
+      title: "By mail",
       body: "Make checks payable to:",
     },
   },
@@ -31,7 +31,7 @@ export const donateContent: DonateContent = {
     body: "KingGen Ministries is a 501(c)(3) nonprofit organization. Your donation is tax-deductible to the extent allowed by law.",
   },
   cta: {
-    title: "Ready to make a difference?",
+    title: "Give today",
     subtitle: "Your support helps women access the care they need.",
   },
 };

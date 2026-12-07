@@ -74,7 +74,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-11 rounded-full bg-white/12 flex items-center gap-2 px-4 text-white hover:bg-white/22 transition-colors font-semibold"
-                  aria-label="Follow KingGen Ministries on Instagram"
+                  aria-label="@kinggenministries on Instagram (opens in a new tab)"
                 >
                   <InstagramIcon className="w-4 h-4" />
                   <span className="text-sm">@kinggenministries</span>
@@ -84,7 +84,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-11 h-11 rounded-full bg-white/12 flex items-center justify-center text-white hover:bg-white/22 transition-colors"
-                  aria-label="Facebook"
+                  aria-label="KingGen Ministries on Facebook (opens in a new tab)"
                 >
                   <FacebookIcon className="w-4 h-4" />
                 </a>

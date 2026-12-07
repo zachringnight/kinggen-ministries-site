@@ -25,10 +25,10 @@ export default function NotFound() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button href="/" variant="primary">
-              Go to Home
+              Go to homepage
             </Button>
             <Button href="/services" variant="outline">
-              View Services
+              View services
             </Button>
           </div>
         </div>

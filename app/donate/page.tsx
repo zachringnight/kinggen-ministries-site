@@ -145,7 +145,7 @@ export default function DonatePage() {
                 : "Your support helps sustain care for women referred through participating churches and ministries."}
             </p>
             <Button href={siteConfig.paypalUrl} variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-              Donate Now
+              Donate now
             </Button>
           </div>
         </FadeIn>
