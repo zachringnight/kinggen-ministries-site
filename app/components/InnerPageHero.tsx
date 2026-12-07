@@ -26,17 +26,17 @@ const backgroundMap: Record<
   }
 > = {
   inner: {
-    overlayClassName: "bg-gradient-to-b from-brand-primary/74 via-brand-primary/82 to-brand-primary/90",
+    overlayClassName: "bg-gradient-to-b from-brand-primary/92 via-brand-primary/94 to-brand-primary/96",
     titleClassName: "text-white",
     subtitleClassName: "text-white/95",
   },
   about: {
-    overlayClassName: "bg-gradient-to-b from-brand-primary/72 via-brand-primary/80 to-brand-primary/88",
+    overlayClassName: "bg-gradient-to-b from-brand-primary/92 via-brand-primary/94 to-brand-primary/96",
     titleClassName: "text-white",
     subtitleClassName: "text-white/95",
   },
   "inner-logo": {
-    overlayClassName: "bg-gradient-to-b from-brand-primary/73 via-brand-primary/81 to-brand-primary/89",
+    overlayClassName: "bg-gradient-to-b from-brand-primary/92 via-brand-primary/94 to-brand-primary/96",
     titleClassName: "text-white",
     subtitleClassName: "text-white/95",
   },

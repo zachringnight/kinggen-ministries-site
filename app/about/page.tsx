@@ -36,11 +36,7 @@ export default function AboutPage() {
             <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-6">
               {aboutContent.mission.title}
             </h2>
-            <p className="text-lg text-text-secondary leading-relaxed">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? aboutContent.mission.body
-                : siteConfig.serviceAvailability.currentCommunityDescription}
-            </p>
+            <p className="text-lg text-text-secondary leading-relaxed">{aboutContent.mission.body}</p>
           </div>
         </FadeIn>
       </Section>

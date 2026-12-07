@@ -34,17 +34,17 @@ export const homeContent: HomeContent = {
       {
         title: "Individual Pastoral Counseling",
         description:
-          "Gospel-centered support for anxiety, stress, grief, and life transitions - offered at no cost to clients.",
+          "Gospel-centered support for anxiety, stress, grief, and life transitions, offered at no cost to clients.",
       },
       {
-        title: "Crisis & Trauma Support",
+        title: "Trauma & Crisis Support",
         description:
           "Compassionate, confidential care for women walking through trauma, crisis, and seasons of deep pain.",
       },
       {
-        title: "Spiritual & Emotional Growth",
+        title: "Spiritual Care & Growth",
         description:
-          "Help with boundaries, identity, confidence, and spiritual discouragement - rooted in Scripture and hope.",
+          "Help with spiritual discouragement, boundaries, identity, and confidence, rooted in Scripture and hope.",
       },
     ],
   },

@@ -47,11 +47,7 @@ export default function ServicesPage() {
             <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-4">
               {servicesContent.intro.title}
             </h2>
-            <p className="text-base sm:text-lg text-text-secondary">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? servicesContent.intro.subtitle
-                : siteConfig.serviceAvailability.currentCommunityDescription}
-            </p>
+            <p className="text-base sm:text-lg text-text-secondary">{servicesContent.intro.subtitle}</p>
           </div>
         </FadeIn>
 

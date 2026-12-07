@@ -50,9 +50,7 @@ export default function ForGrantWriters() {
               {forGrantWritersContent.overview.title}
             </h2>
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed text-center mb-8">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? forGrantWritersContent.overview.subtitle
-                : siteConfig.serviceAvailability.currentCommunityDescription}
+              {forGrantWritersContent.overview.subtitle}
             </p>
           </div>
         </FadeIn>

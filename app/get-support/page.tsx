@@ -48,11 +48,7 @@ export default function GetSupport() {
       <Section variant={siteConfig.serviceAvailability.acceptingExternalReferrals ? "art-cream" : "white"} padding="lg">
         <FadeIn>
           <div className="max-w-3xl mx-auto text-center px-2">
-            <p className="text-base sm:text-lg text-text-secondary leading-relaxed">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? getSupportContent.intro
-                : siteConfig.serviceAvailability.currentCommunityDescription}
-            </p>
+            <p className="text-base sm:text-lg text-text-secondary leading-relaxed">{getSupportContent.intro}</p>
           </div>
         </FadeIn>
       </Section>

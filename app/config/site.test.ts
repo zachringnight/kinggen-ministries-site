@@ -40,8 +40,6 @@ describe("siteConfig", () => {
       acceptingExternalReferrals: false,
       notice:
         "Services are available by referral through participating dioceses, churches, pastors, and ministry organizations.",
-      currentCommunityDescription:
-        "KingGen Ministries provides no-cost, Gospel-centered counseling through a licensed clinical pastoral counselor for women referred by participating dioceses, churches, pastors, and ministry organizations.",
       referralPolicy: {
         title: "Services & Referrals",
         paragraphs: [

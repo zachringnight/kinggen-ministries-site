@@ -55,9 +55,7 @@ export default function Home() {
               {homeContent.hero.eyebrow}
             </p>
             <p className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
-              {referralsOpen
-                ? homeContent.hero.headline
-                : "Free Gospel-centered counseling for women, offered by referral."}
+              {referralsOpen ? homeContent.hero.headline : "Free Gospel-centered counseling for women."}
             </p>
             <p className="text-sm sm:text-base md:text-lg text-white/95 mt-3 sm:mt-4 max-w-3xl leading-relaxed text-balance">
               {referralsOpen ? homeContent.hero.subheadline : siteConfig.serviceAvailability.notice}
@@ -105,13 +103,7 @@ export default function Home() {
       <Section variant="art-cream" padding="lg">
         <FadeIn>
           <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <SectionHeader
-              title={homeContent.about.title}
-              subtitle={
-                referralsOpen ? homeContent.about.subtitle : siteConfig.serviceAvailability.currentCommunityDescription
-              }
-              className="mb-8"
-            />
+            <SectionHeader title={homeContent.about.title} subtitle={homeContent.about.subtitle} className="mb-8" />
             <Button href="/about" variant="primary" icon={<ArrowRightIcon className="w-5 h-5" />} iconPosition="right">
               Learn More
             </Button>

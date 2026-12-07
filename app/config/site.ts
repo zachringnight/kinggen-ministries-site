@@ -3,8 +3,6 @@ const DEFAULT_SITE_URL = "https://kinggenministries.org";
 const acceptingExternalReferrals = false;
 const availabilityNotice =
   "Services are available by referral through participating dioceses, churches, pastors, and ministry organizations.";
-const currentCommunityDescription =
-  "KingGen Ministries provides no-cost, Gospel-centered counseling through a licensed clinical pastoral counselor for women referred by participating dioceses, churches, pastors, and ministry organizations.";
 const referralPolicy = {
   title: "Services & Referrals",
   paragraphs: [
@@ -50,7 +48,6 @@ export const siteConfig = {
   serviceAvailability: {
     acceptingExternalReferrals,
     notice: availabilityNotice,
-    currentCommunityDescription,
     referralPolicy,
   },
   address: {
