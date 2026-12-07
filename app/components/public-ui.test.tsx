@@ -112,7 +112,9 @@ describe("closed service availability", () => {
     render(<ServiceAvailabilityCard showClientInformation />);
 
     expect(screen.getByRole("heading", { name: "Services & Referrals" })).toBeTruthy();
-    const intro = screen.getByText(/referred through participating dioceses, churches, pastors, and ministry organizations/i);
+    const intro = screen.getByText(
+      /referred through participating dioceses, churches, pastors, and ministry organizations/i,
+    );
     const note = screen.getByText(/unable to accept unsolicited requests for appointments or direct self-referrals/i);
     const clientInformation = screen.getByRole("link", { name: "Client Information" });
 
