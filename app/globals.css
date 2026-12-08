@@ -178,7 +178,8 @@ html {
 }
 
 .brand-nav-shell {
-  position: relative;
+  /* Sticky, not relative: an unlayered position rule beats Tailwind's sticky utility. */
+  position: sticky;
   overflow: visible;
   isolation: isolate;
 }
