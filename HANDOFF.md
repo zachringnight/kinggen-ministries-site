@@ -1,66 +1,19 @@
-# Handoff Document
+# KingGen website handoff
 
-Use this template to transfer context between Claude Code sessions. Copy, fill in the sections, and paste into your new conversation.
+## December 7, 2026 design update
 
----
+The homepage uses the ministry’s original stacked logo on a cream panel. The complete stone mark now fits inside the shared navigation and inner-page headers. The public page backgrounds use the existing green and cream palette. Instagram highlights show the full square artwork in a three-column gallery and a swipeable phone row.
 
-## Current Task
+The original stacked PNG is at `assets/brand-source/original-png/root/logo_stack_cropped.png`. The web version preserves its full 698 × 1252 canvas. The [KingGen Social Toolkit](https://www.canva.com/d/7LH6_ivgpkIIg3x) shows the stacked identity on the ministry’s social artwork.
 
-<!-- What are you working on? Be specific. -->
+### Verification
 
+Tested site revision `df6f6bf` in a clean worktree.
 
-## Progress Summary
+- PASS. ESLint, TypeScript and all 88 Vitest tests.
+- PASS. Production build and route smoke checks for home, about, services and referrers.
+- PASS. Production-build Chrome checks on eight public pages at 320, 390, 768, 1024 and 1440 pixels. Checked logo containment, header bounds, page overflow and image loading. Exercised the mobile menu, Escape focus restoration, sticky header and Instagram cards. Reviewed homepage, services, gallery and footer screenshots.
 
-### Completed
-<!-- List what's been done -->
--
+### Release
 
-### In Progress
-<!-- What's currently being worked on -->
--
-
-### Remaining
-<!-- What still needs to be done -->
--
-
-## Key Decisions Made
-
-<!-- Important choices and why they were made -->
--
-
-## Files Modified
-
-<!-- List files that were changed in this session -->
--
-
-## Issues Encountered
-
-<!-- Problems hit and how they were resolved (or not) -->
--
-
-## Test Results
-
-<!-- Status of tests, if applicable -->
--
-
-## Next Steps
-
-<!-- Clear action items for the next session -->
-1.
-
----
-
-## Quick Reference
-
-**Branch:** `[current branch name]`
-**Last Commit:** `[commit hash and message]`
-
-### Commands to Run
-```bash
-# Continue where you left off
-npm run dev
-npm run test
-```
-
-### Important Context
-<!-- Any critical information the next session needs to know -->
+The release branch is `codex/kinggen-logo-cleanup`, based on production revision `4fd6766`. Merging into `Claude/main` triggers the established Vercel deployment. Check the production domain and redirects after deployment. The previous design can be restored by reverting this release through the same branch workflow.
