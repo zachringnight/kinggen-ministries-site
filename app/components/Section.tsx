@@ -12,7 +12,9 @@ type SectionVariant =
   | "art-green"
   | "kinggen-branded"
   | "cross-light"
-  | "cross-green";
+  | "cross-green"
+  | "sanctuary"
+  | "paper";
 
 type ContainerSize = "default" | "narrow" | "wide" | "full";
 type SectionPadding = "none" | "sm" | "md" | "lg" | "xl";
@@ -24,11 +26,32 @@ interface SectionProps {
   id?: string;
   containerSize?: ContainerSize;
   padding?: SectionPadding;
+  /** Soft gold radial light (dark surfaces). */
+  glow?: "left" | "right" | "none";
+  /** Brand watermark texture behind the content. */
+  watermark?: boolean;
+  /** Pull this section up over the bottom of the previous one. */
+  overlapTop?: boolean;
 }
 
-const lightVariants = new Set<SectionVariant>(["default", "white", "light", "soft", "art-cream", "cross-light"]);
+const lightVariants = new Set<SectionVariant>([
+  "default",
+  "white",
+  "light",
+  "soft",
+  "art-cream",
+  "cross-light",
+  "paper",
+]);
 
-const darkVariants = new Set<SectionVariant>(["primary", "dark", "art-green", "kinggen-branded", "cross-green"]);
+const darkVariants = new Set<SectionVariant>([
+  "primary",
+  "dark",
+  "art-green",
+  "kinggen-branded",
+  "cross-green",
+  "sanctuary",
+]);
 
 const variantStyles: Record<SectionVariant, string> = {
   default: "bg-brand-soft text-text-primary",
@@ -42,6 +65,8 @@ const variantStyles: Record<SectionVariant, string> = {
   "kinggen-branded": "bg-brand-primary text-white",
   "cross-light": "bg-brand-cream text-text-primary",
   "cross-green": "bg-brand-primary text-white",
+  sanctuary: "surface-sanctuary",
+  paper: "surface-paper",
 };
 
 const containerSizes: Record<ContainerSize, string> = {
@@ -66,6 +91,7 @@ const lightTextureOpacity: Partial<Record<SectionVariant, number>> = {
   soft: 0.04,
   "art-cream": 0.06,
   "cross-light": 0.05,
+  paper: 0.05,
 };
 
 const darkTextureOpacity: Partial<Record<SectionVariant, number>> = {
@@ -74,6 +100,7 @@ const darkTextureOpacity: Partial<Record<SectionVariant, number>> = {
   "art-green": 0.45,
   "kinggen-branded": 0.5,
   "cross-green": 0.42,
+  sanctuary: 0.35,
 };
 
 const curatedTexture = {
@@ -88,6 +115,9 @@ export default function Section({
   id,
   containerSize = "default",
   padding = "lg",
+  glow = "none",
+  watermark = true,
+  overlapTop = false,
 }: SectionProps) {
   const isLightSection = lightVariants.has(variant);
   const isDarkSection = darkVariants.has(variant);
@@ -95,21 +125,26 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`${variantStyles[variant]} ${paddingStyles[padding]} ${isDarkSection ? "section-dark" : "section-light"} ${className} relative overflow-hidden isolate`}
+      className={`${variantStyles[variant]} ${paddingStyles[padding]} ${isDarkSection ? "section-dark" : "section-light"} ${overlapTop ? "-mt-16 md:-mt-24 pt-0 z-20" : ""} ${className} relative overflow-hidden isolate`}
     >
-      <OptimizedBackground
-        src={isLightSection ? curatedTexture.light : curatedTexture.dark}
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundPosition: isLightSection ? "center right" : "center",
-          backgroundSize: "cover",
-          opacity: isLightSection ? (lightTextureOpacity[variant] ?? 0.22) : (darkTextureOpacity[variant] ?? 0.55),
-        }}
-      />
+      {watermark && (
+        <OptimizedBackground
+          src={isLightSection ? curatedTexture.light : curatedTexture.dark}
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundPosition: isLightSection ? "center right" : "center",
+            backgroundSize: "cover",
+            opacity: isLightSection ? (lightTextureOpacity[variant] ?? 0.22) : (darkTextureOpacity[variant] ?? 0.55),
+          }}
+        />
+      )}
       <div
         className={`absolute inset-0 pointer-events-none ${isLightSection ? "" : "brand-surface-dark-overlay"}`}
         aria-hidden="true"
       />
+      {glow !== "none" && (
+        <div aria-hidden="true" className={`gold-glow -top-1/3 ${glow === "left" ? "-left-[12%]" : "-right-[12%]"}`} />
+      )}
 
       <div className={`container mx-auto px-4 lg:px-8 ${containerSizes[containerSize]} relative z-10`}>{children}</div>
     </section>

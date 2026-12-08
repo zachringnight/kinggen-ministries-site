@@ -73,49 +73,6 @@ export function AnimatedCounter({
 }
 
 // ============================================
-// SCROLL-TRIGGERED NUMBER
-// ============================================
-
-interface ScrollNumberProps {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  className?: string;
-}
-
-export function ScrollNumber({ value, suffix = "", prefix = "", className = "" }: ScrollNumberProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const motionValue = useMotionValue(value);
-  const springValue = useSpring(motionValue, { stiffness: 50, damping: 20 });
-  // Same SSR-safe default as AnimatedCounter: render the real number even if
-  // hydration or the spring animation never runs.
-  const [displayValue, setDisplayValue] = useState(value);
-
-  useEffect(() => {
-    if (isInView) {
-      motionValue.set(0);
-      requestAnimationFrame(() => motionValue.set(value));
-    }
-  }, [isInView, motionValue, value]);
-
-  useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.round(latest));
-    });
-    return unsubscribe;
-  }, [springValue]);
-
-  return (
-    <span ref={ref} className={className}>
-      {prefix}
-      {displayValue.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
-
-// ============================================
 // IMPACT COUNTER SECTION
 // ============================================
 
@@ -132,6 +89,8 @@ interface ImpactStat {
 interface ImpactCounterSectionProps {
   stats: ImpactStat[];
   className?: string;
+  /** "gold": large gold numerals with thin gold rules between items (premium sanctuary band). */
+  tone?: "white" | "gold";
 }
 
 // Static class names so Tailwind can see them: the desktop row has one column per stat.
@@ -142,7 +101,8 @@ const desktopColumns: Record<number, string> = {
   4: "md:grid-cols-4",
 };
 
-export function ImpactCounterSection({ stats, className = "" }: ImpactCounterSectionProps) {
+export function ImpactCounterSection({ stats, className = "", tone = "white" }: ImpactCounterSectionProps) {
+  const gold = tone === "gold";
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px", amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
@@ -161,9 +121,15 @@ export function ImpactCounterSection({ stats, className = "" }: ImpactCounterSec
             shouldReduceMotion ? { opacity: 1, y: 0 } : isInView ? { opacity: 1, y: 0 } : { opacity: 0.3, y: 20 }
           }
           transition={{ duration: 0.45, delay: Math.min(index * 0.1, 0.3) }}
-          className="scroll-animated text-center"
+          className={`scroll-animated text-center ${gold ? "md:border-l md:border-brand-gold-light/30 md:first:border-l-0 md:px-6" : ""}`}
         >
-          <div className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-white mb-2">
+          <div
+            className={
+              gold
+                ? "text-[clamp(2.25rem,5vw,4.25rem)] whitespace-nowrap font-semibold font-heading leading-none text-brand-gold-light mb-3"
+                : "text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-white mb-2"
+            }
+          >
             {stat.animate === false ? (
               <span>{stat.staticValue ?? `${stat.prefix ?? ""}${stat.value}${stat.suffix ?? ""}`}</span>
             ) : (

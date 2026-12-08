@@ -1,4 +1,4 @@
-import { Button, Section, CrossIcon, InnerPageHero } from "./components";
+import { Button, Section, CrossIcon, InnerPageHero, PaperPanel } from "./components";
 
 export default function NotFound() {
   return (
@@ -9,21 +9,19 @@ export default function NotFound() {
         background="inner"
         ariaLabel="Page Not Found"
         minHeightClassName="min-h-[32vh] md:min-h-[40vh]"
+        eyebrow="404"
       />
 
-      <Section variant="cross-light" padding="xl">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="flex justify-center mb-4">
-            <CrossIcon className="w-6 h-6 text-brand-primary/50" />
-          </div>
-          <p className="text-sm uppercase tracking-wide text-text-muted mb-2">404</p>
-          <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-4">
+      <Section variant="paper" padding="xl">
+        <PaperPanel accent="corner" className="mx-auto max-w-2xl p-8 text-center md:p-12">
+          <CrossIcon className="mx-auto h-6 w-6 text-brand-gold" strokeWidth={1.5} />
+          <h2 className="mt-4 font-heading text-4xl font-semibold text-text-primary">
             We couldn&apos;t find that page
           </h2>
-          <p className="text-lg text-text-secondary mb-8">
+          <p className="mb-8 mt-4 text-lg text-text-secondary">
             The link may have changed or no longer exists. You can return home or jump to a key page below.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Button href="/" variant="primary">
               Go to homepage
             </Button>
@@ -31,7 +29,7 @@ export default function NotFound() {
               View services
             </Button>
           </div>
-        </div>
+        </PaperPanel>
       </Section>
     </>
   );

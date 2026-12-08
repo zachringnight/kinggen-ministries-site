@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import BackToTopButton from "./BackToTopButton";
 import Header from "./Header";
 import ServiceAvailabilityCard from "./ServiceAvailabilityCard";
+import { siteConfig } from "../config/site";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -107,6 +108,47 @@ describe("public mobile UI", () => {
   });
 });
 
+describe("header overlay", () => {
+  const setScroll = (y: number) => Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+
+  afterEach(() => setScroll(0));
+
+  it("header overlays a marked hero at the top of the page", async () => {
+    setScroll(0);
+    render(
+      <>
+        <Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />
+        <section data-header-overlay="" />
+      </>,
+    );
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
+  });
+
+  it("header stays solid when no hero is marked", async () => {
+    setScroll(0);
+    render(<Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />);
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
+  });
+
+  it("header turns solid after scrolling", async () => {
+    setScroll(0);
+    render(
+      <>
+        <Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />
+        <section data-header-overlay="" />
+      </>,
+    );
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
+
+    setScroll(40);
+    fireEvent.scroll(window);
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
+  });
+});
+
 describe("closed service availability", () => {
   it("shows the Services & Referrals policy with the self-referral note last", () => {
     render(<ServiceAvailabilityCard showClientInformation />);
@@ -122,5 +164,14 @@ describe("closed service availability", () => {
     expect(clientInformation.getAttribute("href")).toBe("/get-support");
     expect(screen.queryByText(/Venture Church/i)).toBeNull();
     expect(intro.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("services policy panel is a certificate with the verbatim note", () => {
+    const { container } = render(<ServiceAvailabilityCard showClientInformation />);
+    const policy = siteConfig.serviceAvailability.referralPolicy;
+
+    expect(container.querySelector('[data-seal][aria-hidden="true"]')).not.toBeNull();
+    expect(container.textContent).toContain(policy.note);
+    for (const paragraph of policy.paragraphs) expect(container.textContent).toContain(paragraph);
   });
 });

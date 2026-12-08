@@ -13,6 +13,7 @@
   --brand-gold: #c4973b; /* Warm gold - primary CTA, donate buttons */
   --brand-gold-dark: #a67f2e; /* Darker gold - hover states */
   --brand-gold-light: #f0d38a; /* Accessible gold highlight on dark green */
+  --brand-gold-deep: #7d5d1f; /* Small gold text on cream/white (AA 5.2:1) */
   --brand-on-gold: #0e180f; /* High-contrast text on gold actions */
   --brand-soft: #f0ede8; /* Off-white / light gray */
   --brand-light: #e8e4df; /* Light border / subtle bg */
@@ -50,6 +51,7 @@
   --color-brand-gold: var(--brand-gold);
   --color-brand-gold-dark: var(--brand-gold-dark);
   --color-brand-gold-light: var(--brand-gold-light);
+  --color-brand-gold-deep: var(--brand-gold-deep);
   --color-brand-on-gold: var(--brand-on-gold);
   --color-brand-soft: var(--brand-soft);
   --color-brand-light: var(--brand-light);
@@ -76,6 +78,8 @@ body {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  /* In-page anchors land below the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -178,7 +182,8 @@ html {
 }
 
 .brand-nav-shell {
-  position: relative;
+  /* Sticky, not relative: an unlayered position rule beats Tailwind's sticky utility. */
+  position: sticky;
   overflow: visible;
   isolation: isolate;
 }
@@ -437,4 +442,321 @@ blockquote {
   outline: 2px solid var(--brand-accent);
   outline-offset: 4px;
   border-radius: 4px;
+}
+
+/* ============================================
+   Premium "Layered sanctuary" system (2026-12 redesign)
+   Brand colors only: tints/alpha of the tokens above.
+   ============================================ */
+:root {
+  --sanctuary-deep: #1e331e; /* deepest shade of brand-primary-dark */
+  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(240, 211, 138, 0.35);
+  --gold-hairline: linear-gradient(90deg, rgba(196, 151, 59, 0), var(--brand-gold) 50%, rgba(196, 151, 59, 0));
+  --glow-gold: radial-gradient(closest-side, rgba(240, 211, 138, 0.32), rgba(196, 151, 59, 0));
+  --sanctuary: linear-gradient(
+    160deg,
+    var(--sanctuary-deep) 0%,
+    var(--brand-primary-dark) 45%,
+    var(--brand-primary) 100%
+  );
+  --shadow-paper: 0 30px 60px -28px rgba(28, 45, 28, 0.34);
+  --header-h: 3rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 3.5rem;
+  }
+}
+
+/* Component classes live in the components layer so Tailwind utilities on the same element win. */
+@layer components {
+  .surface-sanctuary {
+    background: var(--sanctuary);
+    color: #fff;
+  }
+
+  .surface-paper {
+    background: var(--brand-cream);
+    color: var(--text-primary);
+  }
+
+  .gold-glow {
+    position: absolute;
+    pointer-events: none;
+    width: min(70vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: var(--glow-gold);
+  }
+
+  .glass-panel {
+    position: relative;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.75rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      var(--shadow-dark);
+    color: #fff;
+  }
+
+  .paper-panel {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--surface-border-light);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-paper);
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  .gold-hairline::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--gold-hairline);
+    pointer-events: none;
+  }
+
+  .gold-corner::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 28px;
+    height: 28px;
+    border-top: 2px solid var(--brand-gold);
+    border-left: 2px solid var(--brand-gold);
+    border-top-left-radius: 10px;
+    pointer-events: none;
+  }
+
+  .gold-frame::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1.5px solid rgba(196, 151, 59, 0.65);
+    border-radius: 1.25rem;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .panel-interactive {
+      transition:
+        transform 300ms ease,
+        box-shadow 300ms ease,
+        border-color 300ms ease;
+    }
+    .panel-interactive:hover,
+    .panel-interactive:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(196, 151, 59, 0.6);
+      box-shadow: var(--shadow-premium);
+    }
+  }
+
+  .hero-curve {
+    clip-path: ellipse(140% 100% at 50% 0%);
+  }
+
+  .hero-under-header {
+    /* +1px covers the header's bottom border (transparent over the hero). */
+    margin-top: calc(-1 * var(--header-h) - 1px);
+    padding-top: calc(var(--header-h) + 1px);
+  }
+
+  .btn-gold-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-gold-sweep::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 45%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    transform: translateX(0) skewX(-12deg);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @media (hover: hover) {
+    .btn-gold-sweep:hover::after {
+      transform: translateX(420%) skewX(-12deg);
+      transition: transform 900ms ease;
+    }
+  }
+
+  .accent-italic {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--brand-gold-light);
+  }
+
+  [data-tone="light"] .accent-italic {
+    color: var(--brand-gold-dark);
+  }
+
+  /* Reveal: hidden only once MotionReady opts in, so no-JS and reduced motion show everything. */
+  [data-reveal] {
+    transition:
+      opacity 600ms cubic-bezier(0.25, 0.4, 0.25, 1),
+      transform 600ms cubic-bezier(0.25, 0.4, 0.25, 1),
+      filter 600ms ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .motion-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+
+  /* Headline line rise (hero). Pure CSS from first paint, so hydration never replays it. */
+  .headline-line {
+    display: inline;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .headline-line {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+    }
+
+    .headline-line-inner {
+      display: inline-block;
+      animation: hero-line-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: inherit;
+    }
+  }
+
+  @keyframes hero-line-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Route fade */
+  .route-fade {
+    animation: route-fade 200ms ease-out both;
+  }
+
+  @keyframes route-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Stone mark (hero signature) */
+  .stone-mark .stone-glow {
+    position: absolute;
+    inset: -30% -45%;
+    background: var(--glow-gold);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .stone-mark .stone-ground {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -4%;
+    height: 8%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stone-build .stone-image {
+      animation:
+        stone-build 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        stone-float 8s ease-in-out 1600ms infinite alternate;
+    }
+
+    .stone-build .stone-glow {
+      animation: glow-breathe 6s ease-in-out 1200ms infinite alternate;
+    }
+  }
+
+  @keyframes stone-build {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(12px);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes stone-float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes glow-breathe {
+    from {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Header over a dark hero */
+.brand-nav-shell::before {
+  transition: opacity 300ms ease;
+}
+
+.brand-nav-shell[data-overlay="true"]::before {
+  opacity: 0;
+}
+
+/* Home closing panel overlaps into the footer */
+body:has([data-overlap-footer]) .footer-inner {
+  padding-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  body:has([data-overlap-footer]) .footer-inner {
+    padding-top: 9rem;
+  }
+}
+
+/* Page content sits above the footer so the home donate panel can overlap it. */
+.route-fade {
+  position: relative;
+  z-index: 1;
+}
+
+/* Print everything, including sections the reader has not scrolled to. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

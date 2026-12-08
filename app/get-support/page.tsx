@@ -7,11 +7,13 @@ import {
   ArrowRightIcon,
   PhoneIcon,
   CrossIcon,
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
   InnerPageHero,
   ServiceAvailabilityCard,
+  Reveal,
+  stagger,
+  Eyebrow,
+  PaperPanel,
+  GlassPanel,
 } from "../components";
 import { getSupportContent } from "../content";
 import { siteConfig } from "../config/site";
@@ -23,199 +25,190 @@ export const metadata: Metadata = {
     : `Counseling information and crisis resources from KingGen Ministries. ${siteConfig.serviceAvailability.notice}`,
 };
 
+const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
+
 export default function GetSupport() {
   return (
     <>
       <InnerPageHero
         title={getSupportContent.hero.title}
         subtitle={
-          siteConfig.serviceAvailability.acceptingExternalReferrals
-            ? getSupportContent.hero.subtitle
-            : "Counseling information and crisis resources for women."
+          referralsOpen ? getSupportContent.hero.subtitle : "Counseling information and crisis resources for women."
         }
         background="inner"
         ariaLabel="Information for Clients"
+        eyebrow="Care and resources"
       />
 
-      <div className="bg-white border-b border-brand-light/80">
-        <div className="container mx-auto px-4 py-3">
-          <p className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-balance text-sm sm:text-base text-text-primary">
-            <span>
-              <strong className="mr-1">In crisis?</strong> Call or text 988, the Suicide &amp; Crisis Lifeline.
-            </span>
-            <span className="inline-flex gap-2">
+      {/* Crisis band: always the first thing after the hero. */}
+      <section aria-label="Crisis resources" className="relative z-10 -mt-10 px-4 md:-mt-14">
+        <div className="surface-sanctuary relative isolate mx-auto max-w-4xl overflow-hidden rounded-[1.75rem] border border-brand-gold-light/40 px-6 py-5 shadow-[0_30px_60px_-30px_rgba(8,15,8,0.65)] md:px-10 md:py-6">
+          <div aria-hidden="true" className="gold-glow -left-1/4 -top-full -z-10" />
+          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
+            <p className="text-white/95 text-balance">
+              <strong className="mr-1.5 font-heading text-xl font-semibold text-brand-gold-light">In crisis?</strong>
+              Call or text 988, the Suicide &amp; Crisis Lifeline.
+            </p>
+            <span className="inline-flex shrink-0 gap-2.5">
               {getSupportContent.crisis.actions.map((action) => (
                 <a
                   key={action.href}
                   href={action.href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-brand-primary/30 px-4 font-semibold text-brand-primary hover:bg-brand-soft transition-colors"
+                  className="inline-flex min-h-11 items-center rounded-full bg-white/[0.08] px-5 font-semibold text-white ring-1 ring-brand-gold-light/60 transition-colors hover:bg-white/[0.16]"
                 >
                   {action.label}
                 </a>
               ))}
             </span>
-          </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {!siteConfig.serviceAvailability.acceptingExternalReferrals && (
-        <Section variant="art-cream" padding="lg">
-          <FadeIn>
+      {!referralsOpen && (
+        <Section variant="paper" padding="lg" className="pt-14 md:pt-20">
+          <Reveal>
             <ServiceAvailabilityCard />
-          </FadeIn>
+          </Reveal>
         </Section>
       )}
 
-      <Section variant={siteConfig.serviceAvailability.acceptingExternalReferrals ? "art-cream" : "white"} padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center px-2">
-            <p className="text-base sm:text-lg text-text-secondary leading-relaxed">{getSupportContent.intro}</p>
-          </div>
-        </FadeIn>
+      <Section variant="paper" padding="lg" className={referralsOpen ? "pt-14 md:pt-20" : "pt-0 md:pt-0"}>
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="font-heading text-2xl italic leading-[1.45] text-text-primary text-pretty md:text-3xl">
+            {getSupportContent.intro}
+          </p>
+        </Reveal>
       </Section>
 
-      <Section variant="cross-green" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto px-2">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4 md:mb-6 text-center">
+      {/* What to expect: heading left, reasons right. */}
+      <Section variant="sanctuary" glow="right" padding="xl">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <Reveal>
+            <Eyebrow tone="gold-light">Your first steps</Eyebrow>
+            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-white md:text-6xl">
               {getSupportContent.whatToExpect.title}
             </h2>
-            <p className="text-base sm:text-lg text-white/95 leading-relaxed text-center">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90 text-pretty">
               {getSupportContent.whatToExpect.subtitle}
             </p>
+          </Reveal>
+          <div className="min-w-0">
+            <Reveal delay={stagger(1)}>
+              <h3 className="font-heading text-3xl font-semibold text-white text-balance">
+                {getSupportContent.reasons.title}
+              </h3>
+              <p className="mt-2 text-white/85">
+                {referralsOpen
+                  ? getSupportContent.reasons.subtitle
+                  : "Women seek counseling for many reasons, including:"}
+              </p>
+            </Reveal>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {getSupportContent.reasons.items.map((reason, i) => (
+                <Reveal as="li" key={reason} delay={stagger(i + 1)}>
+                  <PaperPanel accent="none" className="flex h-full items-start gap-3 rounded-2xl p-4">
+                    <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-dark" />
+                    <span className="text-text-primary">{reason}</span>
+                  </PaperPanel>
+                </Reveal>
+              ))}
+            </ul>
           </div>
-        </FadeIn>
+        </div>
       </Section>
 
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto px-2">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-3 md:mb-4 text-center">
-              {getSupportContent.reasons.title}
-            </h2>
-            <p className="text-base sm:text-lg text-text-secondary mb-6 md:mb-8 text-center">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? getSupportContent.reasons.subtitle
-                : "Women seek counseling for many reasons, including:"}
-            </p>
-          </div>
-        </FadeIn>
-
-        <StaggerContainer
-          staggerDelay={0.1}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 max-w-4xl mx-auto"
-        >
-          {getSupportContent.reasons.items.map((reason, i) => (
-            <StaggerItem key={i}>
-              <div className="brand-panel flex items-start gap-3 p-3 md:p-4">
-                <CheckCircleIcon className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
-                <p className="text-sm md:text-base text-text-secondary">{reason}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Section>
-
-      {siteConfig.serviceAvailability.acceptingExternalReferrals && (
-        <Section variant="cross-green" padding="xl">
-          <FadeIn>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-8 md:mb-12 text-center">
+      {referralsOpen && (
+        <Section variant="paper" padding="xl">
+          <Reveal className="mb-10 text-center">
+            <Eyebrow align="center">Three steps</Eyebrow>
+            <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary md:text-5xl">
               {getSupportContent.howItWorks.title}
             </h2>
-          </FadeIn>
-
-          <StaggerContainer
-            staggerDelay={0.15}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto"
-          >
+          </Reveal>
+          <ol className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
             {getSupportContent.howItWorks.steps.map((step, i) => (
-              <StaggerItem key={i}>
-                <div className="text-center brand-panel-dark rounded-2xl p-6 h-full flex flex-col">
-                  <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/20 text-white text-xl md:text-2xl font-bold flex items-center justify-center mx-auto mb-3 md:mb-4 border border-white/30">
+              <Reveal as="li" key={step.number} delay={stagger(i)}>
+                <PaperPanel className="h-full p-7">
+                  <span aria-hidden="true" className="font-heading text-5xl text-brand-gold">
                     {step.number}
-                  </div>
-                  <h3 className="text-lg md:text-xl font-bold font-heading text-white mb-2">{step.title}</h3>
-                  <p className="text-sm md:text-base text-white/95 flex-grow">{step.description}</p>
-                </div>
-              </StaggerItem>
+                  </span>
+                  <h3 className="mt-3 font-heading text-2xl font-semibold text-text-primary">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed text-text-secondary">{step.description}</p>
+                </PaperPanel>
+              </Reveal>
             ))}
-          </StaggerContainer>
+          </ol>
         </Section>
       )}
 
-      <Section variant="art-cream" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto">
-            <div className="brand-panel flex flex-col sm:flex-row items-start gap-4 p-4 md:p-6">
-              <ShieldIcon className="w-6 h-6 md:w-8 md:h-8 text-brand-primary flex-shrink-0" />
-              <div>
-                <h3 className="text-lg md:text-xl font-bold font-heading text-text-primary mb-2">
-                  {getSupportContent.privacy.title}
-                </h3>
-                <p className="text-sm md:text-base text-text-secondary mb-3 md:mb-4">
-                  {getSupportContent.privacy.body}
-                </p>
-                <p className="text-text-muted text-xs md:text-sm">
-                  {siteConfig.serviceAvailability.acceptingExternalReferrals
-                    ? getSupportContent.privacy.note
-                    : "Your care and personal information are handled privately and respectfully."}
-                </p>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </Section>
-
-      <Section variant="cross-light" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto">
-            <div className="brand-panel p-6 md:p-10 text-center">
-              <div className="max-w-2xl mx-auto">
-                <div className="flex justify-center mb-3">
-                  <CrossIcon className="w-6 h-6 text-brand-primary/70" strokeWidth={1.5} />
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold font-heading text-text-primary mb-3">
-                  {getSupportContent.crisis.title}
-                </h3>
-                <p className="text-text-secondary mb-4">{getSupportContent.crisis.body}</p>
-                <p className="text-sm font-semibold text-text-primary mb-5">988 Suicide &amp; Crisis Lifeline</p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-center">
-                  {getSupportContent.crisis.actions.map((action, index) => (
-                    <Button
-                      key={action.href}
-                      href={action.href}
-                      variant={index === 0 ? "primary" : "outline"}
-                      icon={index === 0 ? <PhoneIcon className="w-5 h-5" /> : undefined}
-                    >
-                      {action.label}
-                    </Button>
-                  ))}
-                </div>
-                <p className="text-xs text-text-muted mt-4">{getSupportContent.crisis.prayerNote}</p>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </Section>
-
-      {siteConfig.serviceAvailability.acceptingExternalReferrals && (
-        <Section variant="cross-green" padding="xl">
-          <FadeIn>
-            <div className="max-w-3xl mx-auto text-center brand-panel-dark rounded-3xl p-8 md:p-10">
-              <h3 className="text-lg md:text-xl font-bold font-heading text-white mb-3">
-                {getSupportContent.referrerCta.title}
-              </h3>
-              <p className="text-white/95 mb-6">{getSupportContent.referrerCta.subtitle}</p>
-              <Button
-                href="/for-referrers"
-                variant="white"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
-                iconPosition="right"
+      {/* Privacy and crisis help, side by side from md. */}
+      <Section variant="paper" padding="xl">
+        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+          <Reveal className="h-full">
+            <PaperPanel className="flex h-full flex-col gap-4 p-7 md:p-9">
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary ring-[1.5px] ring-brand-gold-light"
               >
-                For Referrers
-              </Button>
-            </div>
-          </FadeIn>
+                <ShieldIcon className="h-6 w-6 text-brand-gold-light" />
+              </span>
+              <h2 className="font-heading text-3xl font-semibold text-text-primary">
+                {getSupportContent.privacy.title}
+              </h2>
+              <p className="leading-relaxed text-text-secondary">{getSupportContent.privacy.body}</p>
+              <p className="mt-auto border-t border-brand-gold/30 pt-4 text-sm text-text-muted">
+                {referralsOpen
+                  ? getSupportContent.privacy.note
+                  : "Your care and personal information are handled privately and respectfully."}
+              </p>
+            </PaperPanel>
+          </Reveal>
+          <Reveal delay={stagger(1)} className="h-full">
+            <PaperPanel accent="corner" className="flex h-full flex-col items-center p-7 text-center md:p-9">
+              <CrossIcon className="h-7 w-7 text-brand-gold" strokeWidth={1.5} />
+              <h2 className="mt-4 font-heading text-3xl font-semibold text-text-primary">
+                {getSupportContent.crisis.title}
+              </h2>
+              <p className="mt-3 leading-relaxed text-text-secondary">{getSupportContent.crisis.body}</p>
+              <p className="mt-4 text-sm font-semibold text-text-primary">988 Suicide &amp; Crisis Lifeline</p>
+              <div className="mt-5 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+                {getSupportContent.crisis.actions.map((action, index) => (
+                  <Button
+                    key={action.href}
+                    href={action.href}
+                    variant={index === 0 ? "primary" : "outline"}
+                    icon={index === 0 ? <PhoneIcon className="h-5 w-5" /> : undefined}
+                  >
+                    {action.label}
+                  </Button>
+                ))}
+              </div>
+              <p className="mt-auto pt-5 text-sm italic text-text-muted">{getSupportContent.crisis.prayerNote}</p>
+            </PaperPanel>
+          </Reveal>
+        </div>
+      </Section>
+
+      {referralsOpen && (
+        <Section variant="sanctuary" glow="left" padding="xl">
+          <Reveal>
+            <GlassPanel className="mx-auto max-w-3xl p-8 text-center md:p-12">
+              <h2 className="font-heading text-3xl font-semibold text-white md:text-4xl">
+                {getSupportContent.referrerCta.title}
+              </h2>
+              <p className="mt-4 text-lg text-white/90">{getSupportContent.referrerCta.subtitle}</p>
+              <div className="mt-7">
+                <Button
+                  href="/for-referrers"
+                  variant="white"
+                  icon={<ArrowRightIcon className="h-5 w-5" />}
+                  iconPosition="right"
+                >
+                  For Referrers
+                </Button>
+              </div>
+            </GlassPanel>
+          </Reveal>
         </Section>
       )}
     </>
