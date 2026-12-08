@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
-type BentoSpan = "feature" | "tall" | "wide" | "default";
+type BentoSpan = "feature" | "tall" | "wide" | "side" | "default";
 
 const spanClass: Record<BentoSpan, string> = {
   feature: "md:col-span-7 md:row-span-2",
   tall: "md:col-span-5 md:row-span-2",
   wide: "md:col-span-6",
+  side: "md:col-span-7",
   default: "md:col-span-5",
 };
 

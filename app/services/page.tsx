@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import {
   Section,
   Button,
-  FadeIn,
   ArrowRightIcon,
   InnerPageHero,
-  StaggerContainer,
-  StaggerItem,
   HeartIcon,
+  Reveal,
+  stagger,
+  Eyebrow,
+  PaperPanel,
+  GlassPanel,
+  BentoGrid,
+  BentoItem,
+  ServiceAvailabilityCard,
   CrossIcon,
   ShieldIcon,
   UsersIcon,
@@ -22,9 +27,17 @@ export const metadata: Metadata = {
     "Explore KingGen Ministries counseling services, including Gospel-centered support for anxiety, grief, trauma, relationships, and spiritual growth.",
 };
 
-const referralPolicy = siteConfig.serviceAvailability.referralPolicy;
-
 const serviceIcons = [HeartIcon, CrossIcon, ShieldIcon, UsersIcon, CheckCircleIcon, ArrowRightIcon];
+
+// Content order is kept; spans place Individual and Trauma & Crisis as the two large dark cards.
+const serviceLayout: { span: "feature" | "tall" | "side" | "default"; dark: boolean }[] = [
+  { span: "feature", dark: true },
+  { span: "default", dark: false },
+  { span: "tall", dark: true },
+  { span: "side", dark: false },
+  { span: "side", dark: false },
+  { span: "default", dark: false },
+];
 
 export default function ServicesPage() {
   return (
@@ -41,86 +54,97 @@ export default function ServicesPage() {
         eyebrow="Our Counseling Care"
       />
 
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-4">
-              {servicesContent.intro.title}
-            </h2>
-            <p className="text-base sm:text-lg text-text-secondary">{servicesContent.intro.subtitle}</p>
-          </div>
-        </FadeIn>
+      <Section variant="paper" padding="xl">
+        <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+          <Eyebrow align="center">Areas of care</Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary text-balance md:text-5xl">
+            {servicesContent.intro.title}
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-text-secondary">{servicesContent.intro.subtitle}</p>
+        </Reveal>
 
-        <StaggerContainer
-          staggerDelay={0.08}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
-        >
+        <BentoGrid className="mx-auto max-w-6xl">
           {servicesContent.services.map((service, i) => {
             const Icon = serviceIcons[i];
+            const layout = serviceLayout[i] ?? { span: "default" as const, dark: false };
 
             return (
-              <StaggerItem key={service.title}>
-                <div className="brand-panel p-5 md:p-6 h-full flex flex-row items-start gap-4 md:flex-col md:gap-0">
-                  <div className="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-brand-primary/12 flex items-center justify-center md:mb-5">
-                    <Icon className="w-6 h-6 md:w-7 md:h-7 text-brand-primary" />
-                  </div>
-                  <div className="min-w-0 flex-grow">
-                    <h3 className="text-lg md:text-xl font-bold font-heading text-text-primary mb-1.5 md:mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-text-secondary leading-relaxed">{service.description}</p>
-                  </div>
-                </div>
-              </StaggerItem>
+              <BentoItem key={service.title} span={layout.span}>
+                <Reveal delay={stagger(i)} className="h-full">
+                  {layout.dark ? (
+                    <article className="surface-sanctuary relative isolate flex h-full min-h-[18rem] flex-col overflow-hidden rounded-[2rem] p-8 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:p-10">
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 bg-[url('/brand/curated/bg/green-watermark-tall.png')] bg-cover bg-center opacity-35 mix-blend-luminosity"
+                      />
+                      <div aria-hidden="true" className="gold-glow -right-[30%] -top-[45%] -z-10" />
+                      <span
+                        aria-hidden="true"
+                        className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.08] ring-[1.5px] ring-brand-gold-light/60 shadow-[0_0_24px_rgba(196,151,59,0.35)]"
+                      >
+                        <Icon className="h-6 w-6 text-brand-gold-light" />
+                      </span>
+                      <div className="mt-auto pt-12">
+                        <h3 className="font-heading text-3xl font-semibold leading-tight text-white md:text-4xl">
+                          {service.title}
+                        </h3>
+                        <p className="mt-3 max-w-md text-lg leading-relaxed text-white/90">{service.description}</p>
+                      </div>
+                    </article>
+                  ) : (
+                    <PaperPanel
+                      as="article"
+                      interactive
+                      className="flex h-full flex-row items-start gap-4 p-6 md:gap-5 md:p-7"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary ring-[1.5px] ring-brand-gold-light md:h-14 md:w-14"
+                      >
+                        <Icon className="h-5 w-5 text-brand-gold-light md:h-6 md:w-6" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-heading text-2xl font-semibold leading-tight text-text-primary md:text-[1.75rem]">
+                          {service.title}
+                        </h3>
+                        <p className="mt-2 leading-relaxed text-text-secondary">{service.description}</p>
+                      </div>
+                    </PaperPanel>
+                  )}
+                </Reveal>
+              </BentoItem>
             );
           })}
-        </StaggerContainer>
+        </BentoGrid>
       </Section>
 
-      <Section variant="cross-green" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center brand-panel-dark rounded-3xl p-8 md:p-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? servicesContent.cta.title
-                : referralPolicy.title}
-            </h2>
-            {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
-              <p className="text-base sm:text-lg text-white/95 mb-8">{servicesContent.cta.subtitle}</p>
-            ) : (
-              <div className="mb-8 space-y-4 text-left sm:text-center text-pretty text-base sm:text-lg text-white/95 leading-relaxed">
-                {referralPolicy.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                <p className="border-t border-white/25 pt-4">
-                  <strong className="text-white">{referralPolicy.noteLabel}</strong> {referralPolicy.note}
-                </p>
-              </div>
-            )}
-            {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
+      {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
+        <Section variant="sanctuary" glow="right" padding="xl">
+          <Reveal>
+            <GlassPanel className="mx-auto max-w-3xl p-8 text-center md:p-12">
+              <h2 className="font-heading text-3xl font-semibold text-white md:text-4xl">
+                {servicesContent.cta.title}
+              </h2>
+              <p className="mb-8 mt-4 text-lg text-white/90">{servicesContent.cta.subtitle}</p>
               <Button
                 href="/for-referrers"
                 variant="white"
                 size="lg"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
+                icon={<ArrowRightIcon className="h-5 w-5" />}
                 iconPosition="right"
               >
                 Learn How to Refer
               </Button>
-            ) : (
-              <Button
-                href="/get-support"
-                variant="white"
-                size="lg"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
-                iconPosition="right"
-              >
-                Client Information
-              </Button>
-            )}
-          </div>
-        </FadeIn>
-      </Section>
+            </GlassPanel>
+          </Reveal>
+        </Section>
+      ) : (
+        <Section variant="paper" padding="xl" className="pt-0 md:pt-0">
+          <Reveal>
+            <ServiceAvailabilityCard showClientInformation />
+          </Reveal>
+        </Section>
+      )}
     </>
   );
 }

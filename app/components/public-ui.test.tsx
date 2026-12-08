@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import BackToTopButton from "./BackToTopButton";
 import Header from "./Header";
 import ServiceAvailabilityCard from "./ServiceAvailabilityCard";
+import { siteConfig } from "../config/site";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -163,5 +164,14 @@ describe("closed service availability", () => {
     expect(clientInformation.getAttribute("href")).toBe("/get-support");
     expect(screen.queryByText(/Venture Church/i)).toBeNull();
     expect(intro.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("services policy panel is a certificate with the verbatim note", () => {
+    const { container } = render(<ServiceAvailabilityCard showClientInformation />);
+    const policy = siteConfig.serviceAvailability.referralPolicy;
+
+    expect(container.querySelector('[data-seal][aria-hidden="true"]')).not.toBeNull();
+    expect(container.textContent).toContain(policy.note);
+    for (const paragraph of policy.paragraphs) expect(container.textContent).toContain(paragraph);
   });
 });

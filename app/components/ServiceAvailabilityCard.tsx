@@ -1,36 +1,42 @@
 import { siteConfig } from "../config/site";
 import Button from "./Button";
+import { ArrowRightIcon } from "./Icons";
+import { CertificatePanel } from "./premium";
 
 interface ServiceAvailabilityCardProps {
   showClientInformation?: boolean;
 }
 
+/** LeeAnn's Services & Referrals policy, verbatim, as a gold-framed certificate. */
 export default function ServiceAvailabilityCard({ showClientInformation = false }: ServiceAvailabilityCardProps) {
   const policy = siteConfig.serviceAvailability.referralPolicy;
 
   return (
-    <div className="brand-panel max-w-3xl mx-auto p-5 sm:p-7 md:p-9 text-center">
-      <h2 className="text-2xl sm:text-3xl font-bold font-heading text-text-primary text-balance">{policy.title}</h2>
-      {policy.paragraphs.map((paragraph) => (
-        <p
-          key={paragraph}
-          className="mt-3 text-left sm:text-center text-pretty text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto"
-        >
-          {paragraph}
+    <CertificatePanel
+      title={policy.title}
+      footer={
+        showClientInformation && (
+          <div className="flex justify-center">
+            <Button
+              href="/get-support"
+              variant="primary"
+              icon={<ArrowRightIcon className="h-5 w-5" />}
+              iconPosition="right"
+            >
+              Client Information
+            </Button>
+          </div>
+        )
+      }
+    >
+      <div className="mx-auto max-w-2xl space-y-4 text-left text-base leading-relaxed text-text-secondary text-pretty sm:text-center sm:text-lg">
+        {policy.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <p className="border-t border-brand-gold/30 pt-4 text-sm sm:text-base">
+          <strong className="text-brand-primary">{policy.noteLabel}</strong> {policy.note}
         </p>
-      ))}
-
-      <p className="mt-6 border-t border-brand-light/90 pt-4 text-left sm:text-center text-pretty text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto">
-        <strong className="text-brand-primary">{policy.noteLabel}</strong> {policy.note}
-      </p>
-
-      {showClientInformation && (
-        <div className="mt-5 flex justify-center">
-          <Button href="/get-support" variant="outline">
-            Client Information
-          </Button>
-        </div>
-      )}
-    </div>
+      </div>
+    </CertificatePanel>
   );
 }
