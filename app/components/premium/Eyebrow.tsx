@@ -21,6 +21,7 @@ export default function Eyebrow({
 
   return (
     <Tag
+      data-eyebrow={align}
       className={`flex items-center gap-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] ${color} ${
         align === "center" ? "justify-center" : ""
       } ${className}`}

@@ -33,7 +33,7 @@ export default function AboutPage() {
       {/* Mission as a pull quote, same treatment as Home. */}
       <Section variant="paper" padding="xl" className="pt-20 md:pt-28">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
-          <Reveal>
+          <Reveal className="phone-intro">
             <Eyebrow>Who we are</Eyebrow>
             <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
               {aboutContent.mission.title}

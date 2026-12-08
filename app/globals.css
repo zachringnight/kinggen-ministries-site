@@ -696,6 +696,48 @@ blockquote {
   }
 }
 
+/* Short introductions have one visual axis when stacked. */
+[data-eyebrow="center"] {
+  --eyebrow-end: block;
+}
+[data-eyebrow]::after {
+  content: "";
+  display: var(--eyebrow-end, none);
+  width: 2.25rem;
+  height: 1.5px;
+  flex-shrink: 0;
+  background: var(--brand-gold);
+}
+
+@media (width < 40rem) {
+  .phone-intro {
+    text-align: center;
+  }
+  .phone-intro [data-eyebrow] {
+    justify-content: center;
+    --eyebrow-end: block;
+  }
+  .phone-intro p {
+    margin-inline: auto;
+  }
+  .phone-intro :is(h1, h2, p) {
+    text-wrap: balance;
+  }
+}
+@media (width < 64rem) {
+  .highlights-intro {
+    text-align: center;
+  }
+  .highlights-intro [data-eyebrow] {
+    justify-content: center;
+    --eyebrow-end: block;
+  }
+  .highlights-intro p {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+}
+
 /* Each card keeps its angle and position when brought to the front. */
 [data-card-stack] {
   display: grid;
@@ -732,6 +774,29 @@ blockquote {
 @media (width < 40rem) {
   [data-card-stack] {
     touch-action: pan-y pinch-zoom;
+    max-width: 31rem;
+    padding: 0.75rem 0.9rem 1.85rem;
+  }
+  [data-card-stack] > div {
+    width: 54%;
+  }
+  [data-card-stack] > :first-child {
+    margin-top: 2rem;
+    rotate: -10deg;
+  }
+  [data-card-stack] > :last-child {
+    margin-top: 2rem;
+    rotate: 10deg;
+  }
+  [data-card-stack] .paper-panel {
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 16px -8px rgb(28 45 28 / 34%);
+  }
+  [data-card-stack] .highlight-art {
+    margin: 0.35rem;
+  }
+  [data-card-stack] .highlight-caption {
+    display: none;
   }
   [data-card-stack] > [data-front] {
     z-index: 3;
@@ -740,9 +805,10 @@ blockquote {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--surface-border-light);
     background: white;
-    font-size: 1.125rem;
   }
 }
 

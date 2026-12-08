@@ -27,7 +27,7 @@ export default function InnerPageHero({
       className={`surface-sanctuary hero-curve hero-under-header relative isolate flex w-full items-center overflow-hidden ${minHeightClassName}`}
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_8rem] md:pb-20 md:pt-14">
-        <div className="max-w-3xl">
+        <div className="phone-intro max-w-3xl">
           {eyebrow && (
             <Eyebrow tone="gold-light" className="mb-4">
               {eyebrow}

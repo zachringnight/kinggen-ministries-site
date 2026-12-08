@@ -20,7 +20,7 @@ export default function HomeHero({ referralsOpen }: HomeHeroProps) {
       className="surface-sanctuary hero-curve hero-under-header relative isolate overflow-hidden"
     >
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-24 pt-14 sm:grid-cols-[minmax(0,1fr)_minmax(10rem,0.55fr)] sm:gap-6 sm:px-6 sm:pb-28 sm:pt-14 lg:px-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16 lg:pb-32 lg:pt-16">
-        <div className="max-w-3xl">
+        <div className="phone-intro max-w-3xl">
           <Eyebrow tone="gold-light">{homeContent.hero.eyebrow}</Eyebrow>
           <AccentHeadline
             text={headline}

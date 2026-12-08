@@ -65,7 +65,7 @@ export default function Home() {
       {/* About */}
       <Section variant="paper" padding="xl" className="pt-14 md:pt-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <Reveal>
+          <Reveal className="phone-intro">
             <Eyebrow>Who we are</Eyebrow>
             <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
               {homeContent.about.title}
@@ -90,7 +90,7 @@ export default function Home() {
 
       {/* Services */}
       <Section variant="paper" padding="xl" className="pt-4 md:pt-6">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="phone-intro mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal>
             <Eyebrow>What we offer</Eyebrow>
             <h2 className="mt-5 font-heading text-5xl font-semibold text-text-primary md:text-6xl">
@@ -169,30 +169,30 @@ export default function Home() {
       </Section>
 
       {/* Instagram */}
-      <Section variant="paper" padding="xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <Reveal className="min-w-0">
+      <Section id="instagram" variant="paper" padding="xl">
+        <div className="grid items-center gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-12 lg:gap-y-0">
+          <div className="highlights-intro min-w-0 lg:self-end">
             <Eyebrow>@kinggenministries</Eyebrow>
-            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
+            <h2 className="mt-4 font-heading text-[clamp(2.4rem,8vw,3rem)] font-semibold leading-[1.02] text-balance text-text-primary md:text-6xl">
               Encouragement on Instagram
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-text-secondary">
-              Follow @kinggenministries for Scripture, prayer, mental health encouragement, and ministry updates.
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-text-secondary">
+              Scripture, prayer, mental health encouragement, and ministry updates.
             </p>
-            <div className="mt-7">
-              <Button
-                href={siteConfig.social.instagram}
-                variant="primary"
-                external
-                icon={<InstagramIcon className="h-5 w-5" />}
-              >
-                Follow @kinggenministries
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={stagger(1)} className="min-w-0">
+          </div>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <InstagramHighlights highlights={siteConfig.social.instagramHighlights} />
-          </Reveal>
+          </div>
+          <div className="justify-self-center lg:col-start-1 lg:row-start-2 lg:mt-7 lg:self-start lg:justify-self-start">
+            <Button
+              href={siteConfig.social.instagram}
+              variant="primary"
+              external
+              icon={<InstagramIcon className="h-5 w-5" />}
+            >
+              Follow @kinggenministries
+            </Button>
+          </div>
         </div>
       </Section>
 
