@@ -4,13 +4,17 @@ import {
   CheckCircleIcon,
   ArrowRightIcon,
   CrossIcon,
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
   InnerPageHero,
+  Reveal,
+  stagger,
+  Eyebrow,
+  GlassPanel,
+  PaperPanel,
 } from "../components";
 import { aboutContent } from "../content";
 import { siteConfig } from "../config/site";
+
+const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
 
 export default function AboutPage() {
   return (
@@ -18,7 +22,7 @@ export default function AboutPage() {
       <InnerPageHero
         title={aboutContent.hero.title}
         subtitle={
-          siteConfig.serviceAvailability.acceptingExternalReferrals
+          referralsOpen
             ? aboutContent.hero.subtitle
             : "A Gospel-centered counseling ministry serving women referred through participating churches and ministries."
         }
@@ -27,102 +31,107 @@ export default function AboutPage() {
         eyebrow="Our Story & Approach"
       />
 
-      <Section variant="cross-light" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex justify-center mb-6">
-              <CrossIcon className="w-6 h-6 text-brand-primary/50" strokeWidth={1.5} />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-6">
+      {/* Mission as a pull quote, same treatment as Home. */}
+      <Section variant="paper" padding="xl" className="pt-20 md:pt-28">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+          <Reveal>
+            <Eyebrow>Who we are</Eyebrow>
+            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
               {aboutContent.mission.title}
             </h2>
-            <p className="text-lg text-text-secondary leading-relaxed">{aboutContent.mission.body}</p>
-          </div>
-        </FadeIn>
+          </Reveal>
+          <Reveal delay={stagger(1)} className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute -left-2 -top-14 font-heading text-[9rem] leading-none text-brand-gold/45 md:-top-16"
+            >
+              &ldquo;
+            </span>
+            <p className="relative pt-10 font-heading text-2xl italic leading-[1.4] text-text-primary text-pretty md:pt-0 md:text-[2.1rem]">
+              {aboutContent.mission.body}
+            </p>
+          </Reveal>
+        </div>
       </Section>
 
-      <Section variant="cross-green" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto">
-            <div className="flex justify-center mb-4">
-              <CrossIcon className="w-7 h-7 text-white/55" strokeWidth={1.5} />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-white mb-6 text-center">
+      {/* Heart and approach: split on sanctuary, expectations as glass cards. */}
+      <Section variant="sanctuary" glow="left" padding="xl">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <Eyebrow tone="gold-light">Our heart</Eyebrow>
+            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-white md:text-6xl">
               {aboutContent.approach.title}
             </h2>
-            <p className="text-lg text-white/95 mb-8 text-center leading-relaxed">{aboutContent.approach.body}</p>
-            <p className="text-lg text-white mb-6 text-center">{aboutContent.approach.expectationsLabel}</p>
-          </div>
-        </FadeIn>
-
-        <StaggerContainer staggerDelay={0.1} className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-          {aboutContent.approach.expectations.map((item, i) => (
-            <StaggerItem key={i}>
-              <div className="brand-panel-dark rounded-xl flex items-center gap-3 p-4">
-                <CheckCircleIcon className="w-5 h-5 text-white flex-shrink-0" />
-                <p className="text-white">{item}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Section>
-
-      <Section variant="art-cream" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold font-heading text-text-primary mb-4">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? aboutContent.referrers.title
-                : siteConfig.serviceAvailability.referralPolicy.title}
-            </h2>
-            <p className="text-lg text-text-secondary mb-8">
-              {siteConfig.serviceAvailability.acceptingExternalReferrals
-                ? aboutContent.referrers.subtitle
-                : siteConfig.serviceAvailability.notice}
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90 text-pretty">
+              {aboutContent.approach.body}
             </p>
-            {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
-              <Button
-                href="/for-referrers"
-                variant="primary"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
-                iconPosition="right"
-              >
-                For Referrers
-              </Button>
-            ) : (
-              <Button
-                href="/get-support"
-                variant="primary"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
-                iconPosition="right"
-              >
-                Client Information
-              </Button>
-            )}
-          </div>
-        </FadeIn>
-      </Section>
-
-      <Section id="speaking" variant="cross-green" padding="xl">
-        <FadeIn>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4 text-center">
-              {aboutContent.speaking.title}
-            </h2>
-            <p className="text-base sm:text-lg text-white/95 mb-10 text-center max-w-2xl mx-auto">
-              {aboutContent.speaking.body}
-            </p>
-
-            <div className="grid md:grid-cols-3 gap-4 md:gap-6 mb-10">
-              {aboutContent.speaking.venues.map((venue) => (
-                <div key={venue.title} className="brand-panel-dark rounded-xl p-5 md:p-6 text-center h-full">
-                  <h3 className="font-bold text-white mb-2">{venue.title}</h3>
-                  <p className="text-sm text-white/95">{venue.description}</p>
-                </div>
+          </Reveal>
+          <div className="min-w-0">
+            <Reveal delay={stagger(1)}>
+              <p className="font-heading text-2xl italic text-brand-gold-light">
+                {aboutContent.approach.expectationsLabel}
+              </p>
+            </Reveal>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {aboutContent.approach.expectations.map((item, i) => (
+                <Reveal as="li" key={item} delay={stagger(i + 1)}>
+                  <GlassPanel className="flex h-full items-center gap-3 rounded-2xl p-5">
+                    <CheckCircleIcon className="h-5 w-5 shrink-0 text-brand-gold-light" />
+                    <span className="text-white">{item}</span>
+                  </GlassPanel>
+                </Reveal>
               ))}
-            </div>
+            </ul>
           </div>
-        </FadeIn>
+        </div>
+      </Section>
+
+      <Section variant="paper" padding="lg">
+        <Reveal>
+          <PaperPanel accent="corner" className="mx-auto max-w-3xl p-8 text-center md:p-12">
+            <CrossIcon className="mx-auto h-6 w-6 text-brand-gold" strokeWidth={1.5} />
+            <h2 className="mt-4 font-heading text-3xl font-semibold text-text-primary text-balance md:text-4xl">
+              {referralsOpen ? aboutContent.referrers.title : siteConfig.serviceAvailability.referralPolicy.title}
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-secondary">
+              {referralsOpen ? aboutContent.referrers.subtitle : siteConfig.serviceAvailability.notice}
+            </p>
+            <div className="mt-7">
+              <Button
+                href={referralsOpen ? "/for-referrers" : "/get-support"}
+                variant="primary"
+                icon={<ArrowRightIcon className="h-5 w-5" />}
+                iconPosition="right"
+              >
+                {referralsOpen ? "For Referrers" : "Client Information"}
+              </Button>
+            </div>
+          </PaperPanel>
+        </Reveal>
+      </Section>
+
+      <Section id="speaking" variant="paper" padding="xl" className="pt-4 md:pt-6">
+        <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+          <Eyebrow align="center">Speaking</Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary text-balance md:text-5xl">
+            {aboutContent.speaking.title}
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-text-secondary">{aboutContent.speaking.body}</p>
+        </Reveal>
+
+        <ul className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+          {aboutContent.speaking.venues.map((venue, i) => (
+            <Reveal as="li" key={venue.title} delay={stagger(i)}>
+              <PaperPanel accent="none" interactive className="gold-frame h-full p-7 text-center">
+                <span aria-hidden="true" className="font-heading text-3xl text-brand-gold">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-3 font-heading text-2xl font-semibold text-text-primary">{venue.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-secondary">{venue.description}</p>
+              </PaperPanel>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
     </>
   );
