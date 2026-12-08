@@ -115,7 +115,7 @@ export default function RootLayout({
         </a>
         <MotionReady />
         <Header />
-        <main id="main-content" className="flex-grow">
+        <main id="main-content" className="flex-grow bg-brand-cream">
           {children}
         </main>
         <BackToTopButton />

@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import Home from "../../page";
 import HomeHero from "./HomeHero";
 
 vi.mock("next/link", () => ({
@@ -15,6 +16,20 @@ vi.mock("next/image", () => ({
 }));
 
 afterEach(cleanup);
+
+beforeAll(() => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    },
+  );
+});
 
 describe("HomeHero", () => {
   it("home hero has one h1 with the gold accent and marks itself for the header overlay", () => {
@@ -33,5 +48,30 @@ describe("HomeHero", () => {
     const link = screen.getByRole("link", { name: /Client Information/ });
     expect(link.getAttribute("href")).toBe("/get-support");
     expect(link.className).toContain("btn-gold-sweep");
+  });
+});
+
+describe("Home page", () => {
+  it("home has exactly one h1 and the section h2s in order", () => {
+    render(<Home />);
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(h2s).toEqual([
+      "About our ministry",
+      "Our services",
+      "Sustaining compassionate, Gospel-centered care for the women KingGen serves.",
+      "Encouragement on Instagram",
+      "Invite LeeAnn to speak",
+      "Help sustain care for women in need",
+    ]);
+  });
+
+  it("donate panel marks the footer overlap and keeps the EIN", () => {
+    const { container } = render(<Home />);
+
+    const panel = container.querySelector("[data-overlap-footer]");
+    expect(panel).not.toBeNull();
+    expect(panel?.textContent).toContain("33-3032264");
   });
 });

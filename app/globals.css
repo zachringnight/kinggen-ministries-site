@@ -732,3 +732,9 @@ body:has([data-overlap-footer]) .footer-inner {
     padding-top: 9rem;
   }
 }
+
+/* Page content sits above the footer so the home donate panel can overlap it. */
+.route-fade {
+  position: relative;
+  z-index: 1;
+}

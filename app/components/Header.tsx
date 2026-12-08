@@ -162,7 +162,7 @@ export default function Header({
             >
               <BrandMark theme={overlay ? "dark" : "light"} size={30} className="shrink-0" />
               <span
-                className={`${overlay ? "text-white" : "text-brand-primary"} transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap`}
+                className={`${overlay ? "text-white" : "text-brand-primary"} max-[359px]:hidden transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap`}
               >
                 KingGen Ministries
               </span>
@@ -227,7 +227,7 @@ export default function Header({
                 type="button"
                 className={`p-2.5 rounded-full transition-colors ${
                   overlay
-                    ? "bg-white/10 text-white border border-white/30 hover:bg-white/20"
+                    ? "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20"
                     : "bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary"
                 } ${mobileMenuOpen ? "invisible pointer-events-none" : ""}`}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

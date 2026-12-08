@@ -132,6 +132,8 @@ interface ImpactStat {
 interface ImpactCounterSectionProps {
   stats: ImpactStat[];
   className?: string;
+  /** "gold": large gold numerals with thin gold rules between items (premium sanctuary band). */
+  tone?: "white" | "gold";
 }
 
 // Static class names so Tailwind can see them: the desktop row has one column per stat.
@@ -142,7 +144,8 @@ const desktopColumns: Record<number, string> = {
   4: "md:grid-cols-4",
 };
 
-export function ImpactCounterSection({ stats, className = "" }: ImpactCounterSectionProps) {
+export function ImpactCounterSection({ stats, className = "", tone = "white" }: ImpactCounterSectionProps) {
+  const gold = tone === "gold";
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px", amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
@@ -161,9 +164,15 @@ export function ImpactCounterSection({ stats, className = "" }: ImpactCounterSec
             shouldReduceMotion ? { opacity: 1, y: 0 } : isInView ? { opacity: 1, y: 0 } : { opacity: 0.3, y: 20 }
           }
           transition={{ duration: 0.45, delay: Math.min(index * 0.1, 0.3) }}
-          className="scroll-animated text-center"
+          className={`scroll-animated text-center ${gold ? "md:border-l md:border-brand-gold-light/30 md:first:border-l-0 md:px-6" : ""}`}
         >
-          <div className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-white mb-2">
+          <div
+            className={
+              gold
+                ? "text-[clamp(2.75rem,5vw,4.25rem)] whitespace-nowrap font-semibold font-heading leading-none text-brand-gold-light mb-3"
+                : "text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-white mb-2"
+            }
+          >
             {stat.animate === false ? (
               <span>{stat.staticValue ?? `${stat.prefix ?? ""}${stat.value}${stat.suffix ?? ""}`}</span>
             ) : (
