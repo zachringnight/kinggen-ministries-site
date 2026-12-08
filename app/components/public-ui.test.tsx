@@ -177,7 +177,9 @@ describe("closed service availability", () => {
 describe("footer address", () => {
   it("links the address to Google Maps in a new tab", () => {
     render(<Footer />);
-    const link = screen.getByRole("link", { name: /on Google Maps/i });
+    const link = screen.getByRole("link", {
+      name: "1540 Keller Parkway, Suite 108, Box 102, Keller, TX 76248 on Google Maps (opens in a new tab)",
+    });
     expect(link.getAttribute("href")).toBe(
       "https://www.google.com/maps/search/?api=1&query=1540%20Keller%20Parkway%2C%20Keller%2C%20TX%2076248",
     );

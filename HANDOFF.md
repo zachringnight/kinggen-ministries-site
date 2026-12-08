@@ -51,3 +51,11 @@ At phone widths, the shared page introductions and the homepage section introduc
 The homepage section can be opened at `/#instagram`. The phone fan exposes more of the side artwork and shows one caption below the cards that follows the current selection. All three artworks remain intact. The desktop fan retains its original card positions, captions and focus behavior.
 
 Release branch `codex/kinggen-fan-composition` targets `Claude/main`. Lint, type checking, 91 tests, the production build and route smoke checks passed locally. Chromium browser checks covered 320 to 1440 pixels with both motion preferences. WebKit iPhone 13 emulation verified touch selection and navigation. A revert of this release restores the previous alignment and phone fan.
+
+### Address links and build recovery
+
+PR #97 merged as `8869d55`. Its preview passed, but Vercel’s production build failed in the Google font loader before publishing the Maps links. The follow-up branch `codex/kinggen-address-release` targets `Claude/main`.
+
+The footer link derives its accessible name from the complete displayed address, including Suite 108, Box 102, followed by the Maps destination and new-tab notice. Both Maps links search for the street address. The build uses the original Latin variable WOFF2 files for Cormorant Garamond and Nunito Sans through the local font loader. Their Open Font Licenses are alongside the assets.
+
+Local lint, types, 92 tests, production build, and route checks passed. Browser checks at 390 and 1280 pixels confirmed both Maps links opened the configured destination in a new tab and both families loaded in normal and italic. For rollback, use the last working production deployment before #97.

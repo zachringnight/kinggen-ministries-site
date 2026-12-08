@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { pageMetadata } from "./config/page-metadata";
 import { siteConfig } from "./config/site";
 import { Header, Footer, BackToTopButton } from "./components";
 
-const fontHeading = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  style: ["normal", "italic"],
+const fontHeading = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-normal.woff2", weight: "600 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "600 700", style: "italic" },
+  ],
   variable: "--font-heading-loader",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
-const fontSans = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
+const fontSans = localFont({
+  src: [
+    { path: "./fonts/nunito-sans-normal.woff2", weight: "300 800", style: "normal" },
+    { path: "./fonts/nunito-sans-italic.woff2", weight: "300 800", style: "italic" },
+  ],
   variable: "--font-sans-loader",
   display: "swap",
 });
