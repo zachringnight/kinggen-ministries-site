@@ -73,49 +73,6 @@ export function AnimatedCounter({
 }
 
 // ============================================
-// SCROLL-TRIGGERED NUMBER
-// ============================================
-
-interface ScrollNumberProps {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  className?: string;
-}
-
-export function ScrollNumber({ value, suffix = "", prefix = "", className = "" }: ScrollNumberProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const motionValue = useMotionValue(value);
-  const springValue = useSpring(motionValue, { stiffness: 50, damping: 20 });
-  // Same SSR-safe default as AnimatedCounter: render the real number even if
-  // hydration or the spring animation never runs.
-  const [displayValue, setDisplayValue] = useState(value);
-
-  useEffect(() => {
-    if (isInView) {
-      motionValue.set(0);
-      requestAnimationFrame(() => motionValue.set(value));
-    }
-  }, [isInView, motionValue, value]);
-
-  useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.round(latest));
-    });
-    return unsubscribe;
-  }, [springValue]);
-
-  return (
-    <span ref={ref} className={className}>
-      {prefix}
-      {displayValue.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
-
-// ============================================
 // IMPACT COUNTER SECTION
 // ============================================
 
