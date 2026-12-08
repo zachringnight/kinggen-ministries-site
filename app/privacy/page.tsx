@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Section, FadeIn, PageHero } from "../components";
+import { Section, PageHero, PaperPanel, Reveal } from "../components";
 import { privacyContent } from "../content";
 
 export const metadata: Metadata = {
@@ -10,25 +10,23 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      {/* Hero Section with KingGen branded background */}
       <PageHero title={privacyContent.hero.title} background="kinggen-branded" />
 
-      {/* Content Section with art */}
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto prose prose-lg">
+      <Section variant="paper" padding="xl">
+        <Reveal>
+          <PaperPanel accent="corner" className="mx-auto max-w-3xl p-7 md:p-12">
             <p className="text-lg text-text-secondary leading-relaxed mb-6">{privacyContent.intro}</p>
 
             <ul className="space-y-4 list-none p-0">
               {/* The last point is the emergency notice, rendered below with emphasis. */}
               {privacyContent.points.slice(0, -1).map((point) => (
                 <li key={point} className="flex items-start gap-3 text-text-secondary">
-                  <span className="text-brand-primary font-bold">•</span>
+                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                   <span>{point}</span>
                 </li>
               ))}
-              <li className="flex items-start gap-3 text-text-secondary">
-                <span className="text-brand-primary font-bold">•</span>
+              <li className="flex items-start gap-3 border-t border-brand-gold/30 pt-4 text-text-primary">
+                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                 <span>
                   KingGen Ministries is not an emergency service. If you are in immediate danger, call{" "}
                   <strong>911</strong>. If you are experiencing thoughts of self-harm, call or text <strong>988</strong>{" "}
@@ -36,8 +34,8 @@ export default function PrivacyPage() {
                 </span>
               </li>
             </ul>
-          </div>
-        </FadeIn>
+          </PaperPanel>
+        </Reveal>
       </Section>
     </>
   );

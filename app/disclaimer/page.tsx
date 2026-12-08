@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Section, FadeIn, PageHero } from "../components";
+import { Section, PageHero, PaperPanel, Reveal } from "../components";
 import { disclaimerContent } from "../content";
 
 export const metadata: Metadata = {
@@ -10,13 +10,11 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <>
-      {/* Hero Section with KingGen branded background */}
       <PageHero title={disclaimerContent.hero.title} background="kinggen-branded" />
 
-      {/* Content Section with art */}
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto">
+      <Section variant="paper" padding="xl">
+        <Reveal>
+          <PaperPanel accent="corner" className="mx-auto max-w-3xl p-7 md:p-12">
             <p className="text-lg text-text-secondary leading-relaxed mb-6">{disclaimerContent.intro}</p>
 
             <div className="bg-red-50 border border-red-200 rounded-2xl p-6">
@@ -27,8 +25,8 @@ export default function DisclaimerPage() {
                 If you are experiencing thoughts of self-harm, call or text <strong>988</strong> (United States).
               </p>
             </div>
-          </div>
-        </FadeIn>
+          </PaperPanel>
+        </Reveal>
       </Section>
     </>
   );
