@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Button from "../Button";
+import Section from "../Section";
 import { BentoGrid, BentoItem, CertificatePanel, Eyebrow, PaperPanel } from ".";
 
 vi.mock("next/link", () => ({
@@ -45,6 +46,35 @@ describe("premium primitives", () => {
     render(<PaperPanel>Paper</PaperPanel>);
 
     expect(screen.getByText("Paper").className).toContain("gold-hairline");
+  });
+
+  it("sanctuary section is dark and renders a glow when asked", () => {
+    const { container } = render(
+      <Section variant="sanctuary" glow="left">
+        Dark
+      </Section>,
+    );
+
+    const section = container.querySelector("section");
+    expect(section?.className).toContain("section-dark");
+    expect(container.querySelector(".gold-glow")).not.toBeNull();
+  });
+
+  it("paper section is light without a dark overlay", () => {
+    const { container } = render(<Section variant="paper">Light</Section>);
+
+    expect(container.querySelector("section")?.className).toContain("section-light");
+    expect(container.querySelector(".brand-surface-dark-overlay")).toBeNull();
+  });
+
+  it("overlapTop pulls the section up", () => {
+    const { container } = render(
+      <Section variant="paper" overlapTop>
+        Strip
+      </Section>,
+    );
+
+    expect(container.querySelector("section")?.className).toContain("-mt-16");
   });
 
   it("gold Button carries the sweep class and other variants do not", () => {
