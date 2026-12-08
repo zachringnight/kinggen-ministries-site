@@ -1,12 +1,21 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import type { AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Button from "../Button";
 import Section from "../Section";
+import InnerPageHero from "../InnerPageHero";
+import { PageHero } from "../Hero";
 import { BentoGrid, BentoItem, CertificatePanel, Eyebrow, PaperPanel } from ".";
 
 vi.mock("next/link", () => ({
   default: ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a>,
+}));
+
+vi.mock("next/image", () => ({
+  default: ({ priority: _p, alt = "", ...props }: ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt={alt} {...props} />
+  ),
 }));
 
 afterEach(cleanup);
@@ -89,5 +98,27 @@ describe("premium primitives", () => {
 
     expect(screen.getByRole("link", { name: "Gold action" }).className).toContain("btn-gold-sweep");
     expect(screen.getByRole("link", { name: "Green action" }).className).not.toContain("btn-gold-sweep");
+  });
+});
+
+describe("inner page hero", () => {
+  it("InnerPageHero keeps one h1, the eyebrow and marks the header overlay", () => {
+    const { container } = render(
+      <InnerPageHero title="Our Services" subtitle="Care for women" eyebrow="What we offer" />,
+    );
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1, name: "Our Services" })).toBeTruthy();
+    expect(screen.getByText("What we offer")).toBeTruthy();
+    const section = container.querySelector("section");
+    expect(section?.hasAttribute("data-header-overlay")).toBe(true);
+    expect(section?.className).toContain("hero-curve");
+  });
+
+  it("PageHero renders through the same premium inner hero", () => {
+    const { container } = render(<PageHero title="Privacy" />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Privacy" })).toBeTruthy();
+    expect(container.querySelector("section")?.hasAttribute("data-header-overlay")).toBe(true);
   });
 });
