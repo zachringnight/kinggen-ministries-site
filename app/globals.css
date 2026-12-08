@@ -712,3 +712,23 @@ blockquote {
     opacity: 1;
   }
 }
+
+/* Header over a dark hero */
+.brand-nav-shell::before {
+  transition: opacity 300ms ease;
+}
+
+.brand-nav-shell[data-overlay="true"]::before {
+  opacity: 0;
+}
+
+/* Home closing panel overlaps into the footer */
+body:has([data-overlap-footer]) .footer-inner {
+  padding-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  body:has([data-overlap-footer]) .footer-inner {
+    padding-top: 9rem;
+  }
+}

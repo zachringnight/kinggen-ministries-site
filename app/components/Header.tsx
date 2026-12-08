@@ -29,6 +29,7 @@ export default function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [heroPresent, setHeroPresent] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -47,6 +48,27 @@ export default function Header({
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    // Heroes that can sit under a transparent header mark themselves with data-header-overlay.
+    const checkHero = () => setHeroPresent(document.querySelector("[data-header-overlay]") !== null);
+    checkHero();
+  }, [pathname]);
+
+  const overlay = heroPresent && !scrolled && !mobileMenuOpen;
+
+  const navLinkClass = (active: boolean) =>
+    `relative px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg after:absolute after:left-3 after:right-3 after:bottom-1 after:h-[2px] after:rounded-full after:bg-brand-gold after:origin-left after:transition-transform after:duration-300 ${
+      active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100 focus-visible:after:scale-x-100"
+    } ${
+      overlay
+        ? active
+          ? "text-white"
+          : "text-white/85 hover:text-white"
+        : active
+          ? "text-brand-primary"
+          : "text-brand-primary/85 hover:text-brand-primary"
+    }`;
 
   useEffect(() => {
     const handleResize = () => {
@@ -122,10 +144,13 @@ export default function Header({
     <>
       <header
         ref={headerRef}
+        data-overlay={overlay ? "true" : "false"}
         className={`sticky top-0 z-50 brand-nav-shell transition-all duration-300 ${
-          scrolled || mobileMenuOpen
-            ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-brand-light/70"
-            : "bg-white/92 backdrop-blur-sm border-b border-brand-light/55"
+          overlay
+            ? "bg-transparent border-b border-transparent"
+            : scrolled || mobileMenuOpen
+              ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-brand-light/70"
+              : "bg-white/92 backdrop-blur-sm border-b border-brand-light/55"
         }`}
       >
         <nav className="relative z-10 container mx-auto px-4 lg:px-8">
@@ -135,8 +160,10 @@ export default function Header({
               className="flex min-h-11 items-center gap-2.5 flex-shrink-0 pr-1"
               aria-label="KingGen Ministries Home"
             >
-              <BrandMark theme="light" size={30} className="shrink-0" />
-              <span className="text-brand-primary font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap">
+              <BrandMark theme={overlay ? "dark" : "light"} size={30} className="shrink-0" />
+              <span
+                className={`${overlay ? "text-white" : "text-brand-primary"} transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap`}
+              >
                 KingGen Ministries
               </span>
             </Link>
@@ -149,11 +176,7 @@ export default function Header({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg border border-transparent ${
-                      active
-                        ? "text-brand-primary bg-white/88 border-brand-light/85"
-                        : "text-brand-primary/85 hover:text-brand-primary hover:bg-white/70 hover:border-brand-light/60"
-                    }`}
+                    className={navLinkClass(active)}
                   >
                     {item.label}
                   </Link>
@@ -162,11 +185,7 @@ export default function Header({
 
               {secondaryLinks.map((item) => {
                 const active = !item.external && isActiveLink(item.href);
-                const className = `px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg border border-transparent ${
-                  active
-                    ? "text-brand-primary bg-white/88 border-brand-light/85"
-                    : "text-brand-primary/85 hover:text-brand-primary hover:bg-white/70 hover:border-brand-light/60"
-                }`;
+                const className = navLinkClass(active);
 
                 return item.external ? (
                   <a
@@ -194,21 +213,23 @@ export default function Header({
             </div>
 
             <div className="hidden lg:block flex-shrink-0">
-              <Button href="/donate" variant="primary" size="sm" icon={<HeartIcon className="w-4 h-4" />}>
+              <Button href="/donate" variant="gold" size="sm" icon={<HeartIcon className="w-4 h-4" />}>
                 Donate
               </Button>
             </div>
 
             <div className="flex items-center gap-2 lg:hidden ml-auto">
-              <Button href="/donate" variant="primary" size="sm" className="text-xs px-4 min-h-11">
+              <Button href="/donate" variant="gold" size="sm" className="text-xs px-4 min-h-11">
                 Donate
               </Button>
               <button
                 ref={mobileMenuButtonRef}
                 type="button"
-                className={`p-2.5 rounded-lg bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary transition-colors ${
-                  mobileMenuOpen ? "invisible pointer-events-none" : ""
-                }`}
+                className={`p-2.5 rounded-full transition-colors ${
+                  overlay
+                    ? "bg-white/10 text-white border border-white/30 hover:bg-white/20"
+                    : "bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary"
+                } ${mobileMenuOpen ? "invisible pointer-events-none" : ""}`}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}

@@ -107,6 +107,47 @@ describe("public mobile UI", () => {
   });
 });
 
+describe("header overlay", () => {
+  const setScroll = (y: number) => Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+
+  afterEach(() => setScroll(0));
+
+  it("header overlays a marked hero at the top of the page", async () => {
+    setScroll(0);
+    render(
+      <>
+        <Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />
+        <section data-header-overlay="" />
+      </>,
+    );
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
+  });
+
+  it("header stays solid when no hero is marked", async () => {
+    setScroll(0);
+    render(<Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />);
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
+  });
+
+  it("header turns solid after scrolling", async () => {
+    setScroll(0);
+    render(
+      <>
+        <Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />
+        <section data-header-overlay="" />
+      </>,
+    );
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
+
+    setScroll(40);
+    fireEvent.scroll(window);
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
+  });
+});
+
 describe("closed service availability", () => {
   it("shows the Services & Referrals policy with the self-referral note last", () => {
     render(<ServiceAvailabilityCard showClientInformation />);
