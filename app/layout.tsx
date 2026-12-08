@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "./config/site";
-import { Header, Footer, BackToTopButton } from "./components";
+import { Header, Footer, BackToTopButton, MotionReady } from "./components";
 
 const fontHeading = Cormorant_Garamond({
   subsets: ["latin"],
@@ -113,6 +113,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <MotionReady />
         <Header />
         <main id="main-content" className="flex-grow">
           {children}
