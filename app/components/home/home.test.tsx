@@ -74,4 +74,10 @@ describe("Home page", () => {
     expect(panel).not.toBeNull();
     expect(panel?.textContent).toContain("33-3032264");
   });
+
+  it("keeps the phone swipe hint for the Instagram highlights", () => {
+    render(<Home />);
+
+    expect(screen.getByText("Swipe to explore highlights.")).toBeTruthy();
+  });
 });

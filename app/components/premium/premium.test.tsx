@@ -28,6 +28,18 @@ describe("premium primitives", () => {
     expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 
+  it("Eyebrow uses the AA gold by default and can render as a heading", () => {
+    render(
+      <>
+        <Eyebrow>Plain label</Eyebrow>
+        <Eyebrow as="h2">Mission statement</Eyebrow>
+      </>,
+    );
+
+    expect(screen.getByText("Plain label").parentElement?.className).toContain("text-brand-gold-deep");
+    expect(screen.getByRole("heading", { level: 2, name: "Mission statement" })).toBeTruthy();
+  });
+
   it("CertificatePanel renders heading at the requested level with a decorative seal", () => {
     const { container } = render(
       <CertificatePanel title="Services & Referrals" headingLevel={2}>

@@ -126,7 +126,7 @@ export function ImpactCounterSection({ stats, className = "", tone = "white" }: 
           <div
             className={
               gold
-                ? "text-[clamp(2.75rem,5vw,4.25rem)] whitespace-nowrap font-semibold font-heading leading-none text-brand-gold-light mb-3"
+                ? "text-[clamp(2.25rem,5vw,4.25rem)] whitespace-nowrap font-semibold font-heading leading-none text-brand-gold-light mb-3"
                 : "text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-white mb-2"
             }
           >

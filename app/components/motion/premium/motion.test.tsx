@@ -101,6 +101,20 @@ describe("AccentHeadline", () => {
     expect(heading.textContent).toBe(text);
   });
 
+  it("AccentHeadline keeps a real space between masked lines", () => {
+    const text = "Free Gospel-centered counseling for women in need.";
+    render(<AccentHeadline text={text} accent="for women" lines />);
+
+    const heading = screen.getByRole("heading", { level: 1 });
+    const lines = heading.querySelectorAll(".headline-line");
+    expect(lines).toHaveLength(3);
+    for (const line of lines) {
+      expect(line.textContent).toBe(line.textContent?.trim());
+      expect(line.nextSibling === null || line.nextSibling.textContent === " ").toBe(true);
+    }
+    expect(heading.textContent).toBe(text);
+  });
+
   it("AccentHeadline renders plain text when the accent is missing", () => {
     const text = "Free Gospel-centered counseling for women.";
     render(<AccentHeadline text={text} accent="for men." lines />);

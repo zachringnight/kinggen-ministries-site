@@ -34,4 +34,15 @@ describe("ImpactCounterSection", () => {
 
     expect((container.firstElementChild as HTMLElement).className).toContain("md:grid-cols-4");
   });
+
+  it("gold numerals start small enough that 501(c)(3) fits a 320px phone column", () => {
+    const { container } = render(
+      <ImpactCounterSection tone="gold" stats={[{ ...stat("Nonprofit"), staticValue: "501(c)(3)" }]} />,
+    );
+    const numeral = container.querySelector(".whitespace-nowrap") as HTMLElement;
+    const min = numeral.className.match(/clamp\(([\d.]+)rem/)?.[1];
+
+    // ~132px column at 320px; nine Cormorant glyphs run about 3.3em wide.
+    expect(Number(min)).toBeLessThanOrEqual(2.25);
+  });
 });

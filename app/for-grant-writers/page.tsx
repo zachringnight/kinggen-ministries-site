@@ -82,7 +82,9 @@ export default function ForGrantWriters() {
       <Section variant="sanctuary" glow="left" padding="xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <Reveal className="relative">
-            <Eyebrow tone="gold-light">{forGrantWritersContent.missionStatement.title}</Eyebrow>
+            <Eyebrow as="h2" tone="gold-light">
+              {forGrantWritersContent.missionStatement.title}
+            </Eyebrow>
             <span
               aria-hidden="true"
               className="absolute -left-2 top-4 font-heading text-[9rem] leading-none text-brand-gold-light/40"

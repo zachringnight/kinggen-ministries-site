@@ -7,6 +7,7 @@ import { Header, Footer, BackToTopButton, MotionReady } from "./components";
 const fontHeading = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-heading-loader",
   display: "swap",
 });

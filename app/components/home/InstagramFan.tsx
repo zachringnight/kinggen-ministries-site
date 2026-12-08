@@ -45,6 +45,7 @@ export default function InstagramFan({ highlights }: { highlights: Highlight[] }
           </div>
         ))}
       </div>
+      <p className="mt-1 text-center text-sm text-text-muted sm:hidden">Swipe to explore highlights.</p>
 
       <div className="relative mx-auto hidden h-[440px] w-full max-w-[640px] lg:block">
         {highlights.slice(0, 3).map((highlight, index) => (
