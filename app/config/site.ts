@@ -12,6 +12,14 @@ const referralPolicy = {
   noteLabel: "Please Note:",
   note: "We are unable to accept unsolicited requests for appointments or direct self-referrals. If you are interested in receiving services, please speak with your pastor or ministry representative about initiating a referral on your behalf.",
 };
+const address = {
+  line1: "KingGen Ministries",
+  line2: "1540 Keller Parkway",
+  line3: "Suite 108, Box 102",
+  city: "Keller",
+  state: "TX",
+  zip: "76248",
+};
 const instagramProfile = "https://www.instagram.com/kinggenministries/";
 
 export function normalizeSiteUrl(rawUrl: string | undefined): string {
@@ -50,14 +58,10 @@ export const siteConfig = {
     notice: availabilityNotice,
     referralPolicy,
   },
-  address: {
-    line1: "KingGen Ministries",
-    line2: "1540 Keller Parkway",
-    line3: "Suite 108, Box 102",
-    city: "Keller",
-    state: "TX",
-    zip: "76248",
-  },
+  address,
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${address.line2}, ${address.city}, ${address.state} ${address.zip}`,
+  )}`,
   ein: "33-3032264",
   paypalUrl: "https://www.paypal.com/ncp/payment/7BTC79TNBLL8E",
   social: {

@@ -3,6 +3,7 @@ import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import BackToTopButton from "./BackToTopButton";
+import Footer from "./Footer";
 import Header from "./Header";
 import ServiceAvailabilityCard from "./ServiceAvailabilityCard";
 import { siteConfig } from "../config/site";
@@ -170,5 +171,16 @@ describe("closed service availability", () => {
     expect(container.querySelector('[data-seal][aria-hidden="true"]')).not.toBeNull();
     expect(container.textContent).toContain(policy.note);
     for (const paragraph of policy.paragraphs) expect(container.textContent).toContain(paragraph);
+  });
+});
+
+describe("footer address", () => {
+  it("links the address to Google Maps in a new tab", () => {
+    render(<Footer />);
+    const link = screen.getByRole("link", { name: /on Google Maps/i });
+    expect(link.getAttribute("href")).toBe(
+      "https://www.google.com/maps/search/?api=1&query=1540%20Keller%20Parkway%2C%20Keller%2C%20TX%2076248",
+    );
+    expect(link.getAttribute("target")).toBe("_blank");
   });
 });

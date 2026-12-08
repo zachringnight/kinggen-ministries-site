@@ -34,12 +34,20 @@ export default function Footer() {
               </p>
 
               <div className="mt-4 flex flex-col gap-2 text-sm text-white/95">
-                <address className="not-italic inline-flex items-start gap-2 leading-snug">
-                  <LocationIcon className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  <span>
-                    {siteConfig.address.line2}, {siteConfig.address.line3}, {siteConfig.address.city},{" "}
-                    {siteConfig.address.state} {siteConfig.address.zip}
-                  </span>
+                <address className="not-italic">
+                  <a
+                    href={siteConfig.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-2 leading-snug underline-offset-4 hover:text-white hover:underline transition-colors"
+                    aria-label={`${siteConfig.address.line2}, ${siteConfig.address.city}, ${siteConfig.address.state} ${siteConfig.address.zip} on Google Maps (opens in a new tab)`}
+                  >
+                    <LocationIcon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <span>
+                      {siteConfig.address.line2}, {siteConfig.address.line3}, {siteConfig.address.city},{" "}
+                      {siteConfig.address.state} {siteConfig.address.zip}
+                    </span>
+                  </a>
                 </address>
               </div>
             </div>
