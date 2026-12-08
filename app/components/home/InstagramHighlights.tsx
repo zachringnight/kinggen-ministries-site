@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ExternalLinkIcon } from "../Icons";
+import { ChevronDownIcon, ExternalLinkIcon } from "../Icons";
 
 interface Highlight {
   src: string;
@@ -20,10 +20,10 @@ function Card({ highlight, sizes }: { highlight: Highlight; sizes: string }) {
       className="paper-panel block overflow-hidden focus-visible:outline-offset-4"
       aria-label={`${highlight.title}: open @kinggenministries on Instagram`}
     >
-      <div className="relative m-2 aspect-square bg-brand-light">
+      <div className="highlight-art relative m-2 aspect-square bg-brand-light">
         <Image src={highlight.src} alt={highlight.alt} fill className="object-contain" sizes={sizes} />
       </div>
-      <div className="flex items-center justify-between gap-2 px-3 py-3 text-sm sm:px-5 sm:py-4 sm:text-base">
+      <div className="highlight-caption flex items-center justify-between gap-2 px-3 py-3 text-sm sm:px-5 sm:py-4 sm:text-base">
         <span className="font-semibold text-text-primary">{highlight.title}</span>
         <ExternalLinkIcon className="h-4 w-4 shrink-0 text-brand-gold-dark" />
       </div>
@@ -78,20 +78,25 @@ export default function InstagramHighlights({ highlights }: { highlights: Highli
               gesture.current = null;
             }}
           >
-            <Card highlight={highlight} sizes="(max-width: 639px) 60vw, 270px" />
+            <Card highlight={highlight} sizes="(max-width: 639px) 54vw, 270px" />
           </div>
         ))}
       </div>
       {isFan ? (
-        <div className="mt-2 flex items-center justify-center gap-3 text-sm text-brand-primary sm:hidden">
+        <div className="mx-auto grid max-w-xs grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 text-center text-brand-primary sm:hidden">
           <button type="button" className="fan-step" aria-label="Previous highlight" onClick={() => step(-1)}>
-            ←
+            <ChevronDownIcon className="h-4 w-4 rotate-90" />
           </button>
-          <span role="status" className="tabular-nums">
-            {active + 1} of {highlights.length}
-          </span>
+          <div role="status" aria-atomic="true">
+            <p className="text-xs tabular-nums text-text-muted">
+              {active + 1} of {highlights.length}
+            </p>
+            <p className="font-heading text-xl font-semibold leading-tight text-text-primary">
+              {highlights[active].title}
+            </p>
+          </div>
           <button type="button" className="fan-step" aria-label="Next highlight" onClick={() => step(1)}>
-            →
+            <ChevronDownIcon className="h-4 w-4 -rotate-90" />
           </button>
         </div>
       ) : (

@@ -43,3 +43,11 @@ Phones now show the stationary three-card fan. Tap an exposed card to bring it f
 Below 640 pixels the header has an opaque cream surface in its own row. The menu starts beneath the header border. The homepage donation panel clears the footer below 768 pixels, and footer navigation uses two columns on small screens. The Services hero links directly to the approved referral policy at `/services#referrals`.
 
 The release branch is `codex/kinggen-phone-polish`, targeting `Claude/main`. Lint, types, 91 unit tests, the production build and route smoke checks passed locally. Phone verification included a WebKit iPhone 13 emulation with standard and reduced motion. Revert the merged change on the production branch to restore the prior layout.
+
+### Alignment and phone fan composition
+
+At phone widths, the shared page introductions and the homepage section introductions use centered headings and labels. Reading copy, navigation and service cards keep their left edge. Centered labels use a matching gold rule on either side. The Instagram introduction, artwork, caption and follow link share an axis in the single-column layout.
+
+The homepage section can be opened at `/#instagram`. The phone fan exposes more of the side artwork and shows one caption below the cards that follows the current selection. All three artworks remain intact. The desktop fan retains its original card positions, captions and focus behavior.
+
+Release branch `codex/kinggen-fan-composition` targets `Claude/main`. Lint, type checking, 91 tests, the production build and route smoke checks passed locally. Chromium browser checks covered 320 to 1440 pixels with both motion preferences. WebKit iPhone 13 emulation verified touch selection and navigation. A revert of this release restores the previous alignment and phone fan.

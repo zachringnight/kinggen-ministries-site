@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Home from "../../page";
@@ -80,12 +80,15 @@ describe("Home page", () => {
     render(<Home />);
 
     const status = screen.getByRole("status");
-    expect(status.textContent).toBe("2 of 3");
+    expect(within(status).getByText("2 of 3")).toBeTruthy();
+    expect(within(status).getByText("Hope for everyday life")).toBeTruthy();
     const next = screen.getByRole("button", { name: "Next highlight" });
     fireEvent.click(next);
-    expect(status.textContent).toBe("3 of 3");
+    expect(within(status).getByText("3 of 3")).toBeTruthy();
+    expect(within(status).getByText("Prayer and support")).toBeTruthy();
     fireEvent.click(next);
-    expect(status.textContent).toBe("1 of 3");
+    expect(within(status).getByText("1 of 3")).toBeTruthy();
+    expect(within(status).getByText("Scripture encouragement")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Previous highlight" }));
     expect(document.querySelector("[data-front]")).toBe(document.querySelector("[data-card-stack]")?.lastElementChild);
   });
