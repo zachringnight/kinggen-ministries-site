@@ -35,3 +35,11 @@ Local verification passed for lint, types, all 89 tests, production build and ro
 Public pages now include page-specific canonical and Open Graph URLs, titles and descriptions directly in the server-rendered head. The Services preview uses LeeAnn’s “Services & Referrals” title and opening paragraph. The shared 1200 × 630 JPEG uses the complete logo and is 50,136 bytes. Public pages retain the existing Apple touch icon.
 
 Local checks passed for ten rendered page previews, JPEG decoding, lint, types, 91 tests, the production build and route smoke checks. The local production build used the system TLS certificate store to fetch its existing Google Fonts.
+
+### Mobile header, footer and Instagram highlights
+
+Phones now show the stationary three-card fan. Tap an exposed card to bring it forward, then tap it to open Instagram. Horizontal swipes and the previous and next buttons cycle the cards. Vertical gestures scroll the page. At 640 CSS pixels and above, hover and keyboard focus still bring the card forward at its original angle.
+
+Below 640 pixels the header has an opaque cream surface in its own row. The menu starts beneath the header border. The homepage donation panel clears the footer below 768 pixels, and footer navigation uses two columns on small screens. The Services hero links directly to the approved referral policy at `/services#referrals`.
+
+The release branch is `codex/kinggen-phone-polish`, targeting `Claude/main`. Lint, types, 91 unit tests, the production build and route smoke checks passed locally. Phone verification included a WebKit iPhone 13 emulation with standard and reduced motion. Revert the merged change on the production branch to restore the prior layout.

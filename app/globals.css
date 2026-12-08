@@ -4,11 +4,13 @@
    any page with a [data-header-overlay] hero gets a transparent header until
    the header marks itself solid (scrolled or menu open). */
 @custom-variant nav-overlay {
-  body:has([data-header-overlay]) &.brand-nav-shell:not([data-solid="true"]) {
-    @slot;
-  }
-  body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"]) & {
-    @slot;
+  @media (min-width: 40rem) {
+    body:has([data-header-overlay]) &.brand-nav-shell:not([data-solid="true"]) {
+      @slot;
+    }
+    body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"]) & {
+      @slot;
+    }
   }
 }
 
@@ -473,13 +475,7 @@ blockquote {
     var(--brand-primary) 100%
   );
   --shadow-paper: 0 30px 60px -28px rgba(28, 45, 28, 0.34);
-  --header-h: 3rem;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --header-h: 3.5rem;
-  }
+  --header-h: 3.5rem;
 }
 
 /* Component classes live in the components layer so Tailwind utilities on the same element win. */
@@ -700,43 +696,69 @@ blockquote {
   }
 }
 
-/* Switch directly from the phone swipe row to the fan. */
+/* Each card keeps its angle and position when brought to the front. */
+[data-card-stack] {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: visible;
+  padding: 0.75rem 0.85rem 1.75rem;
+  align-items: start;
+  isolation: isolate;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+[data-card-stack] > div {
+  grid-area: 1 / 1;
+  width: min(62%, 250px);
+}
+
+[data-card-stack] > :first-child {
+  justify-self: start;
+  margin-top: 1.5rem;
+  rotate: -7deg;
+}
+
+[data-card-stack] > :nth-child(2) {
+  justify-self: center;
+  z-index: 1;
+}
+[data-card-stack] > :last-child {
+  justify-self: end;
+  margin-top: 1.5rem;
+  rotate: 7deg;
+}
+
+@media (width < 40rem) {
+  [data-card-stack] {
+    touch-action: pan-y pinch-zoom;
+  }
+  [data-card-stack] > [data-front] {
+    z-index: 3;
+  }
+  .fan-step {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: white;
+    font-size: 1.125rem;
+  }
+}
+
 @media (min-width: 40rem) {
   [data-card-stack] {
-    grid-template-columns: 1fr;
     padding: 1rem 1.5rem 2rem;
-    align-items: start;
-    isolation: isolate;
-    max-width: 40rem;
-    margin-inline: auto;
   }
-
   [data-card-stack] > div {
-    grid-area: 1 / 1;
     width: min(46%, 270px);
   }
-
-  [data-card-stack] > :first-child {
-    justify-self: start;
+  [data-card-stack] > :is(:first-child, :last-child) {
     margin-top: 2.5rem;
-    rotate: -7deg;
   }
-
-  [data-card-stack] > :nth-child(2) {
-    justify-self: center;
-    z-index: 1;
-  }
-
-  [data-card-stack] > :last-child {
-    justify-self: end;
-    margin-top: 2.5rem;
-    rotate: 7deg;
-  }
-
   [data-card-stack] > div:hover {
     z-index: 2;
   }
-
   [data-card-stack] > div:focus-within {
     z-index: 3;
   }
@@ -747,15 +769,26 @@ blockquote {
   transition: opacity 300ms ease;
 }
 
-body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"])::before {
-  opacity: 0;
+@media (min-width: 40rem) {
+  body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"])::before {
+    opacity: 0;
+  }
+}
+@media (width < 40rem) {
+  .brand-nav-shell {
+    background: var(--brand-cream);
+    transition: none;
+  }
+  .brand-nav-shell::before {
+    content: none;
+  }
+  .hero-under-header {
+    margin-top: 0;
+    padding-top: 0;
+  }
 }
 
 /* Home closing panel overlaps into the footer */
-body:has([data-overlap-footer]) .footer-inner {
-  padding-top: 7rem;
-}
-
 @media (min-width: 768px) {
   body:has([data-overlap-footer]) .footer-inner {
     padding-top: 9rem;

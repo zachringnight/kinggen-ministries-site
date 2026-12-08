@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "../config/site";
-import { LocationIcon, InstagramIcon, FacebookIcon, HeartIcon } from "./Icons";
-import Button from "./Button";
+import { LocationIcon, InstagramIcon, FacebookIcon } from "./Icons";
 import { BrandLockup } from "./Logo";
 
 export default function Footer() {
@@ -21,7 +20,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden">
       <div className="surface-sanctuary relative isolate">
-        <div className="footer-inner relative z-10 container mx-auto px-4 lg:px-8 py-10 md:py-12">
+        <div className="footer-inner relative z-10 container mx-auto px-4 lg:px-8 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:py-12">
           <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-6 mb-6">
             <div>
               <Link href="/" className="inline-flex items-center gap-3" aria-label="KingGen Ministries Home">
@@ -45,9 +44,9 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="lg:justify-self-end">
+            <div className="border-t border-white/20 pt-5 lg:justify-self-end lg:border-0 lg:pt-0">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-3">Explore</p>
-              <nav className="flex flex-col text-sm">
+              <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-4 text-sm lg:flex lg:flex-col">
                 {mainLinks.map((item) => (
                   <Link
                     key={item.href}
@@ -79,20 +78,11 @@ export default function Footer() {
                 >
                   <FacebookIcon className="w-4 h-4" />
                 </a>
-                <Button
-                  href="/donate"
-                  variant="white"
-                  size="sm"
-                  icon={<HeartIcon className="w-4 h-4" />}
-                  className="ml-2 min-h-11"
-                >
-                  Donate
-                </Button>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-4 border-t border-white/20 text-xs text-white/95">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 md:pr-16 pt-4 border-t border-white/20 text-xs text-white/95">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <p>
                 &copy; {currentYear} {siteConfig.name}

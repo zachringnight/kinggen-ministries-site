@@ -50,7 +50,16 @@ export default function ServicesPage() {
         }
         ariaLabel="Our Services"
         eyebrow="Our Counseling Care"
-      />
+      >
+        {!siteConfig.serviceAvailability.acceptingExternalReferrals && (
+          <a
+            className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-brand-gold-light underline-offset-4"
+            href="#referrals"
+          >
+            How referrals work
+          </a>
+        )}
+      </InnerPageHero>
 
       <Section variant="paper" padding="xl">
         <Reveal className="mx-auto mb-12 max-w-3xl text-center">
@@ -70,7 +79,7 @@ export default function ServicesPage() {
               <BentoItem key={service.title} span={layout.span}>
                 <Reveal delay={stagger(i)} className="h-full">
                   {layout.dark ? (
-                    <article className="surface-sanctuary relative isolate flex h-full min-h-[18rem] flex-col overflow-hidden rounded-[2rem] p-8 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:p-10">
+                    <article className="surface-sanctuary relative isolate flex h-full md:min-h-[18rem] flex-col overflow-hidden rounded-[2rem] p-6 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:p-10">
                       <div aria-hidden="true" className="gold-glow -right-[30%] -top-[45%] -z-10" />
                       <span
                         aria-hidden="true"
@@ -78,7 +87,7 @@ export default function ServicesPage() {
                       >
                         <Icon className="h-6 w-6 text-brand-gold-light" />
                       </span>
-                      <div className="mt-auto pt-12">
+                      <div className="mt-auto pt-6 md:pt-12">
                         <h3 className="font-heading text-3xl font-semibold leading-tight text-white md:text-4xl">
                           {service.title}
                         </h3>
@@ -133,7 +142,7 @@ export default function ServicesPage() {
           </Reveal>
         </Section>
       ) : (
-        <Section variant="paper" padding="xl" className="pt-0 md:pt-0">
+        <Section id="referrals" variant="paper" padding="xl" className="pt-0 md:pt-0">
           <Reveal>
             <ServiceAvailabilityCard showClientInformation />
           </Reveal>
