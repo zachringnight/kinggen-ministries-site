@@ -17,3 +17,9 @@ Tested the card-stack and motion update on `codex/restore-kinggen-instagram-stac
 ### Release
 
 The original logo cleanup shipped in PR #91. The card-stack and motion update follows on `codex/restore-kinggen-instagram-stack`. Merging into `Claude/main` triggers the established Vercel deployment. Check the production domain and redirects after deployment. The previous design can be restored by reverting this release through the same branch workflow.
+
+### Production readback
+
+PR #92 deployed on production as `fe8ca65`. The canonical homepage and services page returned 200. The www hostname redirected to the canonical site with 308. The bare Vercel hostname returned 404 both before and after the release.
+
+Preserve the intentional Instagram interaction in future design changes. A pointer hover or keyboard focus changes only which card is on top. Each card keeps its original position and rotation. The production browser checks verified both side cards and the phone swipe row, across widths of 320 to 1440 pixels with both motion preferences.
