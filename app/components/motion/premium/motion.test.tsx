@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AccentHeadline from "../../premium/AccentHeadline";
 import { MotionReady, Reveal, StoneMark, stagger } from ".";
@@ -54,19 +54,16 @@ describe("Reveal", () => {
     expect(container.innerHTML).not.toContain("opacity");
   });
 
-  it("Reveal adds is-revealed when intersecting", () => {
+  it("keeps delayed content visible and mounts no scroll observer", () => {
     stubMotion(false);
-    render(<Reveal>Reveal me</Reveal>);
-    const el = screen.getByText("Reveal me");
-
-    act(() => {
-      observerCallback?.(
-        [{ isIntersecting: true, target: el } as unknown as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-    });
-
-    expect(el.className).toContain("is-revealed");
+    const { container } = render(
+      <Reveal as="section" delay={400}>
+        Already visible
+      </Reveal>,
+    );
+    expect(container.querySelector("section")?.textContent).toBe("Already visible");
+    expect(container.querySelector("[data-reveal]")).toBeNull();
+    expect(observerCallback).toBeNull();
   });
 
   it("stagger caps at 400ms", () => {

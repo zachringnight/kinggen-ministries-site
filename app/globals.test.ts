@@ -48,7 +48,7 @@ describe("global styles", () => {
   it("premium component classes sit in @layer components so Tailwind utilities can override them", () => {
     const components = layerBlock("components");
 
-    for (const selector of [".glass-panel", ".paper-panel", ".surface-sanctuary", ".accent-italic", "[data-reveal]"]) {
+    for (const selector of [".glass-panel", ".paper-panel", ".surface-sanctuary", ".accent-italic"]) {
       expect(components).toContain(selector);
     }
     expect(components).not.toContain("data-overlap-footer");
@@ -59,8 +59,11 @@ describe("global styles", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)[^@]*headline-line-inner/);
   });
 
-  it("printing shows content the reader has not scrolled to", () => {
-    expect(css).toMatch(/@media print\s*\{[^@]*\[data-reveal\][^}]*opacity:\s*1/);
+  it("keeps routes and sections visible on load and on scroll", () => {
+    expect(layout).not.toContain("<MotionReady");
+    expect(css).not.toContain("@keyframes route-fade");
+    expect(css).not.toContain(".motion-ready [data-reveal]");
+    expect(css).not.toContain(".btn-gold-sweep");
   });
 
   it("in-page anchors clear the sticky header", () => {

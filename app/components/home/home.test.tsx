@@ -48,7 +48,7 @@ describe("HomeHero", () => {
 
     const link = screen.getByRole("link", { name: /Client Information/ });
     expect(link.getAttribute("href")).toBe("/get-support");
-    expect(link.className).toContain("btn-gold-sweep");
+    expect(link.className).toContain("bg-brand-gold");
   });
 });
 
@@ -92,6 +92,7 @@ describe("Home page", () => {
     render(<InstagramHighlights highlights={highlights} />);
 
     expect(screen.getAllByRole("link")).toHaveLength(highlights.length);
+    expect(screen.getAllByRole("link")[0].closest("[data-card-stack]")?.children).toHaveLength(3);
     for (const highlight of highlights) {
       const image = screen.getByRole("img", { name: highlight.alt });
       expect(image.className).toContain("object-contain");
