@@ -126,6 +126,15 @@ export default function DonatePage() {
                   <br />
                   {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}
                 </address>
+                <a
+                  href={siteConfig.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-gold-light underline-offset-4 hover:underline"
+                >
+                  View on Google Maps
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
             </GlassPanel>
           </Reveal>
