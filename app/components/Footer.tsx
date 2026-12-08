@@ -40,13 +40,13 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-start gap-2 leading-snug underline-offset-4 hover:text-white hover:underline transition-colors"
-                    aria-label={`${siteConfig.address.line2}, ${siteConfig.address.city}, ${siteConfig.address.state} ${siteConfig.address.zip} on Google Maps (opens in a new tab)`}
                   >
                     <LocationIcon className="w-4 h-4 flex-shrink-0 mt-0.5" />
                     <span>
                       {siteConfig.address.line2}, {siteConfig.address.line3}, {siteConfig.address.city},{" "}
                       {siteConfig.address.state} {siteConfig.address.zip}
-                    </span>
+                    </span>{" "}
+                    <span className="sr-only">on Google Maps (opens in a new tab)</span>
                   </a>
                 </address>
               </div>

@@ -83,12 +83,9 @@ describe("global styles", () => {
   });
 
   it("loads real Cormorant italic at the weight the accent uses", () => {
-    const cormorant = layout.slice(
-      layout.indexOf("Cormorant_Garamond({"),
-      layout.indexOf("});", layout.indexOf("Cormorant_Garamond({")),
-    );
-
-    expect(cormorant).toContain('style: ["normal", "italic"]');
+    expect(layout).toContain('from "next/font/local"');
+    expect(layout).toMatch(/cormorant-garamond-italic\.woff2", weight: "600 700", style: "italic"/);
+    expect(layout).not.toContain("next/font/google");
     expect(css).toMatch(/\.accent-italic\s*\{[^}]*font-weight:\s*600/);
   });
 
