@@ -12,11 +12,11 @@ export const servicesContent: ServicesContent = {
   services: [
     {
       title: "Individual Pastoral Counseling",
-      description: "Gospel-centered support for anxiety, stress, grief, and life transitions. Offered at no cost.",
+      description: "Gospel-centered support for anxiety, stress, grief, and life transitions, offered at no cost.",
     },
     {
       title: "Grief & Loss Care",
-      description: "Walking through grief, loss, and the seasons that follow with compassion and Scripture.",
+      description: "Compassionate, Scripture-rooted care through grief, loss, and the seasons that follow.",
     },
     {
       title: "Trauma & Crisis Support",
@@ -24,11 +24,12 @@ export const servicesContent: ServicesContent = {
     },
     {
       title: "Relationship & Family Support",
-      description: "Help navigating relationship pain, family conflict, and communication challenges.",
+      description: "Wise, caring counsel for relationship pain, family conflict, and communication challenges.",
     },
     {
       title: "Spiritual Care & Growth",
-      description: "Support for spiritual discouragement, faith questions, and deepening your walk with God.",
+      description:
+        "Encouraging support for spiritual discouragement, questions about faith, and a deeper walk with God.",
     },
     {
       title: "Boundaries, Identity & Confidence",

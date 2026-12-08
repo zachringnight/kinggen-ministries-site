@@ -43,8 +43,7 @@ export const homeContent: HomeContent = {
       },
       {
         title: "Spiritual Care & Growth",
-        description:
-          "Help with spiritual discouragement, boundaries, identity, and confidence, rooted in Scripture and hope.",
+        description: "Scripture-rooted help for spiritual discouragement, boundaries, identity, and confidence.",
       },
     ],
   },
