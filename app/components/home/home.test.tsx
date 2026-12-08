@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Home from "../../page";
 import HomeHero from "./HomeHero";
-import InstagramFan from "./InstagramFan";
+import InstagramHighlights from "./InstagramHighlights";
 
 vi.mock("next/link", () => ({
   default: ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a>,
@@ -82,15 +82,20 @@ describe("Home page", () => {
     expect(screen.getByText("Swipe to explore highlights.")).toBeTruthy();
   });
 
-  it("fanned Instagram cards come forward on keyboard focus, not only on hover", () => {
-    const highlights = [1, 2, 3].map((n) => ({ src: `/i${n}.jpg`, alt: "", title: `Post ${n}`, href: "#" }));
-    const { container } = render(<InstagramFan highlights={highlights} />);
-    const fanned = container.querySelectorAll('[class*="w-[270px]"]');
+  it("presents one complete, linked artwork per Instagram highlight", () => {
+    const highlights = [1, 2, 3].map((n) => ({
+      src: `/i${n}.jpg`,
+      alt: `Art ${n}`,
+      title: `Post ${n}`,
+      href: `/p/${n}`,
+    }));
+    render(<InstagramHighlights highlights={highlights} />);
 
-    expect(fanned).toHaveLength(3);
-    for (const card of fanned) {
-      expect(card.className).toContain("focus-within:z-20");
-      expect(card.className).toContain("focus-within:rotate-0");
+    expect(screen.getAllByRole("link")).toHaveLength(highlights.length);
+    for (const highlight of highlights) {
+      const image = screen.getByRole("img", { name: highlight.alt });
+      expect(image.className).toContain("object-contain");
+      expect(image.closest("a")?.getAttribute("href")).toBe(highlight.href);
     }
   });
 });

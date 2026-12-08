@@ -19,7 +19,7 @@ import {
   BentoItem,
 } from "./components";
 import { homeContent } from "./content";
-import { HomeHero, InstagramFan, TrustStrip } from "./components/home";
+import { HomeHero, InstagramHighlights, TrustStrip } from "./components/home";
 
 const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
 
@@ -63,7 +63,7 @@ export default function Home() {
       <TrustStrip items={homeContent.hero.trustBadges.slice(0, 3)} />
 
       {/* About */}
-      <Section variant="paper" padding="xl" className="pt-20 md:pt-28">
+      <Section variant="paper" padding="xl" className="pt-14 md:pt-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <Reveal>
             <Eyebrow>Who we are</Eyebrow>
@@ -117,17 +117,10 @@ export default function Home() {
         <BentoGrid>
           <BentoItem span="feature">
             <Reveal className="h-full">
-              <article className="surface-sanctuary relative isolate flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[2rem] p-8 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:min-h-[32rem] md:p-12">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-[url('/brand/curated/bg/green-watermark-tall.png')] bg-cover bg-center opacity-35 mix-blend-luminosity"
-                />
+              <article className="surface-sanctuary relative isolate flex h-full min-h-[18rem] flex-col overflow-hidden rounded-[2rem] p-8 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:min-h-[24rem] md:p-12">
                 <div aria-hidden="true" className="gold-glow -right-[20%] -top-[40%] -z-10" />
                 <div className="flex items-start justify-between">
                   <IconRing icon={featured.icon} dark />
-                  <span aria-hidden="true" className="font-heading text-5xl text-brand-gold-light/80">
-                    01
-                  </span>
                 </div>
                 <div className="mt-auto pt-16">
                   <h3 className="font-heading text-4xl font-semibold leading-[1.02] text-white md:text-5xl">
@@ -143,15 +136,12 @@ export default function Home() {
               <Reveal delay={stagger(index + 1)} className="h-full">
                 <PaperPanel as="article" interactive className="flex h-full gap-5 p-7 md:p-8">
                   <IconRing icon={service.icon} />
-                  <div className="min-w-0 pr-8">
+                  <div className="min-w-0">
                     <h3 className="font-heading text-3xl font-semibold leading-tight text-text-primary">
                       {service.title}
                     </h3>
                     <p className="mt-2 leading-relaxed text-text-secondary">{service.description}</p>
                   </div>
-                  <span aria-hidden="true" className="absolute right-6 top-5 font-heading text-2xl text-brand-gold/70">
-                    0{index + 2}
-                  </span>
                 </PaperPanel>
               </Reveal>
             </BentoItem>
@@ -180,16 +170,18 @@ export default function Home() {
 
       {/* Instagram */}
       <Section variant="paper" padding="xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <Reveal className="min-w-0">
-            <Eyebrow>@kinggenministries</Eyebrow>
-            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
-              Encouragement on Instagram
-            </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-text-secondary">
-              Follow @kinggenministries for Scripture, prayer, mental health encouragement, and ministry updates.
-            </p>
-            <div className="mt-7">
+        <div className="grid gap-7 sm:gap-9">
+          <Reveal className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <Eyebrow>@kinggenministries</Eyebrow>
+              <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
+                Encouragement on Instagram
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
+                Follow @kinggenministries for Scripture, prayer, mental health encouragement, and ministry updates.
+              </p>
+            </div>
+            <div>
               <Button
                 href={siteConfig.social.instagram}
                 variant="primary"
@@ -201,7 +193,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={stagger(1)} className="min-w-0">
-            <InstagramFan highlights={siteConfig.social.instagramHighlights} />
+            <InstagramHighlights highlights={siteConfig.social.instagramHighlights} />
           </Reveal>
         </div>
       </Section>
@@ -236,10 +228,6 @@ export default function Home() {
         <div data-overlap-footer="" className="relative z-20 mx-auto -mb-24 max-w-5xl md:-mb-28">
           <Reveal>
             <div className="surface-sanctuary relative isolate overflow-hidden rounded-[2rem] border border-brand-gold-light/40 shadow-[0_40px_80px_-30px_rgba(8,15,8,0.6)]">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[url('/brand/curated/bg/green-watermark-tall.png')] bg-cover bg-center opacity-30 mix-blend-luminosity"
-              />
               <div aria-hidden="true" className="gold-glow left-1/2 -top-[70%] -translate-x-1/2 -z-10" />
               <GlassPanel className="m-0 rounded-none border-0 bg-transparent px-6 py-12 text-center shadow-none backdrop-blur-0 md:px-16 md:py-14">
                 <Eyebrow tone="gold-light" align="center">

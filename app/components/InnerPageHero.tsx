@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import OptimizedBackground from "./OptimizedBackground";
-import { ParallaxLayer, StoneMark } from "./motion/premium";
+import { BrandMark } from "./Logo";
 import { Eyebrow } from "./premium";
 
 interface InnerPageHeroProps {
@@ -13,57 +12,39 @@ interface InnerPageHeroProps {
   eyebrow?: string;
 }
 
-const heroTexture = "/brand/curated/bg/green-watermark-tall.png";
-
 export default function InnerPageHero({
   title,
   subtitle,
   ariaLabel,
   children,
-  minHeightClassName = "min-h-[40vh] md:min-h-[48vh]",
+  minHeightClassName = "min-h-[16rem] md:min-h-[21rem]",
   eyebrow,
 }: InnerPageHeroProps) {
   return (
     <section
       data-header-overlay=""
       aria-label={ariaLabel ?? title}
-      className={`surface-sanctuary hero-curve hero-under-header relative isolate flex w-full items-end overflow-hidden ${minHeightClassName}`}
+      className={`surface-sanctuary hero-curve hero-under-header relative isolate flex w-full items-center overflow-hidden ${minHeightClassName}`}
     >
-      <OptimizedBackground
-        src={heroTexture}
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-luminosity"
-      />
-      <div aria-hidden="true" className="gold-glow -left-[20%] -top-[60%] opacity-70" />
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_8rem] md:pb-20 md:pt-14">
+        <div className="max-w-3xl">
+          {eyebrow && (
+            <Eyebrow tone="gold-light" className="mb-4">
+              {eyebrow}
+            </Eyebrow>
+          )}
 
-      <ParallaxLayer
-        max={32}
-        className="pointer-events-none absolute -bottom-6 right-[6%] hidden w-[220px] opacity-[0.14] md:block lg:w-[260px]"
-      >
-        <StoneMark size="compact" />
-      </ParallaxLayer>
+          <h1 className="font-heading text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.04] text-white text-balance">
+            {title}
+          </h1>
 
-      <div className="relative z-10 w-full pb-20 pt-14 md:pb-28 md:pt-20">
-        <div className="container mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center md:mx-0 md:text-left">
-            {eyebrow && (
-              <Eyebrow tone="gold-light" align="center" className="mb-5 md:justify-start">
-                {eyebrow}
-              </Eyebrow>
-            )}
+          {subtitle && (
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 text-pretty md:text-lg">{subtitle}</p>
+          )}
 
-            <h1 className="font-heading text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.04] text-white text-balance">
-              {title}
-            </h1>
-
-            {subtitle && (
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 text-pretty md:text-lg">
-                {subtitle}
-              </p>
-            )}
-
-            {children && <div className="mt-7">{children}</div>}
-          </div>
+          {children && <div className="mt-7">{children}</div>}
         </div>
+        <BrandMark size={112} alt="" className="hidden justify-self-center opacity-80 md:inline-flex" />
       </div>
     </section>
   );
