@@ -170,18 +170,16 @@ export default function Home() {
 
       {/* Instagram */}
       <Section variant="paper" padding="xl">
-        <div className="grid gap-7 sm:gap-9">
-          <Reveal className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <Eyebrow>@kinggenministries</Eyebrow>
-              <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
-                Encouragement on Instagram
-              </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
-                Follow @kinggenministries for Scripture, prayer, mental health encouragement, and ministry updates.
-              </p>
-            </div>
-            <div>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <Reveal className="min-w-0">
+            <Eyebrow>@kinggenministries</Eyebrow>
+            <h2 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] text-text-primary md:text-6xl">
+              Encouragement on Instagram
+            </h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-text-secondary">
+              Follow @kinggenministries for Scripture, prayer, mental health encouragement, and ministry updates.
+            </p>
+            <div className="mt-7">
               <Button
                 href={siteConfig.social.instagram}
                 variant="primary"

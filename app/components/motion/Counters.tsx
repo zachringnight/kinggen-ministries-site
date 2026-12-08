@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState, ReactNode } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
 import Reveal from "./premium/Reveal";
 import { stagger } from "./premium/stagger";
 
@@ -17,58 +13,11 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
-export function AnimatedCounter({
-  value,
-  suffix = "",
-  prefix = "",
-  duration = 2,
-  className = "",
-}: AnimatedCounterProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px", amount: 0.2 });
-  const shouldReduceMotion = useReducedMotion();
-  // Initialize at the final value so SSR (and any client where JS hydration
-  // fails or framer-motion's IntersectionObserver never fires) renders the
-  // real number instead of 0. The count-up below is a progressive enhancement.
-  const [displayValue, setDisplayValue] = useState(value);
-
-  useEffect(() => {
-    if (shouldReduceMotion || !isInView) return;
-    let startTime: number;
-    let animationFrame: number;
-    const fallbackTimeout = setTimeout(() => {
-      setDisplayValue(value);
-    }, 2000);
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-
-      // Ease out cubic. The first frame (progress=0) implicitly resets the
-      // display to 0 so the count-up still starts from zero even though the
-      // initial state is the final value.
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.floor(easeOut * value));
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-        return;
-      }
-
-      setDisplayValue(value);
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-    return () => {
-      clearTimeout(fallbackTimeout);
-      cancelAnimationFrame(animationFrame);
-    };
-  }, [isInView, value, duration, shouldReduceMotion]);
-
+export function AnimatedCounter({ value, suffix = "", prefix = "", className = "" }: AnimatedCounterProps) {
   return (
-    <span ref={ref} className={className}>
+    <span className={className}>
       {prefix}
-      {displayValue.toLocaleString()}
+      {value.toLocaleString("en-US")}
       {suffix}
     </span>
   );

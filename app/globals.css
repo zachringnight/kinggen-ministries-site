@@ -89,7 +89,7 @@ body {
 
 /* Smooth scrolling */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   /* In-page anchors land below the sticky header. */
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
@@ -465,7 +465,7 @@ blockquote {
   --glass-fill: rgba(255, 255, 255, 0.07);
   --glass-border: rgba(240, 211, 138, 0.35);
   --gold-hairline: linear-gradient(90deg, rgba(196, 151, 59, 0), var(--brand-gold) 50%, rgba(196, 151, 59, 0));
-  --glow-gold: radial-gradient(closest-side, rgba(240, 211, 138, 0.32), rgba(196, 151, 59, 0));
+  --glow-gold: radial-gradient(closest-side, rgba(240, 211, 138, 0.16), rgba(196, 151, 59, 0));
   --sanctuary: linear-gradient(
     160deg,
     var(--sanctuary-deep) 0%,
@@ -582,7 +582,6 @@ blockquote {
     }
     .panel-interactive:hover,
     .panel-interactive:focus-within {
-      transform: translateY(-4px);
       border-color: rgba(196, 151, 59, 0.6);
       box-shadow: var(--shadow-premium);
     }
@@ -598,30 +597,6 @@ blockquote {
     padding-top: calc(var(--header-h) + 1px);
   }
 
-  .btn-gold-sweep {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .btn-gold-sweep::after {
-    content: "";
-    position: absolute;
-    inset: -20% auto -20% -60%;
-    width: 45%;
-    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
-    transform: translateX(0) skewX(-12deg);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  @media (hover: hover) {
-    .btn-gold-sweep:hover::after {
-      transform: translateX(420%) skewX(-12deg);
-      transition: transform 900ms ease;
-    }
-  }
-
   .accent-italic {
     font-family: var(--font-heading);
     font-style: italic;
@@ -631,21 +606,6 @@ blockquote {
 
   [data-tone="light"] .accent-italic {
     color: var(--brand-gold-dark);
-  }
-
-  /* Reveal: hidden only once MotionReady opts in, so no-JS and reduced motion show everything. */
-  [data-reveal] {
-    transition:
-      opacity 600ms cubic-bezier(0.25, 0.4, 0.25, 1),
-      transform 600ms cubic-bezier(0.25, 0.4, 0.25, 1),
-      filter 600ms ease;
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .motion-ready [data-reveal]:not(.is-revealed) {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
   }
 
   /* Headline line rise (hero). Pure CSS from first paint, so hydration never replays it. */
@@ -674,20 +634,6 @@ blockquote {
     }
     to {
       transform: translateY(0);
-    }
-  }
-
-  /* Route fade */
-  .route-fade {
-    animation: route-fade 200ms ease-out both;
-  }
-
-  @keyframes route-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
     }
   }
 
@@ -754,6 +700,48 @@ blockquote {
   }
 }
 
+/* One set of links serves the touch row and the desktop fan. */
+@media (min-width: 64rem) {
+  [data-card-stack] {
+    grid-template-columns: 1fr;
+    padding: 1rem 1.5rem 2rem;
+    align-items: start;
+    isolation: isolate;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  [data-card-stack] > div {
+    grid-area: 1 / 1;
+    width: min(46%, 270px);
+  }
+
+  [data-card-stack] > :first-child {
+    justify-self: start;
+    margin-top: 2.5rem;
+    rotate: -7deg;
+  }
+
+  [data-card-stack] > :nth-child(2) {
+    justify-self: center;
+    z-index: 1;
+  }
+
+  [data-card-stack] > :last-child {
+    justify-self: end;
+    margin-top: 2.5rem;
+    rotate: 7deg;
+  }
+
+  [data-card-stack] > div:hover {
+    z-index: 2;
+  }
+
+  [data-card-stack] > div:focus-within {
+    z-index: 3;
+  }
+}
+
 /* Header over a dark hero */
 .brand-nav-shell::before {
   transition: opacity 300ms ease;
@@ -775,7 +763,7 @@ body:has([data-overlap-footer]) .footer-inner {
 }
 
 /* Page content sits above the footer so the home donate panel can overlap it. */
-.route-fade {
+.page-content {
   position: relative;
   z-index: 1;
 }

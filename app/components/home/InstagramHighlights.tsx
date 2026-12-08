@@ -14,7 +14,7 @@ function Card({ highlight, sizes }: { highlight: Highlight; sizes: string }) {
       href={highlight.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group paper-panel panel-interactive block overflow-hidden"
+      className="paper-panel block overflow-hidden focus-visible:outline-offset-4"
       aria-label={`${highlight.title}: open @kinggenministries on Instagram`}
     >
       <div className="relative m-2 aspect-square bg-brand-light">
@@ -31,10 +31,13 @@ function Card({ highlight, sizes }: { highlight: Highlight; sizes: string }) {
 export default function InstagramHighlights({ highlights }: { highlights: Highlight[] }) {
   return (
     <>
-      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
+      <div
+        data-card-stack={highlights.length === 3 ? "" : undefined}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-2 py-3 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible"
+      >
         {highlights.map((highlight) => (
           <div key={highlight.src} className="w-[80%] shrink-0 snap-center sm:w-auto">
-            <Card highlight={highlight} sizes="(max-width: 639px) 80vw, (max-width: 1280px) 32vw, 390px" />
+            <Card highlight={highlight} sizes="(max-width: 639px) 80vw, (max-width: 1023px) 32vw, 270px" />
           </div>
         ))}
       </div>

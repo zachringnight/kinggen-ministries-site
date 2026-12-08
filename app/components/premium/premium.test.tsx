@@ -88,7 +88,7 @@ describe("premium primitives", () => {
     expect(container.querySelector(".brand-surface-dark-overlay")).toBeNull();
   });
 
-  it("gold Button carries the sweep class and other variants do not", () => {
+  it("keeps the gold action distinct without a sweep or hover lift", () => {
     render(
       <>
         <Button href="/get-support" variant="gold">
@@ -98,8 +98,10 @@ describe("premium primitives", () => {
       </>,
     );
 
-    expect(screen.getByRole("link", { name: "Gold action" }).className).toContain("btn-gold-sweep");
-    expect(screen.getByRole("link", { name: "Green action" }).className).not.toContain("btn-gold-sweep");
+    const gold = screen.getByRole("link", { name: "Gold action" });
+    expect(gold.className).toContain("bg-brand-gold");
+    expect(gold.className).not.toMatch(/btn-gold-sweep|btn-hover-lift/);
+    expect(screen.getByRole("link", { name: "Green action" }).className).not.toContain("bg-brand-gold");
   });
 });
 
