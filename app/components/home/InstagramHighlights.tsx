@@ -37,7 +37,7 @@ export default function InstagramHighlights({ highlights }: { highlights: Highli
       >
         {highlights.map((highlight) => (
           <div key={highlight.src} className="w-[80%] shrink-0 snap-center sm:w-auto">
-            <Card highlight={highlight} sizes="(max-width: 639px) 80vw, (max-width: 1023px) 32vw, 270px" />
+            <Card highlight={highlight} sizes="(max-width: 639px) 80vw, 270px" />
           </div>
         ))}
       </div>

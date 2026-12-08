@@ -17,3 +17,15 @@ Tested the card-stack and motion update on `codex/restore-kinggen-instagram-stac
 ### Release
 
 The original logo cleanup shipped in PR #91. The card-stack and motion update follows on `codex/restore-kinggen-instagram-stack`. Merging into `Claude/main` triggers the established Vercel deployment. Check the production domain and redirects after deployment. The previous design can be restored by reverting this release through the same branch workflow.
+
+### Production readback
+
+PR #92 deployed on production as `fe8ca65`. The canonical homepage and services page returned 200. The www hostname redirected to the canonical site with 308. The bare Vercel hostname returned 404 both before and after the release.
+
+Preserve the intentional Instagram interaction in future design changes. A pointer hover or keyboard focus changes only which card is on top. Each card keeps its original position and rotation. The production browser checks verified both side cards and the phone swipe row, across widths of 320 to 1440 pixels with both motion preferences.
+
+### Tablet layout
+
+The deployed homepage originally hid the hero logo and showed flat Instagram cards between 640 and 1023 CSS pixels. The user's open in-app browser measured 726 pixels. The tablet layout now displays the full stacked artwork beside the introduction and uses the same stationary card fan as desktop. Widths below 640 pixels keep the phone swipe row.
+
+Local verification passed for lint, types, all 89 tests, production build and route checks. Browser verification covered widths of 390, 639, 640, 726, 768, 1023, 1024 and 1440 pixels with both motion preferences.

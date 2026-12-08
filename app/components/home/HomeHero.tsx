@@ -19,7 +19,7 @@ export default function HomeHero({ referralsOpen }: HomeHeroProps) {
       aria-label="KingGen Ministries - Gospel-centered counseling for women"
       className="surface-sanctuary hero-curve hero-under-header relative isolate overflow-hidden"
     >
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-24 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16 lg:pb-32 lg:pt-16">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-24 pt-14 sm:grid-cols-[minmax(0,1fr)_minmax(10rem,0.55fr)] sm:gap-6 sm:px-6 sm:pb-28 sm:pt-14 lg:px-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16 lg:pb-32 lg:pt-16">
         <div className="max-w-3xl">
           <Eyebrow tone="gold-light">{homeContent.hero.eyebrow}</Eyebrow>
           <AccentHeadline
@@ -28,7 +28,7 @@ export default function HomeHero({ referralsOpen }: HomeHeroProps) {
             className="mt-5 font-heading text-[clamp(2.75rem,5.6vw,4.8rem)] font-semibold tracking-tight hyphens-none leading-[1.03] text-white text-balance"
           />
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 text-pretty sm:text-lg">{subtitle}</p>
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
             <Button
               href={referralsOpen ? "/for-referrers" : "/get-support"}
               variant="gold"
@@ -51,13 +51,13 @@ export default function HomeHero({ referralsOpen }: HomeHeroProps) {
           </div>
         </div>
 
-        <div className="brand-arch mx-auto hidden w-full max-w-[22rem] justify-items-center lg:grid">
+        <div className="brand-arch mx-auto hidden w-full max-w-[22rem] justify-items-center sm:grid">
           <Image
             src="/brand/curated/logo/stacked-original.webp"
             alt="KingGen Ministries, Christian Counseling for Women"
             width={698}
             height={1252}
-            sizes="180px"
+            sizes="(max-width: 1023px) 18vw, 180px"
             className="h-auto w-[51%] object-contain"
           />
         </div>
