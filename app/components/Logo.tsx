@@ -16,12 +16,6 @@ const iconSizes: Record<NonNullable<LogoProps["size"]>, number> = {
   lg: 52,
 };
 
-const brandMarkSrc: Record<BrandMarkTheme, string> = {
-  light: "/brand/curated/logo/mark-light-bg.png",
-  dark: "/brand/curated/logo/mark-dark-bg.png",
-  soft: "/brand/curated/logo/mark-white-bg.png",
-};
-
 const lockupSrc: Record<LogoTheme, string> = {
   light: "/brand/curated/logo/lockup-light-horizontal.png",
   dark: "/brand/curated/logo/lockup-transparent-white.png",
@@ -33,17 +27,6 @@ const lockupWidths: Record<NonNullable<LogoProps["size"]>, number> = {
   lg: 320,
 };
 
-const markShadowByTheme: Record<BrandMarkTheme, string> = {
-  light: "drop-shadow(0 8px 18px rgba(45,74,44,0.22))",
-  dark: "drop-shadow(0 10px 22px rgba(0,0,0,0.35))",
-  soft: "drop-shadow(0 8px 18px rgba(45,74,44,0.16))",
-};
-
-const lockupShadowByTheme: Record<LogoTheme, string> = {
-  light: "drop-shadow(0 10px 22px rgba(45,74,44,0.2))",
-  dark: "none",
-};
-
 interface BrandMarkProps {
   theme?: BrandMarkTheme;
   size?: number;
@@ -53,30 +36,22 @@ interface BrandMarkProps {
 }
 
 export function BrandMark({
-  theme = "light",
   size = 32,
   alt = "KingGen Ministries logo mark",
   className = "",
   priority = false,
 }: BrandMarkProps) {
-  const imageSrc = brandMarkSrc[theme];
-  const imageRadius = Math.max(8, Math.round(size * 0.16));
-
   return (
-    <span className={`inline-flex items-center justify-center ${className}`}>
-      <Image
-        src={imageSrc}
-        alt={alt}
-        width={size}
-        height={size}
-        className="object-contain"
-        style={{
-          borderRadius: imageRadius,
-          filter: markShadowByTheme[theme],
-        }}
-        priority={priority}
-      />
-    </span>
+    <Image
+      src="/brand/curated/logo/stone-mark.webp"
+      alt={alt}
+      width={795}
+      height={1307}
+      sizes={`${size}px`}
+      style={{ width: size, height: size }}
+      className={`shrink-0 object-contain ${className}`}
+      priority={priority}
+    />
   );
 }
 
@@ -103,9 +78,8 @@ export function BrandLockup({
       src={imageSrc}
       alt={alt}
       width={width}
-      height={Math.round(width * 0.625)}
-      className={`object-contain max-w-full ${className}`}
-      style={{ filter: lockupShadowByTheme[theme] }}
+      height={Math.round(width * (theme === "dark" ? 501 / 800 : 360 / 820))}
+      className={`h-auto object-contain max-w-full ${className}`}
       priority={priority}
     />
   );

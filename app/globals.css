@@ -489,6 +489,22 @@ blockquote {
     color: #fff;
   }
 
+  .brand-arch {
+    position: relative;
+    padding-block: 3.25rem 2.5rem;
+    border-radius: 12rem 12rem 0.5rem 0.5rem;
+    background: var(--brand-cream);
+  }
+
+  .brand-arch::before {
+    content: "";
+    position: absolute;
+    inset: 0.6rem;
+    border: 1px solid rgba(125, 93, 31, 0.35);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
   .surface-paper {
     background: var(--brand-cream);
     color: var(--text-primary);

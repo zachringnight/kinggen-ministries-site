@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import OptimizedBackground from "./OptimizedBackground";
 
 type SectionVariant =
   | "default"
@@ -29,16 +28,6 @@ interface SectionProps {
   /** Soft gold radial light (dark surfaces). */
   glow?: "left" | "right" | "none";
 }
-
-const lightVariants = new Set<SectionVariant>([
-  "default",
-  "white",
-  "light",
-  "soft",
-  "art-cream",
-  "cross-light",
-  "paper",
-]);
 
 const darkVariants = new Set<SectionVariant>([
   "primary",
@@ -80,30 +69,6 @@ const paddingStyles: Record<SectionPadding, string> = {
   xl: "py-12 md:py-16",
 };
 
-const lightTextureOpacity: Partial<Record<SectionVariant, number>> = {
-  default: 0.06,
-  white: 0.04,
-  light: 0.05,
-  soft: 0.04,
-  "art-cream": 0.06,
-  "cross-light": 0.05,
-  paper: 0.05,
-};
-
-const darkTextureOpacity: Partial<Record<SectionVariant, number>> = {
-  primary: 0.42,
-  dark: 0.45,
-  "art-green": 0.45,
-  "kinggen-branded": 0.5,
-  "cross-green": 0.42,
-  sanctuary: 0.35,
-};
-
-const curatedTexture = {
-  light: "/brand/curated/bg/light-watermark-right.png",
-  dark: "/brand/curated/bg/green-watermark-tall.png",
-} as const;
-
 export default function Section({
   children,
   variant = "default",
@@ -113,7 +78,6 @@ export default function Section({
   padding = "lg",
   glow = "none",
 }: SectionProps) {
-  const isLightSection = lightVariants.has(variant);
   const isDarkSection = darkVariants.has(variant);
 
   return (
@@ -121,19 +85,6 @@ export default function Section({
       id={id}
       className={`${variantStyles[variant]} ${paddingStyles[padding]} ${isDarkSection ? "section-dark" : "section-light"} ${className} relative overflow-hidden isolate`}
     >
-      <OptimizedBackground
-        src={isLightSection ? curatedTexture.light : curatedTexture.dark}
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundPosition: isLightSection ? "center right" : "center",
-          backgroundSize: "cover",
-          opacity: isLightSection ? (lightTextureOpacity[variant] ?? 0.22) : (darkTextureOpacity[variant] ?? 0.55),
-        }}
-      />
-      <div
-        className={`absolute inset-0 pointer-events-none ${isLightSection ? "" : "brand-surface-dark-overlay"}`}
-        aria-hidden="true"
-      />
       {glow !== "none" && (
         <div aria-hidden="true" className={`gold-glow -top-1/3 ${glow === "left" ? "-left-[12%]" : "-right-[12%]"}`} />
       )}

@@ -72,10 +72,6 @@ export default function ServicesPage() {
                 <Reveal delay={stagger(i)} className="h-full">
                   {layout.dark ? (
                     <article className="surface-sanctuary relative isolate flex h-full min-h-[18rem] flex-col overflow-hidden rounded-[2rem] p-8 shadow-[0_40px_70px_-30px_rgba(18,30,18,0.55)] md:p-10">
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 bg-[url('/brand/curated/bg/green-watermark-tall.png')] bg-cover bg-center opacity-35 mix-blend-luminosity"
-                      />
                       <div aria-hidden="true" className="gold-glow -right-[30%] -top-[45%] -z-10" />
                       <span
                         aria-hidden="true"

@@ -114,7 +114,7 @@ export default function TestimonialsPage() {
                   src="/brand/social/social-scripture.png"
                   alt="Scripture encouragement - Luke 19:36-38"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
@@ -127,7 +127,7 @@ export default function TestimonialsPage() {
                   src="/brand/social/social-hero.png"
                   alt="National Day of Prayer for Mental Illness - KingGen Ministries"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
@@ -140,7 +140,7 @@ export default function TestimonialsPage() {
                   src="/brand/social/social-prayer.png"
                   alt="National Day of Prayer - If you are in crisis, call 988"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>

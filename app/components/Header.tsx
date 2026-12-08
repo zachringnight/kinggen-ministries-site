@@ -150,13 +150,8 @@ export default function Header({
               className="flex min-h-11 items-center gap-2.5 flex-shrink-0 pr-1"
               aria-label="KingGen Ministries Home"
             >
-              <span className="flex shrink-0 nav-overlay:hidden">
-                <BrandMark theme="light" size={30} />
-              </span>
-              <span className="hidden shrink-0 nav-overlay:flex">
-                <BrandMark theme="dark" size={30} alt="" />
-              </span>
-              <span className="text-brand-primary nav-overlay:text-white max-[359px]:hidden transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap">
+              <BrandMark size={34} alt="" priority />
+              <span className="text-brand-primary nav-overlay:text-white max-[359px]:text-xs transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap">
                 KingGen Ministries
               </span>
             </Link>
@@ -245,18 +240,11 @@ export default function Header({
           <div
             ref={mobileMenuRef}
             id="mobile-navigation-drawer"
-            className="lg:hidden fixed top-12 md:top-14 left-0 right-0 z-[9999] max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-3xl border-b border-brand-light shadow-2xl"
+            className="lg:hidden fixed top-12 md:top-14 left-0 right-0 z-[9999] max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-3xl border-b border-brand-light bg-brand-cream shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
-            style={{
-              backgroundImage: "url('/brand/curated/bg/light-watermark-portrait.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center right",
-            }}
           >
-            <div className="absolute inset-0 bg-white/90" />
-
             <div className="relative z-10 container mx-auto px-4 py-6">
               <div className="flex justify-end mb-2">
                 <button
