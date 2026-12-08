@@ -652,3 +652,63 @@ blockquote {
     opacity: 1;
   }
 }
+
+/* Stone mark (hero signature) */
+.stone-mark .stone-glow {
+  position: absolute;
+  inset: -30% -45%;
+  background: var(--glow-gold);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stone-mark .stone-ground {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  height: 8%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.motion-ready .stone-build .stone-image {
+  animation:
+    stone-build 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    stone-float 8s ease-in-out 1600ms infinite alternate;
+}
+
+.motion-ready .stone-build .stone-glow {
+  animation: glow-breathe 6s ease-in-out 1200ms infinite alternate;
+}
+
+@keyframes stone-build {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes stone-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes glow-breathe {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}

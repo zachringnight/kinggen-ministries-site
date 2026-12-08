@@ -13,4 +13,4 @@ export {
 export { FadeIn, StaggerContainer, StaggerItem, Parallax, RevealOnScroll, ScrollProgress } from "./AnimationWrappers";
 export { AnimatedCounter, ScrollNumber, ImpactCounterSection } from "./Counters";
 export { TestimonialCarousel } from "./Carousel";
-export { MotionReady, Reveal, stagger, ParallaxLayer } from "./premium";
+export { MotionReady, Reveal, stagger, ParallaxLayer, StoneMark } from "./premium";

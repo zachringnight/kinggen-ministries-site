@@ -1,7 +1,14 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AccentHeadline from "../../premium/AccentHeadline";
-import { MotionReady, Reveal, stagger } from ".";
+import { MotionReady, Reveal, StoneMark, stagger } from ".";
+
+vi.mock("next/image", () => ({
+  default: ({ priority: _p, alt = "", ...props }: { priority?: boolean; alt?: string; [k: string]: unknown }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt={alt} {...props} />
+  ),
+}));
 
 let observerCallback: IntersectionObserverCallback | null = null;
 
@@ -101,5 +108,18 @@ describe("AccentHeadline", () => {
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading.querySelector("em")).toBeNull();
     expect(heading.textContent).toBe(text);
+  });
+});
+
+describe("StoneMark", () => {
+  it("StoneMark hides the decorative image from screen readers and only animates when asked", () => {
+    const { container, rerender } = render(<StoneMark size="hero" />);
+    const wrapper = container.firstElementChild as HTMLElement;
+
+    expect(wrapper.getAttribute("aria-hidden")).toBe("true");
+    expect(wrapper.className).not.toContain("stone-build");
+
+    rerender(<StoneMark size="hero" animate />);
+    expect((container.firstElementChild as HTMLElement).className).toContain("stone-build");
   });
 });
