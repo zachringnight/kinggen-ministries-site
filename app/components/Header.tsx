@@ -144,7 +144,7 @@ export default function Header({
         }`}
       >
         <nav className="relative z-10 container mx-auto px-4 lg:px-8">
-          <div className="flex items-center h-12 md:h-14 gap-4">
+          <div className="flex h-(--header-h) items-center gap-1.5 sm:gap-4">
             <Link
               href="/"
               className="flex min-h-11 items-center gap-2.5 flex-shrink-0 pr-1"
@@ -232,7 +232,7 @@ export default function Header({
         <>
           <button
             type="button"
-            className="lg:hidden fixed inset-0 top-12 md:top-14 z-[9998] bg-black/25 backdrop-blur-[2px]"
+            className="lg:hidden fixed inset-0 top-[calc(var(--header-h)+1px)] z-[9998] bg-black/25 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close mobile menu"
             tabIndex={-1}
@@ -240,12 +240,12 @@ export default function Header({
           <div
             ref={mobileMenuRef}
             id="mobile-navigation-drawer"
-            className="lg:hidden fixed top-12 md:top-14 left-0 right-0 z-[9999] max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-3xl border-b border-brand-light bg-brand-cream shadow-2xl"
+            className="lg:hidden fixed top-[calc(var(--header-h)+1px)] left-0 right-0 z-[9999] max-h-[calc(100dvh-var(--header-h)-1px)] overflow-y-auto overscroll-contain rounded-b-3xl border-b border-brand-light bg-brand-cream shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
           >
-            <div className="relative z-10 container mx-auto px-4 py-6">
+            <div className="relative z-10 container mx-auto px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               <div className="flex justify-end mb-2">
                 <button
                   type="button"

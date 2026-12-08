@@ -221,9 +221,9 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* Donate: overlaps into the footer */}
-      <div className="surface-paper px-4 pb-0 pt-6 md:pt-10">
-        <div data-overlap-footer="" className="relative z-20 mx-auto -mb-24 max-w-5xl md:-mb-28">
+      {/* Donate: overlap the footer on wider screens */}
+      <div className="surface-paper px-4 pb-8 pt-6 md:pb-0 md:pt-10">
+        <div data-overlap-footer="" className="relative z-20 mx-auto max-w-5xl md:-mb-28">
           <Reveal>
             <div className="surface-sanctuary relative isolate overflow-hidden rounded-[2rem] border border-brand-gold-light/40 shadow-[0_40px_80px_-30px_rgba(8,15,8,0.6)]">
               <div aria-hidden="true" className="gold-glow left-1/2 -top-[70%] -translate-x-1/2 -z-10" />

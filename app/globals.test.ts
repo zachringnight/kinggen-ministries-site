@@ -66,8 +66,9 @@ describe("global styles", () => {
     expect(css).not.toContain(".btn-gold-sweep");
   });
 
-  it("switches from the swipe row to the card fan at tablet width", () => {
-    expect(css).toMatch(/@media \(min-width: 40rem\)\s*\{\s*\[data-card-stack\]\s*\{[^}]*grid-template-columns: 1fr/);
+  it("shares the stationary fan across widths and keeps page scrolling available on phones", () => {
+    expect(css).toMatch(/\[data-card-stack\]\s*\{[^}]*grid-template-columns: 1fr/);
+    expect(css).toContain("touch-action: pan-y pinch-zoom");
   });
 
   it("in-page anchors clear the sticky header", () => {

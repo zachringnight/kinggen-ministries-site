@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Home from "../../page";
@@ -76,10 +76,18 @@ describe("Home page", () => {
     expect(panel?.textContent).toContain("33-3032264");
   });
 
-  it("keeps the phone swipe hint for the Instagram highlights", () => {
+  it("starts the phone fan in the center and cycles in both directions", () => {
     render(<Home />);
 
-    expect(screen.getByText("Swipe to explore highlights.")).toBeTruthy();
+    const status = screen.getByRole("status");
+    expect(status.textContent).toBe("2 of 3");
+    const next = screen.getByRole("button", { name: "Next highlight" });
+    fireEvent.click(next);
+    expect(status.textContent).toBe("3 of 3");
+    fireEvent.click(next);
+    expect(status.textContent).toBe("1 of 3");
+    fireEvent.click(screen.getByRole("button", { name: "Previous highlight" }));
+    expect(document.querySelector("[data-front]")).toBe(document.querySelector("[data-card-stack]")?.lastElementChild);
   });
 
   it("presents one complete, linked artwork per Instagram highlight", () => {
