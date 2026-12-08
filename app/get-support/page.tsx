@@ -39,7 +39,7 @@ export default function GetSupport() {
 
       <div className="bg-white border-b border-brand-light/80">
         <div className="container mx-auto px-4 py-3">
-          <p className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-base text-text-primary">
+          <p className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-balance text-sm sm:text-base text-text-primary">
             <span>
               <strong className="mr-1">In crisis?</strong> Call or text 988, the Suicide &amp; Crisis Lifeline.
             </span>

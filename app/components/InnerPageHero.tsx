@@ -73,20 +73,20 @@ export default function InnerPageHero({
             </div>
 
             {eyebrow && (
-              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-brand-gold-light/95 font-semibold mb-3">
+              <p className="text-xs sm:text-sm uppercase tracking-[0.14em] text-brand-gold-light/95 font-semibold mb-3">
                 {eyebrow}
               </p>
             )}
 
             <h1
-              className={`text-[clamp(2rem,6vw,3.5rem)] font-bold font-heading leading-tight ${backgroundConfig.titleClassName}`}
+              className={`text-[clamp(2rem,6vw,3.5rem)] font-bold font-heading leading-tight text-balance ${backgroundConfig.titleClassName}`}
             >
               {title}
             </h1>
 
             {subtitle && (
               <p
-                className={`mt-3 text-base md:text-lg max-w-2xl mx-auto leading-relaxed ${backgroundConfig.subtitleClassName}`}
+                className={`mt-3 text-base md:text-lg max-w-2xl mx-auto leading-relaxed text-pretty ${backgroundConfig.subtitleClassName}`}
               >
                 {subtitle}
               </p>

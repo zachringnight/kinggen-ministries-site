@@ -60,12 +60,16 @@ export default function ServicesPage() {
 
             return (
               <StaggerItem key={service.title}>
-                <div className="brand-panel p-6 h-full flex flex-col">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-primary/12 flex items-center justify-center mb-5">
-                    <Icon className="w-7 h-7 text-brand-primary" />
+                <div className="brand-panel p-5 md:p-6 h-full flex flex-row items-start gap-4 md:flex-col md:gap-0">
+                  <div className="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-brand-primary/12 flex items-center justify-center md:mb-5">
+                    <Icon className="w-6 h-6 md:w-7 md:h-7 text-brand-primary" />
                   </div>
-                  <h3 className="text-xl font-bold font-heading text-text-primary mb-3">{service.title}</h3>
-                  <p className="text-text-secondary leading-relaxed flex-grow">{service.description}</p>
+                  <div className="min-w-0 flex-grow">
+                    <h3 className="text-lg md:text-xl font-bold font-heading text-text-primary mb-1.5 md:mb-3">
+                      {service.title}
+                    </h3>
+                    <p className="text-text-secondary leading-relaxed">{service.description}</p>
+                  </div>
                 </div>
               </StaggerItem>
             );
@@ -84,7 +88,7 @@ export default function ServicesPage() {
             {siteConfig.serviceAvailability.acceptingExternalReferrals ? (
               <p className="text-base sm:text-lg text-white/95 mb-8">{servicesContent.cta.subtitle}</p>
             ) : (
-              <div className="mb-8 space-y-4 text-base sm:text-lg text-white/95 leading-relaxed">
+              <div className="mb-8 space-y-4 text-left sm:text-center text-pretty text-base sm:text-lg text-white/95 leading-relaxed">
                 {referralPolicy.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

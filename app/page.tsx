@@ -49,7 +49,7 @@ export default function Home() {
               <BrandLockup theme="dark" size="lg" className="mx-auto max-w-[150px] sm:max-w-[230px] md:max-w-[330px]" />
             </div>
 
-            <p className="text-[11px] sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
               {homeContent.hero.eyebrow}
             </p>
             <h1 className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
