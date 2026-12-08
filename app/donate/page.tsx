@@ -35,7 +35,6 @@ export default function DonatePage() {
             ? donateContent.hero.subtitle
             : "Every gift helps sustain no-cost counseling for women referred through participating churches and ministries."
         }
-        background="inner"
         ariaLabel="Help Keep Counseling Free"
         eyebrow="Support Free Counseling"
       >

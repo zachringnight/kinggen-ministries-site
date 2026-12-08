@@ -28,10 +28,6 @@ interface SectionProps {
   padding?: SectionPadding;
   /** Soft gold radial light (dark surfaces). */
   glow?: "left" | "right" | "none";
-  /** Brand watermark texture behind the content. */
-  watermark?: boolean;
-  /** Pull this section up over the bottom of the previous one. */
-  overlapTop?: boolean;
 }
 
 const lightVariants = new Set<SectionVariant>([
@@ -116,8 +112,6 @@ export default function Section({
   containerSize = "default",
   padding = "lg",
   glow = "none",
-  watermark = true,
-  overlapTop = false,
 }: SectionProps) {
   const isLightSection = lightVariants.has(variant);
   const isDarkSection = darkVariants.has(variant);
@@ -125,19 +119,17 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`${variantStyles[variant]} ${paddingStyles[padding]} ${isDarkSection ? "section-dark" : "section-light"} ${overlapTop ? "-mt-16 md:-mt-24 pt-0 z-20" : ""} ${className} relative overflow-hidden isolate`}
+      className={`${variantStyles[variant]} ${paddingStyles[padding]} ${isDarkSection ? "section-dark" : "section-light"} ${className} relative overflow-hidden isolate`}
     >
-      {watermark && (
-        <OptimizedBackground
-          src={isLightSection ? curatedTexture.light : curatedTexture.dark}
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundPosition: isLightSection ? "center right" : "center",
-            backgroundSize: "cover",
-            opacity: isLightSection ? (lightTextureOpacity[variant] ?? 0.22) : (darkTextureOpacity[variant] ?? 0.55),
-          }}
-        />
-      )}
+      <OptimizedBackground
+        src={isLightSection ? curatedTexture.light : curatedTexture.dark}
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundPosition: isLightSection ? "center right" : "center",
+          backgroundSize: "cover",
+          opacity: isLightSection ? (lightTextureOpacity[variant] ?? 0.22) : (darkTextureOpacity[variant] ?? 0.55),
+        }}
+      />
       <div
         className={`absolute inset-0 pointer-events-none ${isLightSection ? "" : "brand-surface-dark-overlay"}`}
         aria-hidden="true"

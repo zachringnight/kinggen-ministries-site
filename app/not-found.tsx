@@ -6,7 +6,6 @@ export default function NotFound() {
       <InnerPageHero
         title="Page Not Found"
         subtitle="The page may have moved or no longer exists."
-        background="inner"
         ariaLabel="Page Not Found"
         minHeightClassName="min-h-[32vh] md:min-h-[40vh]"
         eyebrow="404"

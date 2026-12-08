@@ -46,7 +46,6 @@ export default function ForGrantWriters() {
       <InnerPageHero
         title={forGrantWritersContent.hero.title}
         subtitle={forGrantWritersContent.hero.subtitle}
-        background="inner"
         ariaLabel="For Grant Writers and Foundations"
         eyebrow="Partnership"
       />

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, ReactNode } from "react";
-import { motion, useInView, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
+import Reveal from "./premium/Reveal";
+import { stagger } from "./premium/stagger";
 
 // ============================================
 // ANIMATED COUNTER
@@ -103,25 +105,17 @@ const desktopColumns: Record<number, string> = {
 
 export function ImpactCounterSection({ stats, className = "", tone = "white" }: ImpactCounterSectionProps) {
   const gold = tone === "gold";
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px", amount: 0.2 });
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div
-      ref={ref}
       className={`grid grid-cols-2 ${desktopColumns[stats.length] ?? "md:grid-cols-4"} gap-6 md:gap-8 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1 ${className}`}
     >
       {stats.map((stat, index) => (
-        <motion.div
+        // CSS reveal: fully visible in server HTML, without JavaScript and under reduced motion.
+        <Reveal
           key={index}
-          data-scroll-animate="true"
-          initial={shouldReduceMotion ? false : { opacity: 0.3, y: 20 }}
-          animate={
-            shouldReduceMotion ? { opacity: 1, y: 0 } : isInView ? { opacity: 1, y: 0 } : { opacity: 0.3, y: 20 }
-          }
-          transition={{ duration: 0.45, delay: Math.min(index * 0.1, 0.3) }}
-          className={`scroll-animated text-center ${gold ? "md:border-l md:border-brand-gold-light/30 md:first:border-l-0 md:px-6" : ""}`}
+          delay={stagger(index)}
+          className={`text-center ${gold ? "md:border-l md:border-brand-gold-light/30 md:first:border-l-0 md:px-6" : ""}`}
         >
           <div
             className={
@@ -138,7 +132,7 @@ export function ImpactCounterSection({ stats, className = "", tone = "white" }: 
           </div>
           <div className="text-lg md:text-xl font-medium text-white mb-1">{stat.label}</div>
           {stat.description && <div className="text-sm text-white/95">{stat.description}</div>}
-        </motion.div>
+        </Reveal>
       ))}
     </div>
   );

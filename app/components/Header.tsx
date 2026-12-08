@@ -29,7 +29,6 @@ export default function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [heroPresent, setHeroPresent] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -49,25 +48,18 @@ export default function Header({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Heroes that can sit under a transparent header mark themselves with data-header-overlay.
-    const checkHero = () => setHeroPresent(document.querySelector("[data-header-overlay]") !== null);
-    checkHero();
-  }, [pathname]);
-
-  const overlay = heroPresent && !scrolled && !mobileMenuOpen;
+  // Solid once scrolled or while the menu is open. Whether a hero sits under the
+  // header is decided in CSS (the nav-overlay variant), so the server markup is
+  // already right and hero pages never flash a solid bar before hydration.
+  const solid = scrolled || mobileMenuOpen;
 
   const navLinkClass = (active: boolean) =>
     `relative px-3 py-2 font-medium transition-colors text-sm whitespace-nowrap rounded-lg after:absolute after:left-3 after:right-3 after:bottom-1 after:h-[2px] after:rounded-full after:bg-brand-gold after:origin-left after:transition-transform after:duration-300 ${
       active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100 focus-visible:after:scale-x-100"
     } ${
-      overlay
-        ? active
-          ? "text-white"
-          : "text-white/85 hover:text-white"
-        : active
-          ? "text-brand-primary"
-          : "text-brand-primary/85 hover:text-brand-primary"
+      active
+        ? "text-brand-primary nav-overlay:text-white"
+        : "text-brand-primary/85 hover:text-brand-primary nav-overlay:text-white/85 nav-overlay:hover:text-white"
     }`;
 
   useEffect(() => {
@@ -144,13 +136,11 @@ export default function Header({
     <>
       <header
         ref={headerRef}
-        data-overlay={overlay ? "true" : "false"}
-        className={`sticky top-0 z-50 brand-nav-shell transition-all duration-300 ${
-          overlay
-            ? "bg-transparent border-b border-transparent"
-            : scrolled || mobileMenuOpen
-              ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-brand-light/70"
-              : "bg-white/92 backdrop-blur-sm border-b border-brand-light/55"
+        data-solid={solid ? "true" : "false"}
+        className={`sticky top-0 z-50 brand-nav-shell transition-all duration-300 border-b nav-overlay:bg-transparent nav-overlay:border-transparent nav-overlay:shadow-none nav-overlay:backdrop-blur-none ${
+          solid
+            ? "bg-white/95 backdrop-blur-md shadow-sm border-brand-light/70"
+            : "bg-white/92 backdrop-blur-sm border-brand-light/55"
         }`}
       >
         <nav className="relative z-10 container mx-auto px-4 lg:px-8">
@@ -160,10 +150,13 @@ export default function Header({
               className="flex min-h-11 items-center gap-2.5 flex-shrink-0 pr-1"
               aria-label="KingGen Ministries Home"
             >
-              <BrandMark theme={overlay ? "dark" : "light"} size={30} className="shrink-0" />
-              <span
-                className={`${overlay ? "text-white" : "text-brand-primary"} max-[359px]:hidden transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap`}
-              >
+              <span className="flex shrink-0 nav-overlay:hidden">
+                <BrandMark theme="light" size={30} />
+              </span>
+              <span className="hidden shrink-0 nav-overlay:flex">
+                <BrandMark theme="dark" size={30} alt="" />
+              </span>
+              <span className="text-brand-primary nav-overlay:text-white max-[359px]:hidden transition-colors font-extrabold tracking-tight text-sm md:text-base whitespace-nowrap">
                 KingGen Ministries
               </span>
             </Link>
@@ -225,11 +218,9 @@ export default function Header({
               <button
                 ref={mobileMenuButtonRef}
                 type="button"
-                className={`p-2.5 rounded-full transition-colors ${
-                  overlay
-                    ? "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20"
-                    : "bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary"
-                } ${mobileMenuOpen ? "invisible pointer-events-none" : ""}`}
+                className={`p-2.5 rounded-full transition-colors bg-brand-light hover:bg-brand-primary hover:text-white text-brand-primary nav-overlay:bg-white/10 nav-overlay:text-white nav-overlay:ring-1 nav-overlay:ring-white/30 nav-overlay:hover:bg-white/20 ${
+                  mobileMenuOpen ? "invisible pointer-events-none" : ""
+                }`}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}

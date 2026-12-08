@@ -3,6 +3,7 @@ import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Home from "../../page";
 import HomeHero from "./HomeHero";
+import InstagramFan from "./InstagramFan";
 
 vi.mock("next/link", () => ({
   default: ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a>,
@@ -79,5 +80,17 @@ describe("Home page", () => {
     render(<Home />);
 
     expect(screen.getByText("Swipe to explore highlights.")).toBeTruthy();
+  });
+
+  it("fanned Instagram cards come forward on keyboard focus, not only on hover", () => {
+    const highlights = [1, 2, 3].map((n) => ({ src: `/i${n}.jpg`, alt: "", title: `Post ${n}`, href: "#" }));
+    const { container } = render(<InstagramFan highlights={highlights} />);
+    const fanned = container.querySelectorAll('[class*="w-[270px]"]');
+
+    expect(fanned).toHaveLength(3);
+    for (const card of fanned) {
+      expect(card.className).toContain("focus-within:z-20");
+      expect(card.className).toContain("focus-within:rotate-0");
+    }
   });
 });

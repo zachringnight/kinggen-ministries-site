@@ -35,7 +35,6 @@ export default function GetSupport() {
         subtitle={
           referralsOpen ? getSupportContent.hero.subtitle : "Counseling information and crisis resources for women."
         }
-        background="inner"
         ariaLabel="Information for Clients"
         eyebrow="Care and resources"
       />

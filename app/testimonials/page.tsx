@@ -34,7 +34,6 @@ export default function TestimonialsPage() {
         <InnerPageHero
           title="Service Availability"
           subtitle="An update from KingGen Ministries"
-          background="inner"
           ariaLabel="Service Availability"
           eyebrow="Referral-Based Care"
         />
@@ -53,7 +52,6 @@ export default function TestimonialsPage() {
       <InnerPageHero
         title={testimonialsContent.hero.title}
         subtitle={testimonialsContent.hero.subtitle}
-        background="inner"
         ariaLabel="Testimonials"
       />
 
