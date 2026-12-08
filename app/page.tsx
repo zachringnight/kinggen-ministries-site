@@ -5,21 +5,18 @@ import {
   SectionHeader,
   Button,
   HeartIcon,
-  CheckCircleIcon,
   ArrowRightIcon,
   ShieldIcon,
   CrossIcon,
   InstagramIcon,
   ExternalLinkIcon,
-  OptimizedBackground,
   FadeIn,
   StaggerContainer,
   StaggerItem,
   ImpactCounterSection,
-  AnimatedDivider,
-  BrandLockup,
 } from "./components";
 import { homeContent } from "./content";
+import { HomeHero, TrustStrip } from "./components/home";
 
 const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
 
@@ -32,71 +29,8 @@ const services = [
 export default function Home() {
   return (
     <>
-      <section
-        className="relative w-full min-h-[34rem] sm:min-h-[38rem] md:min-h-[42rem] flex items-center animate-fade-in-up isolate overflow-hidden"
-        aria-label="KingGen Ministries - Gospel-centered counseling for women"
-      >
-        <OptimizedBackground
-          src="/brand/curated/bg/green-watermark-tall.png"
-          className="absolute inset-0 bg-cover bg-center pointer-events-none"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-primary/54 via-brand-primary/66 to-brand-primary/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(123,163,144,0.12)_0%,transparent_62%)] pointer-events-none" />
-
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
-          <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-            <div className="mb-2 sm:mb-3 flex justify-center">
-              <BrandLockup theme="dark" size="lg" className="mx-auto max-w-[150px] sm:max-w-[230px] md:max-w-[330px]" />
-            </div>
-
-            <p className="text-xs sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
-              {homeContent.hero.eyebrow}
-            </p>
-            <h1 className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
-              {referralsOpen ? homeContent.hero.headline : "Free Gospel-centered counseling for women."}
-            </h1>
-            <p className="text-sm sm:text-base md:text-lg text-white/95 mt-3 sm:mt-4 max-w-3xl leading-relaxed text-balance">
-              {referralsOpen ? homeContent.hero.subheadline : siteConfig.serviceAvailability.notice}
-            </p>
-
-            <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row gap-3 justify-center items-center w-full">
-              <Button
-                href={referralsOpen ? "/for-referrers" : "/get-support"}
-                variant="gold"
-                size="lg"
-                className="w-full max-w-xs py-3 text-base sm:w-auto sm:max-w-none sm:py-4 sm:text-lg"
-                icon={<ArrowRightIcon className="w-5 h-5" />}
-                iconPosition="right"
-              >
-                {referralsOpen ? homeContent.hero.ctaPrimary : "Client Information"}
-              </Button>
-              <Button
-                href="/donate"
-                variant="outline-white"
-                size="lg"
-                icon={<HeartIcon className="w-5 h-5" />}
-                className="w-full max-w-xs py-3 text-base sm:w-auto sm:max-w-none sm:py-4 sm:text-lg"
-              >
-                {homeContent.hero.ctaSecondary}
-              </Button>
-            </div>
-
-            <div className="mt-5 sm:mt-6 flex flex-wrap gap-2 justify-center">
-              {homeContent.hero.trustBadges.slice(0, 3).map((item, index) => (
-                <div
-                  key={item}
-                  className={`${index === 2 ? "hidden sm:flex" : "flex"} items-center gap-2 text-white/95 text-sm bg-white/10 border border-white/20 rounded-full px-3 py-1.5`}
-                >
-                  <CheckCircleIcon className="w-4 h-4 text-brand-gold-light flex-shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <AnimatedDivider variant="wave" color="var(--brand-soft)" className="-mt-1" />
+      <HomeHero referralsOpen={referralsOpen} />
+      <TrustStrip items={homeContent.hero.trustBadges.slice(0, 3)} />
 
       <Section variant="art-cream" padding="lg">
         <FadeIn>
