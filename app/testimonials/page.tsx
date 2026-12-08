@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import Image from "next/image";
 import {
   Section,
@@ -16,16 +16,19 @@ import {
 import { testimonialsContent } from "../content";
 import { siteConfig } from "../config/site";
 
-export const metadata: Metadata = siteConfig.serviceAvailability.acceptingExternalReferrals
-  ? {
-      title: "Testimonials",
-      description:
-        "Read stories and reflections from partners and clients about the care and support offered through KingGen Ministries.",
-    }
-  : {
-      title: "Service Availability",
-      description: siteConfig.serviceAvailability.notice,
-    };
+export const metadata = pageMetadata(
+  "/testimonials",
+  siteConfig.serviceAvailability.acceptingExternalReferrals
+    ? {
+        title: "Testimonials",
+        description:
+          "Read stories and reflections from partners and clients about the care and support offered through KingGen Ministries.",
+      }
+    : {
+        title: "Service Availability",
+        description: siteConfig.serviceAvailability.notice,
+      },
+);
 
 export default function TestimonialsPage() {
   if (!siteConfig.serviceAvailability.acceptingExternalReferrals) {

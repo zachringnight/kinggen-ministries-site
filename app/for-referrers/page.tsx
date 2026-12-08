@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import {
   Section,
   Button,
@@ -14,16 +14,19 @@ import {
 import { forReferrersContent } from "../content";
 import { siteConfig } from "../config/site";
 
-export const metadata: Metadata = siteConfig.serviceAvailability.acceptingExternalReferrals
-  ? {
-      title: "For Referrers",
-      description:
-        "Information for pastors, counselors, and partners who want to refer women to KingGen Ministries for Gospel-centered counseling support.",
-    }
-  : {
-      title: "Service Availability",
-      description: siteConfig.serviceAvailability.notice,
-    };
+export const metadata = pageMetadata(
+  "/for-referrers",
+  siteConfig.serviceAvailability.acceptingExternalReferrals
+    ? {
+        title: "For Referrers",
+        description:
+          "Information for pastors, counselors, and partners who want to refer women to KingGen Ministries for Gospel-centered counseling support.",
+      }
+    : {
+        title: "Service Availability",
+        description: siteConfig.serviceAvailability.notice,
+      },
+);
 
 export default function ForReferrers() {
   if (!siteConfig.serviceAvailability.acceptingExternalReferrals) {

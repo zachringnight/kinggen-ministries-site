@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import {
   Section,
   Button,
@@ -21,11 +21,10 @@ import {
 import { servicesContent } from "../content";
 import { siteConfig } from "../config/site";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Explore KingGen Ministries counseling services, including Gospel-centered support for anxiety, grief, trauma, relationships, and spiritual growth.",
-};
+export const metadata = pageMetadata("/services", {
+  title: siteConfig.serviceAvailability.referralPolicy.title,
+  description: siteConfig.serviceAvailability.referralPolicy.paragraphs[0],
+});
 
 const serviceIcons = [HeartIcon, CrossIcon, ShieldIcon, UsersIcon, CheckCircleIcon, ArrowRightIcon];
 

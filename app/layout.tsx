@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
 import "./globals.css";
+import { pageMetadata } from "./config/page-metadata";
 import { siteConfig } from "./config/site";
 import { Header, Footer, BackToTopButton } from "./components";
 
@@ -21,9 +22,6 @@ const fontSans = Nunito_Sans({
 });
 
 const siteUrl = siteConfig.url;
-// Used for OpenGraph/Twitter cards so previews render with a meaningful
-// title-and-tagline pair instead of just the bare site name.
-const socialTitle = `${siteConfig.name} · ${siteConfig.tagline}`;
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "NGO",
@@ -42,14 +40,11 @@ const organizationJsonLd = {
 };
 
 export const metadata: Metadata = {
+  ...pageMetadata("/", { title: siteConfig.tagline.replace(/\.$/, ""), description: siteConfig.description }),
   metadataBase: new URL(siteUrl),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  alternates: {
-    canonical: "/",
   },
   keywords: [
     "pastoral counseling",
@@ -63,29 +58,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    siteName: siteConfig.name,
-    title: socialTitle,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/brand/headers/homepage-hero.webp",
-        width: 1920,
-        height: 842,
-        type: "image/webp",
-        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: socialTitle,
-    description: siteConfig.description,
-    images: ["/brand/headers/homepage-hero.webp"],
-  },
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

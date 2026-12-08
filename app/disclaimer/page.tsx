@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import { Section, PageHero, PaperPanel, Reveal } from "../components";
 import { disclaimerContent } from "../content";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/disclaimer", {
   title: "Disclaimer",
   description: "Important emergency and informational disclaimers for KingGen Ministries website visitors.",
-};
+});
 
 export default function DisclaimerPage() {
   return (
