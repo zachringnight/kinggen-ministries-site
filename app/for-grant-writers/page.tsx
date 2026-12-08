@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import { siteConfig } from "../config/site";
 import { forGrantWritersContent } from "../content";
 import {
@@ -16,11 +16,11 @@ import {
   CertificatePanel,
 } from "../components";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/for-grant-writers", {
   title: "For Grant Writers",
   description:
     "Organizational information, funding priorities, and partnership context for grant writers and foundations supporting KingGen Ministries.",
-};
+});
 
 const fundingSpans: ("wide" | "default" | "side")[] = ["side", "default", "default", "side"];
 

@@ -29,3 +29,9 @@ Preserve the intentional Instagram interaction in future design changes. A point
 The deployed homepage originally hid the hero logo and showed flat Instagram cards between 640 and 1023 CSS pixels. The user's open in-app browser measured 726 pixels. The tablet layout now displays the full stacked artwork beside the introduction and uses the same stationary card fan as desktop. Widths below 640 pixels keep the phone swipe row.
 
 Local verification passed for lint, types, all 89 tests, production build and route checks. Browser verification covered widths of 390, 639, 640, 726, 768, 1023, 1024 and 1440 pixels with both motion preferences.
+
+### Messages link previews
+
+Public pages now include page-specific canonical and Open Graph URLs, titles and descriptions directly in the server-rendered head. The Services preview uses LeeAnn’s “Services & Referrals” title and opening paragraph. The shared 1200 × 630 JPEG uses the complete logo and is 50,136 bytes. Public pages retain the existing Apple touch icon.
+
+Local checks passed for ten rendered page previews, JPEG decoding, lint, types, 91 tests, the production build and route smoke checks. The local production build used the system TLS certificate store to fetch its existing Google Fonts.

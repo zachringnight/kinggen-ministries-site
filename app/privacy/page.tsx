@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import { Section, PageHero, PaperPanel, Reveal } from "../components";
 import { privacyContent } from "../content";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/privacy", {
   title: "Privacy",
   description: "Read how KingGen Ministries handles privacy, confidentiality, and safety-related information.",
-};
+});
 
 export default function PrivacyPage() {
   return (

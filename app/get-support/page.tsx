@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../config/page-metadata";
 import {
   Section,
   Button,
@@ -18,12 +18,12 @@ import {
 import { getSupportContent } from "../content";
 import { siteConfig } from "../config/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/get-support", {
   title: "Client Information",
   description: siteConfig.serviceAvailability.acceptingExternalReferrals
     ? "Guidance for women and trusted referrers on how to begin care with KingGen Ministries."
     : `Counseling information and crisis resources from KingGen Ministries. ${siteConfig.serviceAvailability.notice}`,
-};
+});
 
 const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
 
