@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <>
-      <PageHero title={disclaimerContent.hero.title} background="kinggen-branded" />
+      <PageHero title={disclaimerContent.hero.title} />
 
       <Section variant="paper" padding="xl">
         <Reveal>

@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import BackToTopButton from "./BackToTopButton";
 import Header from "./Header";
@@ -113,7 +114,15 @@ describe("header overlay", () => {
 
   afterEach(() => setScroll(0));
 
-  it("header overlays a marked hero at the top of the page", async () => {
+  it("server markup already carries the overlay look, so hero pages never flash a solid header", () => {
+    const html = renderToString(<Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />);
+
+    expect(html).toContain('data-solid="false"');
+    expect(html).toContain("nav-overlay:bg-transparent");
+    expect(html).toContain("nav-overlay:text-white");
+  });
+
+  it("header marks itself solid after scrolling", async () => {
     setScroll(0);
     render(
       <>
@@ -121,31 +130,19 @@ describe("header overlay", () => {
         <section data-header-overlay="" />
       </>,
     );
-
-    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
-  });
-
-  it("header stays solid when no hero is marked", async () => {
-    setScroll(0);
-    render(<Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />);
-
-    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
-  });
-
-  it("header turns solid after scrolling", async () => {
-    setScroll(0);
-    render(
-      <>
-        <Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />
-        <section data-header-overlay="" />
-      </>,
-    );
-    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("true"));
+    expect(document.querySelector("header")?.dataset.solid).toBe("false");
 
     setScroll(40);
     fireEvent.scroll(window);
 
-    await waitFor(() => expect(document.querySelector("header")?.dataset.overlay).toBe("false"));
+    await waitFor(() => expect(document.querySelector("header")?.dataset.solid).toBe("true"));
+  });
+
+  it("header is solid while the mobile menu is open", async () => {
+    render(<Header primaryLinks={[{ href: "/about", label: "About" }]} secondaryLinks={[]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+
+    await waitFor(() => expect(document.querySelector("header")?.dataset.solid).toBe("true"));
   });
 });
 

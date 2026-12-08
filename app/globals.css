@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Header over a dark hero, decided by CSS so the first paint is already right:
+   any page with a [data-header-overlay] hero gets a transparent header until
+   the header marks itself solid (scrolled or menu open). */
+@custom-variant nav-overlay {
+  body:has([data-header-overlay]) &.brand-nav-shell:not([data-solid="true"]) {
+    @slot;
+  }
+  body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"]) & {
+    @slot;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #355335;
@@ -731,7 +743,7 @@ blockquote {
   transition: opacity 300ms ease;
 }
 
-.brand-nav-shell[data-overlay="true"]::before {
+body:has([data-header-overlay]) .brand-nav-shell:not([data-solid="true"])::before {
   opacity: 0;
 }
 

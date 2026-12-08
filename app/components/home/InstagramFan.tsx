@@ -51,7 +51,7 @@ export default function InstagramFan({ highlights }: { highlights: Highlight[] }
         {highlights.slice(0, 3).map((highlight, index) => (
           <div
             key={highlight.src}
-            className={`absolute w-[270px] transition-transform duration-300 hover:z-20 hover:rotate-0 ${fanPlacement[index]}`}
+            className={`absolute w-[270px] transition-transform duration-300 hover:z-20 hover:rotate-0 focus-within:z-20 focus-within:rotate-0 ${fanPlacement[index]}`}
           >
             <Card highlight={highlight} sizes="270px" />
           </div>

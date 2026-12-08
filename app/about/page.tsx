@@ -26,7 +26,6 @@ export default function AboutPage() {
             ? aboutContent.hero.subtitle
             : "A Gospel-centered counseling ministry serving women referred through participating churches and ministries."
         }
-        background="about"
         ariaLabel="About KingGen Ministries"
         eyebrow="Our Story & Approach"
       />

@@ -90,4 +90,12 @@ describe("global styles", () => {
     expect(rule).toMatch(/margin-top:\s*calc\(-1 \* var\(--header-h\) - 1px\)/);
     expect(rule).toMatch(/padding-top:\s*calc\(var\(--header-h\) \+ 1px\)/);
   });
+
+  it("header overlay is decided by CSS from the first paint, not after hydration", () => {
+    const variant = css.match(/@custom-variant nav-overlay[^]*?\n\}/)?.[0] ?? "";
+
+    expect(variant).toContain("body:has([data-header-overlay])");
+    expect(variant).toContain('[data-solid="true"]');
+    expect(css).not.toContain('[data-overlay="true"]');
+  });
 });

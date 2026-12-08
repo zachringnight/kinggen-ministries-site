@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero title={privacyContent.hero.title} background="kinggen-branded" />
+      <PageHero title={privacyContent.hero.title} />
 
       <Section variant="paper" padding="xl">
         <Reveal>

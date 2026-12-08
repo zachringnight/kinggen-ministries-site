@@ -3,13 +3,9 @@ import OptimizedBackground from "./OptimizedBackground";
 import { ParallaxLayer, StoneMark } from "./motion/premium";
 import { Eyebrow } from "./premium";
 
-type HeroBackground = "inner" | "about" | "inner-logo";
-
 interface InnerPageHeroProps {
   title: string;
   subtitle?: string;
-  /** Kept for existing callers; every inner hero now uses the sanctuary surface. */
-  background?: HeroBackground;
   ariaLabel?: string;
   children?: ReactNode;
   minHeightClassName?: string;

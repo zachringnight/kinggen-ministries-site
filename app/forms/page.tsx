@@ -34,7 +34,6 @@ export default function ResourcesPage() {
       <InnerPageHero
         title={formsContent.hero.title}
         subtitle={formsContent.hero.subtitle}
-        background="inner"
         ariaLabel="Forms and Resources"
       />
 

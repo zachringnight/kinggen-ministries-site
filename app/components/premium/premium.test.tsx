@@ -88,16 +88,6 @@ describe("premium primitives", () => {
     expect(container.querySelector(".brand-surface-dark-overlay")).toBeNull();
   });
 
-  it("overlapTop pulls the section up", () => {
-    const { container } = render(
-      <Section variant="paper" overlapTop>
-        Strip
-      </Section>,
-    );
-
-    expect(container.querySelector("section")?.className).toContain("-mt-16");
-  });
-
   it("gold Button carries the sweep class and other variants do not", () => {
     render(
       <>

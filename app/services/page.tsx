@@ -49,7 +49,6 @@ export default function ServicesPage() {
             ? servicesContent.hero.subtitle
             : "Compassionate, Gospel-centered counseling at no cost for women referred through participating churches and ministries."
         }
-        background="inner-logo"
         ariaLabel="Our Services"
         eyebrow="Our Counseling Care"
       />

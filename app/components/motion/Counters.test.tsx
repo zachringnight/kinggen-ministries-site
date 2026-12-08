@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { ImpactCounterSection } from "./Counters";
 
@@ -44,5 +45,14 @@ describe("ImpactCounterSection", () => {
 
     // ~132px column at 320px; nine Cormorant glyphs run about 3.3em wide.
     expect(Number(min)).toBeLessThanOrEqual(2.25);
+  });
+
+  it("server markup shows the numbers fully, so they are not faded without JavaScript", () => {
+    const html = renderToString(
+      <ImpactCounterSection tone="gold" stats={[{ value: 100, suffix: "%", label: "Free services" }]} />,
+    ).replace(/<!-- -->/g, "");
+
+    expect(html).toContain("100%");
+    expect(html).not.toMatch(/opacity:\s*0\.3/);
   });
 });

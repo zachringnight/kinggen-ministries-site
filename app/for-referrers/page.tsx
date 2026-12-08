@@ -32,7 +32,6 @@ export default function ForReferrers() {
         <InnerPageHero
           title="Service Availability"
           subtitle="A current service update from KingGen Ministries."
-          background="inner"
           ariaLabel="Service Availability"
           eyebrow="Referral-Based Care"
         />
@@ -51,7 +50,6 @@ export default function ForReferrers() {
       <InnerPageHero
         title={forReferrersContent.hero.title}
         subtitle={forReferrersContent.hero.subtitle}
-        background="inner"
         ariaLabel="For Referrers"
         eyebrow="Compassionate Referral Pathway"
       />
