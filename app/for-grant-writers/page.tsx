@@ -6,10 +6,14 @@ import {
   Button,
   CheckCircleIcon,
   HeartIcon,
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
   InnerPageHero,
+  Reveal,
+  stagger,
+  Eyebrow,
+  PaperPanel,
+  BentoGrid,
+  BentoItem,
+  CertificatePanel,
 } from "../components";
 
 export const metadata: Metadata = {
@@ -17,6 +21,8 @@ export const metadata: Metadata = {
   description:
     "Organizational information, funding priorities, and partnership context for grant writers and foundations supporting KingGen Ministries.",
 };
+
+const fundingSpans: ("wide" | "default" | "side")[] = ["side", "default", "default", "side"];
 
 export default function ForGrantWriters() {
   const organizationFacts = [
@@ -42,123 +48,123 @@ export default function ForGrantWriters() {
         subtitle={forGrantWritersContent.hero.subtitle}
         background="inner"
         ariaLabel="For Grant Writers and Foundations"
+        eyebrow="Partnership"
       />
 
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-6 text-center">
-              {forGrantWritersContent.overview.title}
-            </h2>
-            <p className="text-base sm:text-lg text-text-secondary leading-relaxed text-center mb-8">
-              {forGrantWritersContent.overview.subtitle}
-            </p>
-          </div>
-        </FadeIn>
+      <Section variant="paper" padding="xl">
+        <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+          <Eyebrow align="center">At a glance</Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary md:text-5xl">
+            {forGrantWritersContent.overview.title}
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-text-secondary">{forGrantWritersContent.overview.subtitle}</p>
+        </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
+        <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {organizationFacts.map((fact, i) => (
-            <FadeIn key={i} delay={i * 0.1} className={fact.wide ? "col-span-2 md:col-span-1" : undefined}>
-              <div className="brand-panel p-4 md:p-6 text-center h-full">
-                <p className="text-xs sm:text-sm text-text-muted mb-1">{fact.label}</p>
-                <p className="font-bold text-text-primary text-sm sm:text-base">{fact.value}</p>
-              </div>
-            </FadeIn>
+            <Reveal
+              as="li"
+              key={fact.label}
+              delay={stagger(i)}
+              className={fact.wide ? "col-span-2 md:col-span-1" : undefined}
+            >
+              <PaperPanel className="h-full p-5 text-center md:p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-text-muted">{fact.label}</p>
+                <p className="mt-2 font-heading text-xl font-semibold leading-snug text-text-primary text-balance md:text-2xl">
+                  {fact.value}
+                </p>
+              </PaperPanel>
+            </Reveal>
           ))}
+        </ul>
+      </Section>
+
+      <Section variant="sanctuary" glow="left" padding="xl">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+          <Reveal className="relative">
+            <Eyebrow tone="gold-light">{forGrantWritersContent.missionStatement.title}</Eyebrow>
+            <span
+              aria-hidden="true"
+              className="absolute -left-2 top-4 font-heading text-[9rem] leading-none text-brand-gold-light/40"
+            >
+              &ldquo;
+            </span>
+            <blockquote className="relative mt-16 font-heading text-2xl italic leading-[1.4] text-white text-pretty md:text-[2rem]">
+              {forGrantWritersContent.missionStatement.quote}
+            </blockquote>
+          </Reveal>
+          <div className="min-w-0">
+            <Reveal delay={stagger(1)}>
+              <h3 className="font-heading text-3xl font-semibold text-white">
+                {forGrantWritersContent.missionStatement.coreActivitiesTitle}
+              </h3>
+            </Reveal>
+            <ul className="mt-5 space-y-3">
+              {missionStatementPoints.map((point, i) => (
+                <Reveal as="li" key={point} delay={stagger(i + 1)}>
+                  <div className="flex items-start gap-3 border-b border-brand-gold-light/20 pb-3">
+                    <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-light" />
+                    <span className="text-white/95">{point}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-6 text-center">
-              {forGrantWritersContent.missionStatement.title}
-            </h2>
-            <div className="brand-panel p-6 md:p-8 mb-8">
-              <p className="text-base sm:text-lg text-text-primary leading-relaxed text-center italic">
-                &ldquo;{forGrantWritersContent.missionStatement.quote}&rdquo;
-              </p>
-            </div>
-          </div>
-        </FadeIn>
-
-        <StaggerContainer staggerDelay={0.1} className="max-w-3xl mx-auto">
-          <h3 className="text-lg md:text-xl font-bold font-heading text-text-primary mb-4 text-center">
-            {forGrantWritersContent.missionStatement.coreActivitiesTitle}
-          </h3>
-          {missionStatementPoints.map((point, i) => (
-            <StaggerItem key={i}>
-              <div className="brand-panel flex items-start gap-3 p-3 md:p-4 mb-2">
-                <CheckCircleIcon className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
-                <p className="text-sm md:text-base text-text-secondary">{point}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Section>
-
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-8 text-center">
+      <Section variant="paper" padding="xl">
+        <Reveal className="mb-10 text-center">
+          <Eyebrow align="center">Where gifts go</Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary md:text-5xl">
             {forGrantWritersContent.fundingAreas.title}
           </h2>
-        </FadeIn>
+        </Reveal>
 
-        <StaggerContainer
-          staggerDelay={0.1}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto"
-        >
+        <BentoGrid className="mx-auto max-w-5xl">
           {forGrantWritersContent.fundingAreas.items.map((need, i) => (
-            <StaggerItem key={i}>
-              <div className="brand-panel p-5 md:p-6 h-full flex flex-col">
-                <h3 className="font-bold text-text-primary mb-2">{need.area}</h3>
-                <p className="text-sm md:text-base text-text-secondary flex-grow">{need.description}</p>
-              </div>
-            </StaggerItem>
+            <BentoItem key={need.area} span={fundingSpans[i] ?? "wide"}>
+              <Reveal delay={stagger(i)} className="h-full">
+                <PaperPanel interactive className="h-full p-7 md:p-8">
+                  <span aria-hidden="true" className="font-heading text-2xl text-brand-gold/80">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-2 font-heading text-2xl font-semibold text-text-primary">{need.area}</h3>
+                  <p className="mt-2 leading-relaxed text-text-secondary">{need.description}</p>
+                </PaperPanel>
+              </Reveal>
+            </BentoItem>
           ))}
-        </StaggerContainer>
+        </BentoGrid>
       </Section>
 
-      <Section variant="art-cream" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto brand-panel p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold font-heading text-text-primary mb-4 text-center">
-              {forGrantWritersContent.taxExempt.title}
-            </h2>
-            <div className="text-center">
-              <p className="text-text-secondary mb-4">{forGrantWritersContent.taxExempt.body}</p>
-              <div className="inline-block bg-white rounded-xl px-6 py-4 shadow-sm border border-brand-light">
-                <p className="text-sm text-text-muted mb-1">Employer Identification Number (EIN)</p>
-                <p className="text-2xl font-bold text-brand-primary">{siteConfig.ein}</p>
-              </div>
+      <Section variant="paper" padding="lg" className="pt-0 md:pt-0">
+        <Reveal>
+          <CertificatePanel title={forGrantWritersContent.taxExempt.title} headingLevel={2}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-lg leading-relaxed text-text-secondary">{forGrantWritersContent.taxExempt.body}</p>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-text-muted">
+                Employer Identification Number (EIN)
+              </p>
+              <p className="mt-1 font-heading text-4xl font-semibold text-brand-gold-dark">{siteConfig.ein}</p>
             </div>
-          </div>
-        </FadeIn>
+          </CertificatePanel>
+        </Reveal>
       </Section>
 
-      <Section variant="art-cream" padding="xl">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-4">
-              {forGrantWritersContent.contact.title}
-            </h2>
-            <p className="text-base sm:text-lg text-text-secondary mb-8">{forGrantWritersContent.contact.subtitle}</p>
-
-            <div className="flex justify-center">
-              <Button href="/donate" variant="primary" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-                Donate
-              </Button>
-            </div>
-          </div>
-        </FadeIn>
-      </Section>
-
-      <Section variant="art-cream" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-text-muted text-sm md:text-base">{forGrantWritersContent.footnote}</p>
-          </div>
-        </FadeIn>
+      <Section variant="sanctuary" glow="right" padding="xl">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h2 className="font-heading text-4xl font-semibold text-white md:text-5xl">
+            {forGrantWritersContent.contact.title}
+          </h2>
+          <p className="mb-8 mt-4 text-lg text-white/90">{forGrantWritersContent.contact.subtitle}</p>
+          <Button href="/donate" variant="gold" size="lg" icon={<HeartIcon className="h-5 w-5" />}>
+            Donate
+          </Button>
+          <p className="mx-auto mt-10 max-w-2xl border-t border-brand-gold-light/25 pt-6 text-sm text-white/75 md:text-base">
+            {forGrantWritersContent.footnote}
+          </p>
+        </Reveal>
       </Section>
     </>
   );
