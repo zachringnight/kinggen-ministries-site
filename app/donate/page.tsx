@@ -5,10 +5,14 @@ import {
   Button,
   HeartIcon,
   CheckCircleIcon,
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
   InnerPageHero,
+  Reveal,
+  stagger,
+  Eyebrow,
+  GlassPanel,
+  PaperPanel,
+  BentoGrid,
+  BentoItem,
 } from "../components";
 
 const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
@@ -20,6 +24,8 @@ const currentCommunityImpactPoints = [
 ];
 
 export default function DonatePage() {
+  const impactPoints = referralsOpen ? donateContent.impact.points : currentCommunityImpactPoints;
+
   return (
     <>
       <InnerPageHero
@@ -35,74 +41,86 @@ export default function DonatePage() {
       >
         <Button
           href={siteConfig.paypalUrl}
-          variant="white"
+          variant="gold"
           size="lg"
-          icon={<HeartIcon className="w-5 h-5" />}
-          className="shadow-xl shadow-black/20"
+          icon={<HeartIcon className="h-5 w-5" />}
+          className="shadow-[0_0_40px_rgba(196,151,59,0.45)]"
         >
           Donate via PayPal
         </Button>
       </InnerPageHero>
 
-      <Section variant="cross-light" padding="xl">
-        <FadeIn>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-text-primary mb-4 text-center">
+      <Section variant="paper" padding="xl">
+        <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+          <Eyebrow align="center">Your impact</Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-text-primary text-balance md:text-5xl">
             {donateContent.impact.title}
           </h2>
-          <p className="text-base sm:text-lg text-text-secondary mb-8 md:mb-12 text-center max-w-2xl mx-auto">
+          <p className="mt-4 text-lg leading-relaxed text-text-secondary">
             {referralsOpen
               ? donateContent.impact.subtitle
               : "Your donation supports Gospel-centered counseling and the resources needed to care for the women KingGen serves."}
           </p>
-        </FadeIn>
+        </Reveal>
 
-        <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-          {(referralsOpen ? donateContent.impact.points : currentCommunityImpactPoints).map((point, i) => (
-            <StaggerItem key={i}>
-              <div className="brand-panel flex items-start gap-3 p-4">
-                <CheckCircleIcon className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
-                <p className="text-text-secondary">{point}</p>
-              </div>
-            </StaggerItem>
+        <BentoGrid className="mx-auto max-w-5xl">
+          {impactPoints.map((point, i) => (
+            <BentoItem key={point} span="wide">
+              <Reveal delay={stagger(i)} className="h-full">
+                {i === 0 ? (
+                  <div className="surface-sanctuary relative isolate flex h-full items-start gap-4 overflow-hidden rounded-[1.75rem] p-7 shadow-[0_30px_60px_-30px_rgba(18,30,18,0.55)] md:p-8">
+                    <div aria-hidden="true" className="gold-glow -right-1/3 -top-full -z-10" />
+                    <CheckCircleIcon className="mt-1 h-6 w-6 shrink-0 text-brand-gold-light" />
+                    <p className="font-heading text-2xl leading-snug text-white">{point}</p>
+                  </div>
+                ) : (
+                  <PaperPanel className="flex h-full items-start gap-4 p-7 md:p-8">
+                    <CheckCircleIcon className="mt-1 h-6 w-6 shrink-0 text-brand-gold-dark" />
+                    <p className="font-heading text-2xl leading-snug text-text-primary">{point}</p>
+                  </PaperPanel>
+                )}
+              </Reveal>
+            </BentoItem>
           ))}
-        </StaggerContainer>
+        </BentoGrid>
       </Section>
 
-      <Section variant="cross-green" padding="xl">
-        <FadeIn>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-8 md:mb-12 text-center">
+      <Section variant="sanctuary" glow="left" padding="xl">
+        <Reveal className="mb-10 text-center md:mb-12">
+          <Eyebrow tone="gold-light" align="center">
+            Give
+          </Eyebrow>
+          <h2 className="mt-5 font-heading text-4xl font-semibold text-white md:text-5xl">
             {donateContent.waysToGive.title}
           </h2>
-        </FadeIn>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
-          <FadeIn delay={0.1}>
-            <div className="brand-panel-dark rounded-2xl p-6 md:p-8 h-full flex flex-col">
-              <h3 className="text-xl md:text-2xl font-bold font-heading text-white mb-3">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          <Reveal delay={stagger(1)} className="h-full">
+            <GlassPanel className="flex h-full flex-col p-7 md:p-9">
+              <h3 className="font-heading text-3xl font-semibold text-white">
                 {donateContent.waysToGive.online.title}
               </h3>
-              <p className="text-white/95 mb-6 flex-grow">{donateContent.waysToGive.online.body}</p>
+              <p className="mb-6 mt-3 flex-grow text-white/90">{donateContent.waysToGive.online.body}</p>
               <Button
                 href={siteConfig.paypalUrl}
                 variant="white"
                 size="lg"
                 fullWidth
-                icon={<HeartIcon className="w-5 h-5" />}
+                icon={<HeartIcon className="h-5 w-5" />}
               >
                 Donate via PayPal
               </Button>
-            </div>
-          </FadeIn>
+            </GlassPanel>
+          </Reveal>
 
-          <FadeIn delay={0.2}>
-            <div className="brand-panel-dark rounded-2xl p-6 md:p-8 h-full flex flex-col">
-              <h3 className="text-xl md:text-2xl font-bold font-heading text-white mb-3">
-                {donateContent.waysToGive.mail.title}
-              </h3>
-              <p className="text-white/95 mb-4">{donateContent.waysToGive.mail.body}</p>
-              <div className="bg-white/12 rounded-xl p-4 border border-white/20">
-                <p className="text-white font-semibold">KingGen Ministries</p>
-                <address className="text-white/95 not-italic text-sm leading-relaxed mt-2">
+          <Reveal delay={stagger(2)} className="h-full">
+            <GlassPanel className="flex h-full flex-col p-7 md:p-9">
+              <h3 className="font-heading text-3xl font-semibold text-white">{donateContent.waysToGive.mail.title}</h3>
+              <p className="mb-4 mt-3 text-white/90">{donateContent.waysToGive.mail.body}</p>
+              <div className="rounded-2xl border border-brand-gold-light/30 bg-white/[0.06] p-5">
+                <p className="font-semibold text-white">KingGen Ministries</p>
+                <address className="mt-2 text-sm not-italic leading-relaxed text-white/90">
                   {siteConfig.address.line2}
                   <br />
                   {siteConfig.address.line3}
@@ -110,45 +128,42 @@ export default function DonatePage() {
                   {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}
                 </address>
               </div>
-            </div>
-          </FadeIn>
+            </GlassPanel>
+          </Reveal>
         </div>
       </Section>
 
-      <Section variant="art-cream" padding="lg">
-        <FadeIn>
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="brand-panel p-6 md:p-8">
-              <h3 className="text-lg md:text-xl font-bold font-heading text-text-primary mb-3">
-                {donateContent.taxInfo.title}
-              </h3>
-              <p className="text-text-secondary mb-4">
-                KingGen Ministries is a <strong>501(c)(3)</strong> nonprofit organization.{" "}
-                {donateContent.taxInfo.body.replace(
-                  /^KingGen Ministries is a 501\(c\)\(3\) nonprofit organization\.\s*/,
-                  "",
-                )}
-              </p>
-              <p className="text-lg font-semibold text-brand-primary">EIN: {siteConfig.ein}</p>
-            </div>
-          </div>
-        </FadeIn>
+      <Section variant="paper" padding="lg">
+        <Reveal>
+          <PaperPanel accent="corner" className="mx-auto max-w-3xl p-8 text-center md:p-10">
+            <h2 className="font-heading text-3xl font-semibold text-text-primary">{donateContent.taxInfo.title}</h2>
+            <p className="mt-4 leading-relaxed text-text-secondary">
+              KingGen Ministries is a <strong>501(c)(3)</strong> nonprofit organization.{" "}
+              {donateContent.taxInfo.body.replace(
+                /^KingGen Ministries is a 501\(c\)\(3\) nonprofit organization\.\s*/,
+                "",
+              )}
+            </p>
+            <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-text-muted">EIN</p>
+            <p className="mt-1 font-heading text-4xl font-semibold text-brand-gold-dark">{siteConfig.ein}</p>
+          </PaperPanel>
+        </Reveal>
       </Section>
 
-      <Section variant="cross-green" padding="xl">
-        <FadeIn>
-          <div className="max-w-2xl mx-auto text-center brand-panel-dark rounded-3xl p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-bold font-heading text-white mb-4">{donateContent.cta.title}</h2>
-            <p className="text-white/95 mb-8">
+      <Section variant="sanctuary" glow="right" padding="xl">
+        <Reveal>
+          <GlassPanel className="mx-auto max-w-2xl p-8 text-center md:p-12">
+            <h2 className="font-heading text-4xl font-semibold text-white">{donateContent.cta.title}</h2>
+            <p className="mb-8 mt-4 text-lg text-white/90">
               {referralsOpen
                 ? donateContent.cta.subtitle
                 : "Your support helps sustain care for women referred through participating churches and ministries."}
             </p>
-            <Button href={siteConfig.paypalUrl} variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
+            <Button href={siteConfig.paypalUrl} variant="gold" size="lg" icon={<HeartIcon className="h-5 w-5" />}>
               Donate now
             </Button>
-          </div>
-        </FadeIn>
+          </GlassPanel>
+        </Reveal>
       </Section>
     </>
   );
