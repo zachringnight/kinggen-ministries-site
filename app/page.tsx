@@ -43,22 +43,18 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-brand-primary/54 via-brand-primary/66 to-brand-primary/80" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(123,163,144,0.12)_0%,transparent_62%)] pointer-events-none" />
 
-        <h1 className="sr-only">KingGen Ministries</h1>
-
         <div className="relative z-10 container mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
           <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
             <div className="mb-2 sm:mb-3 flex justify-center">
               <BrandLockup theme="dark" size="lg" className="mx-auto max-w-[150px] sm:max-w-[230px] md:max-w-[330px]" />
             </div>
 
-            <p className="text-[11px] sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.12em] text-brand-gold-light font-semibold mb-2 sm:mb-3">
               {homeContent.hero.eyebrow}
             </p>
-            <p className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
-              {referralsOpen
-                ? homeContent.hero.headline
-                : "Free Gospel-centered counseling for women in the Venture Church community."}
-            </p>
+            <h1 className="text-[clamp(1.85rem,6vw,4rem)] font-bold font-heading text-white leading-[1.08] text-balance max-w-4xl">
+              {referralsOpen ? homeContent.hero.headline : "Free Gospel-centered counseling for women."}
+            </h1>
             <p className="text-sm sm:text-base md:text-lg text-white/95 mt-3 sm:mt-4 max-w-3xl leading-relaxed text-balance">
               {referralsOpen ? homeContent.hero.subheadline : siteConfig.serviceAvailability.notice}
             </p>
@@ -105,15 +101,9 @@ export default function Home() {
       <Section variant="art-cream" padding="lg">
         <FadeIn>
           <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <SectionHeader
-              title={homeContent.about.title}
-              subtitle={
-                referralsOpen ? homeContent.about.subtitle : siteConfig.serviceAvailability.currentCommunityDescription
-              }
-              className="mb-8"
-            />
+            <SectionHeader title={homeContent.about.title} subtitle={homeContent.about.subtitle} className="mb-8" />
             <Button href="/about" variant="primary" icon={<ArrowRightIcon className="w-5 h-5" />} iconPosition="right">
-              Learn More
+              Read our story
             </Button>
           </div>
         </FadeIn>
@@ -126,7 +116,7 @@ export default function Home() {
             subtitle={
               referralsOpen
                 ? homeContent.services.subtitle
-                : "Gospel-centered clinical pastoral counseling for women in the Venture Church community."
+                : "Gospel-centered clinical pastoral counseling for women referred through participating churches and ministries."
             }
           />
         </FadeIn>
@@ -156,7 +146,7 @@ export default function Home() {
               icon={<ArrowRightIcon className="w-5 h-5" />}
               iconPosition="right"
             >
-              View All Services
+              View all services
             </Button>
           </div>
         </FadeIn>
@@ -169,7 +159,7 @@ export default function Home() {
             subtitle={
               referralsOpen
                 ? homeContent.impact.subtitle
-                : "Sustaining compassionate, Gospel-centered care in the community KingGen currently serves."
+                : "Sustaining compassionate, Gospel-centered care for the women KingGen serves."
             }
             light
           />
@@ -249,7 +239,7 @@ export default function Home() {
                 icon={<ArrowRightIcon className="w-5 h-5" />}
                 iconPosition="right"
               >
-                Learn More
+                See speaking topics
               </Button>
             </div>
           </FadeIn>
@@ -260,22 +250,22 @@ export default function Home() {
         <FadeIn>
           <div className="max-w-3xl mx-auto text-center brand-panel-dark rounded-3xl p-8 md:p-10 shadow-[0_28px_64px_-28px_rgba(0,0,0,0.65)]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-white mb-4">
-              {referralsOpen ? homeContent.commitment.title : "Help sustain care in the Venture Church community"}
+              {referralsOpen ? homeContent.commitment.title : "Help sustain care for women in need"}
             </h2>
             <p className="text-base sm:text-lg text-white/95 mb-4 leading-relaxed">
               {referralsOpen
                 ? homeContent.commitment.body1
-                : "Your tax-deductible gift helps KingGen Ministries provide no-cost, Gospel-centered counseling to women in the Venture Church community."}
+                : "Your tax-deductible gift helps KingGen Ministries provide no-cost, Gospel-centered counseling to women referred through participating churches and ministries."}
             </p>
             <p className="text-white/95 mb-6">
               <strong>EIN:</strong> {siteConfig.ein}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button href="/donate" variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-                Donate Now
+                Donate now
               </Button>
               <Button href="/for-grant-writers" variant="outline-white" size="lg">
-                Grant Information
+                Grant information
               </Button>
             </div>
           </div>

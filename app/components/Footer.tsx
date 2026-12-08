@@ -56,9 +56,13 @@ export default function Footer() {
 
             <div className="lg:justify-self-end">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white mb-3">Explore</p>
-              <nav className="flex flex-col gap-y-2 text-sm">
+              <nav className="flex flex-col text-sm">
                 {mainLinks.map((item) => (
-                  <Link key={item.href} href={item.href} className="text-white/95 hover:text-white transition-colors">
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center text-white/95 hover:text-white transition-colors"
+                  >
                     {item.label}
                   </Link>
                 ))}
@@ -70,7 +74,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-11 rounded-full bg-white/12 flex items-center gap-2 px-4 text-white hover:bg-white/22 transition-colors font-semibold"
-                  aria-label="Follow KingGen Ministries on Instagram"
+                  aria-label="@kinggenministries on Instagram (opens in a new tab)"
                 >
                   <InstagramIcon className="w-4 h-4" />
                   <span className="text-sm">@kinggenministries</span>
@@ -79,8 +83,8 @@ export default function Footer() {
                   href={siteConfig.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/12 flex items-center justify-center text-white hover:bg-white/22 transition-colors"
-                  aria-label="Facebook"
+                  className="w-11 h-11 rounded-full bg-white/12 flex items-center justify-center text-white hover:bg-white/22 transition-colors"
+                  aria-label="KingGen Ministries on Facebook (opens in a new tab)"
                 >
                   <FacebookIcon className="w-4 h-4" />
                 </a>
@@ -89,7 +93,7 @@ export default function Footer() {
                   variant="white"
                   size="sm"
                   icon={<HeartIcon className="w-4 h-4" />}
-                  className="ml-2"
+                  className="ml-2 min-h-11"
                 >
                   Donate
                 </Button>
@@ -107,10 +111,10 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link href="/privacy" className="hover:text-white transition-colors">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                 Privacy
               </Link>
-              <Link href="/disclaimer" className="hover:text-white transition-colors">
+              <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                 Disclaimer
               </Link>
             </div>

@@ -134,13 +134,24 @@ interface ImpactCounterSectionProps {
   className?: string;
 }
 
+// Static class names so Tailwind can see them: the desktop row has one column per stat.
+const desktopColumns: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+};
+
 export function ImpactCounterSection({ stats, className = "" }: ImpactCounterSectionProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px", amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div ref={ref} className={`grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 ${className}`}>
+    <div
+      ref={ref}
+      className={`grid grid-cols-2 ${desktopColumns[stats.length] ?? "md:grid-cols-4"} gap-6 md:gap-8 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1 ${className}`}
+    >
       {stats.map((stat, index) => (
         <motion.div
           key={index}

@@ -6,15 +6,15 @@ export const forGrantWritersContent: ForGrantWritersContent = {
     subtitle: "Organizational details and mission context to support partnership opportunities.",
   },
   overview: {
-    title: "Organization Overview",
+    title: "Organization overview",
     subtitle:
       "KingGen Ministries is a 501(c)(3) nonprofit organization providing free clinical pastoral counseling for women in need.",
   },
   missionStatement: {
-    title: "Mission Statement",
+    title: "Mission statement",
     quote:
       "KingGen Ministries exists so women can access counseling even when cost is a barrier. We provide Gospel-centered, compassionate care for women facing anxiety, grief, trauma, relationship pain, and life transitions.",
-    coreActivitiesTitle: "Core Activities",
+    coreActivitiesTitle: "Core activities",
     points: [
       "Provide Gospel-centered clinical pastoral counseling for women",
       "Remove cost barriers so women in need can access care",
@@ -24,7 +24,7 @@ export const forGrantWritersContent: ForGrantWritersContent = {
     ],
   },
   fundingAreas: {
-    title: "Funding Areas",
+    title: "Funding areas",
     items: [
       { area: "Counseling Services", description: "Direct support for counseling sessions and client care" },
       { area: "Operations", description: "Administrative costs, communications, and outreach" },
@@ -33,14 +33,13 @@ export const forGrantWritersContent: ForGrantWritersContent = {
     ],
   },
   taxExempt: {
-    title: "Tax-Exempt Status",
+    title: "Tax-exempt status",
     body: "KingGen Ministries is recognized by the IRS as a 501(c)(3) tax-exempt organization. Donations are tax-deductible to the extent allowed by law.",
   },
   contact: {
     title: "Support our grant-funded work",
-    subtitle:
-      "Additional documentation, financial statements, and partnership details are available upon request. Your gift helps sustain the free counseling these grants make possible.",
+    subtitle: "Your gift helps sustain the free counseling these grants make possible.",
   },
   footnote:
-    "Additional documentation including IRS determination letters, financial reports, and organizational bylaws are available upon request for verified grant writers and foundation representatives.",
+    "IRS determination letters, financial statements, organizational bylaws, and partnership details are available on request for verified grant writers and foundation representatives.",
 };

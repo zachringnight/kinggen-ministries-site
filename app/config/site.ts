@@ -1,13 +1,17 @@
 const DEFAULT_SITE_URL = "https://kinggenministries.org";
 
 const acceptingExternalReferrals = false;
-const availabilityNotice = "Currently only serving the community of Venture Church in Keller, TX.";
-const ventureMemberGuidance =
-  "If you are part of the Venture Church community and would like counseling support, please connect with the church care team for next steps.";
-const currentCommunityDescription =
-  "KingGen Ministries currently provides no-cost, Gospel-centered counseling for women in the Venture Church community through a licensed clinical pastoral counselor.";
-const outsideCommunityGuidance =
-  "If you are outside the Venture Church community, KingGen Ministries is unable to offer counseling services at this time.";
+const availabilityNotice =
+  "Services are available by referral through participating dioceses, churches, pastors, and ministry organizations.";
+const referralPolicy = {
+  title: "Services & Referrals",
+  paragraphs: [
+    "Our services are available to individuals referred through participating dioceses, churches, pastors, and ministry organizations.",
+    "To ensure individuals receive appropriate support and are connected with the resources available to them, all appointments are arranged through an established referral process. Individuals seeking services must first be referred by their pastor, church leadership, or an affiliated ministry.",
+  ],
+  noteLabel: "Please Note:",
+  note: "We are unable to accept unsolicited requests for appointments or direct self-referrals. If you are interested in receiving services, please speak with your pastor or ministry representative about initiating a referral on your behalf.",
+};
 const instagramProfile = "https://www.instagram.com/kinggenministries/";
 
 export function normalizeSiteUrl(rawUrl: string | undefined): string {
@@ -44,13 +48,7 @@ export const siteConfig = {
   serviceAvailability: {
     acceptingExternalReferrals,
     notice: availabilityNotice,
-    memberGuidance: ventureMemberGuidance,
-    memberNextStep: {
-      label: "Contact Venture Church",
-      href: "https://venturechurch.net/contact/",
-    },
-    currentCommunityDescription,
-    outsideCommunityGuidance,
+    referralPolicy,
   },
   address: {
     line1: "KingGen Ministries",

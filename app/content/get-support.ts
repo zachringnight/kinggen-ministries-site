@@ -6,7 +6,7 @@ export const getSupportContent: GetSupportContent = {
     subtitle: "Helpful guidance for women and those supporting a referral.",
   },
   intro:
-    "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
+    "At KingGen Ministries, we believe everyone should have access to counseling. As a 501(c)⁠(3), we offer Gospel-centered counseling for women in need by a licensed clinical pastoral counselor.",
   whatToExpect: {
     title: "What to expect",
     subtitle:
@@ -16,12 +16,12 @@ export const getSupportContent: GetSupportContent = {
     title: "You don't have to have the perfect words",
     subtitle: "Women are referred for many reasons, including:",
     items: [
-      "anxiety, stress, or burnout",
-      "grief and loss",
-      "relationship pain or family conflict",
-      "trauma and life transitions",
-      "spiritual discouragement",
-      "boundaries, identity, and rebuilding confidence",
+      "Anxiety, stress, or burnout",
+      "Grief and loss",
+      "Relationship pain or family conflict",
+      "Trauma and life transitions",
+      "Spiritual discouragement",
+      "Boundaries, identity, and rebuilding confidence",
     ],
   },
   howItWorks: {
@@ -51,7 +51,7 @@ export const getSupportContent: GetSupportContent = {
     note: "Please keep your first message brief. We can gather details after we connect.",
   },
   crisis: {
-    title: "In Crisis?",
+    title: "In crisis?",
     body: "If you or someone you know is experiencing a mental health crisis, please reach out for immediate help. You are not alone, and support is available.",
     prayerNote: "We are praying for you.",
     actions: [

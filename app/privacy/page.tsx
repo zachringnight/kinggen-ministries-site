@@ -20,14 +20,13 @@ export default function PrivacyPage() {
             <p className="text-lg text-text-secondary leading-relaxed mb-6">{privacyContent.intro}</p>
 
             <ul className="space-y-4 list-none p-0">
-              <li className="flex items-start gap-3 text-text-secondary">
-                <span className="text-brand-primary font-bold">•</span>
-                <span>{privacyContent.points[0]}</span>
-              </li>
-              <li className="flex items-start gap-3 text-text-secondary">
-                <span className="text-brand-primary font-bold">•</span>
-                <span>{privacyContent.points[1]}</span>
-              </li>
+              {/* The last point is the emergency notice, rendered below with emphasis. */}
+              {privacyContent.points.slice(0, -1).map((point) => (
+                <li key={point} className="flex items-start gap-3 text-text-secondary">
+                  <span className="text-brand-primary font-bold">•</span>
+                  <span>{point}</span>
+                </li>
+              ))}
               <li className="flex items-start gap-3 text-text-secondary">
                 <span className="text-brand-primary font-bold">•</span>
                 <span>

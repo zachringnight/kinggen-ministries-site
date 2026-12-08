@@ -108,15 +108,19 @@ describe("public mobile UI", () => {
 });
 
 describe("closed service availability", () => {
-  it("puts the current Venture action before the outside-community note", () => {
+  it("shows the Services & Referrals policy with the self-referral note last", () => {
     render(<ServiceAvailabilityCard showClientInformation />);
 
-    const contact = screen.getByRole("link", { name: "Contact Venture Church" });
+    expect(screen.getByRole("heading", { name: "Services & Referrals" })).toBeTruthy();
+    const intro = screen.getByText(
+      /referred through participating dioceses, churches, pastors, and ministry organizations/i,
+    );
+    const note = screen.getByText(/unable to accept unsolicited requests for appointments or direct self-referrals/i);
     const clientInformation = screen.getByRole("link", { name: "Client Information" });
-    const outsideNote = screen.getByText(/outside the Venture Church community/i);
 
-    expect(contact.getAttribute("href")).toBe("https://venturechurch.net/contact/");
+    expect(screen.getByText("Please Note:")).toBeTruthy();
     expect(clientInformation.getAttribute("href")).toBe("/get-support");
-    expect(contact.compareDocumentPosition(outsideNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText(/Venture Church/i)).toBeNull();
+    expect(intro.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

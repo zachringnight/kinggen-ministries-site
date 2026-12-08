@@ -13,7 +13,7 @@ import {
 
 const referralsOpen = siteConfig.serviceAvailability.acceptingExternalReferrals;
 const currentCommunityImpactPoints = [
-  "Provides no-cost counseling for women in the Venture Church community",
+  "Provides no-cost counseling for women referred through participating churches and ministries",
   "Supports confidential client care and essential operating costs",
   "Funds training and ministry resources",
   "Helps sustain the care KingGen Ministries provides today",
@@ -27,7 +27,7 @@ export default function DonatePage() {
         subtitle={
           referralsOpen
             ? donateContent.hero.subtitle
-            : "Every gift helps sustain no-cost counseling for women in the Venture Church community."
+            : "Every gift helps sustain no-cost counseling for women referred through participating churches and ministries."
         }
         background="inner"
         ariaLabel="Help Keep Counseling Free"
@@ -52,7 +52,7 @@ export default function DonatePage() {
           <p className="text-base sm:text-lg text-text-secondary mb-8 md:mb-12 text-center max-w-2xl mx-auto">
             {referralsOpen
               ? donateContent.impact.subtitle
-              : "Your donation supports Gospel-centered counseling and the resources needed to care for the community KingGen currently serves."}
+              : "Your donation supports Gospel-centered counseling and the resources needed to care for the women KingGen serves."}
           </p>
         </FadeIn>
 
@@ -142,10 +142,10 @@ export default function DonatePage() {
             <p className="text-white/95 mb-8">
               {referralsOpen
                 ? donateContent.cta.subtitle
-                : "Your support helps sustain care for women in the Venture Church community."}
+                : "Your support helps sustain care for women referred through participating churches and ministries."}
             </p>
             <Button href={siteConfig.paypalUrl} variant="white" size="lg" icon={<HeartIcon className="w-5 h-5" />}>
-              Donate Now
+              Donate now
             </Button>
           </div>
         </FadeIn>

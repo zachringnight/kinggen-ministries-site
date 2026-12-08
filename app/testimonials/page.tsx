@@ -36,7 +36,7 @@ export default function TestimonialsPage() {
           subtitle="An update from KingGen Ministries"
           background="inner"
           ariaLabel="Service Availability"
-          eyebrow="Current Community"
+          eyebrow="Referral-Based Care"
         />
 
         <Section variant="art-cream" padding="xl">
