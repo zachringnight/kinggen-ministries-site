@@ -66,6 +66,10 @@ describe("global styles", () => {
     expect(css).not.toContain(".btn-gold-sweep");
   });
 
+  it("switches from the swipe row to the card fan at tablet width", () => {
+    expect(css).toMatch(/@media \(min-width: 40rem\)\s*\{\s*\[data-card-stack\]\s*\{[^}]*grid-template-columns: 1fr/);
+  });
+
   it("in-page anchors clear the sticky header", () => {
     expect(css).toMatch(/scroll-padding-top:\s*calc\(var\(--header-h\)/);
   });
