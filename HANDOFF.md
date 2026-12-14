@@ -1,5 +1,13 @@
 # KingGen website handoff
 
+## December 14, 2026 local runtime rehearsal
+
+Branch `codex/stack-dec14-kg` starts at `d13fbad899bd` on the cached `Claude/main`. The app, local version selector and CI target Node 24.x. The route check owns the production build and starts the local Next server on loopback. CI no longer builds twice. A run with no tests fails. Use the existing locked dependencies. Node typings still describe the older API floor.
+
+Verified with Node 24.20.0 on macOS using the matching local dependency tree. Lint, types, 92 tests, the production build and four route checks passed. Chromium also passed at 375 and 1280 pixels on ten public routes with no overflow or page errors. The hidden forms route returned 404. No outside requests or form submissions were needed.
+
+Local only. Hosted Actions runner compatibility, a clean install and the Vercel build runtime still need release verification. No production settings changed. For a rollback keep the last working deployment and revert the branch changes together before a fresh release.
+
 ## December 7, 2026 design update
 
 The homepage uses the ministry’s original stacked logo on a cream panel. The complete stone mark now fits inside the shared navigation and inner-page headers. The public page backgrounds use the existing green and cream palette. The [desktop Figma reference](https://www.figma.com/design/VpcheeHZyIBEpQ89QL9YnU/?node-id=12-2) shows a three-card Instagram fan. The website keeps the center card in front and the two side cards angled. Hover or keyboard focus brings a card forward. Phones keep the swipe row. Page changes, scroll sections, buttons and impact figures now render without decorative entrance or count-up effects.

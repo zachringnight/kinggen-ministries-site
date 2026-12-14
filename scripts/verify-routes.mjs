@@ -2,6 +2,7 @@
 
 import { spawn } from "node:child_process";
 import net from "node:net";
+import { createRequire } from "node:module";
 import process from "node:process";
 
 // /forms is intentionally 404 right now (hidden from the live site in PR #76);
@@ -28,7 +29,7 @@ function pickFreePort() {
     const server = net.createServer();
     server.unref();
     server.on("error", reject);
-    server.listen(0, () => {
+    server.listen(0, "127.0.0.1", () => {
       const address = server.address();
       if (!address || typeof address === "string") {
         reject(new Error("Unable to resolve a free local port."));
@@ -114,9 +115,9 @@ async function main() {
   let childExited = false;
 
   if (!isExternal) {
-    const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+    const next = createRequire(import.meta.url).resolve("next/dist/bin/next");
     const port = baseUrl.split(":").at(-1);
-    child = spawn(npmCmd, ["run", "start", "--", "--port", String(port)], {
+    child = spawn(process.execPath, [next, "start", "--hostname", "127.0.0.1", "--port", String(port)], {
       env: process.env,
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -130,11 +131,10 @@ async function main() {
     child.on("exit", () => {
       childExited = true;
     });
-
-    await waitForServer(baseUrl, START_TIMEOUT_MS, () => childLogs);
   }
 
   try {
+    if (child) await waitForServer(baseUrl, START_TIMEOUT_MS, () => childLogs);
     console.log(`Verifying routes against ${baseUrl}`);
     await verifyAll(baseUrl);
     console.log("Route smoke verification passed.");

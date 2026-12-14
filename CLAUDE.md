@@ -6,7 +6,8 @@ A professional nonprofit website for KingGen Ministries, a 501(c)(3) organizatio
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.1 with App Router
+- **Runtime**: Node.js 24.x, npm and the committed lockfile
+- **Framework**: Next.js 16 App Router
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS 4
 - **Testing**: Vitest + React Testing Library

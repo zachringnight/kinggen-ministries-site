@@ -15,7 +15,7 @@ A professional nonprofit website for KingGen Ministries, a 501(c)(3) organizatio
 
 ### Prerequisites
 
-- Node.js 20.19.0 or higher (see `.nvmrc`)
+- Node.js 24.x (use `nvm use` to follow `.nvmrc` and the latest supported 24.x patch)
 - npm 10.0.0 or higher
 
 ### Installation
