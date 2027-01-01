@@ -576,6 +576,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (!authed) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show the loading state as soon as the page changes
     void loadContent(activePage);
   }, [authed, activePage]);
 
