@@ -33,17 +33,24 @@ Apply these in Vercel project settings:
   `kinggen-ministries-site.vercel.app` to the production domain at request
   time.
 
+## Build Checks
+
+The build command in `vercel.json` is `npm run check && npm run build`. It runs
+ESLint and the test suite, then the production build with type checking. A
+failure stops the release and the current version stays live.
+
+The production build starts when a pull request is merged into `Claude/main`.
+Run the checks below before opening one.
+
 ## Verification Checklist
 
-Run after every production push:
+Run before opening a pull request:
 
-1. `npm run lint`
+1. `npm run check`
 2. `npm run type-check`
-3. `npm run test:run`
-4. `npm run build`
-5. `npm run verify:routes`
+3. `npm run verify:routes` (this also creates the production build)
 
-Then verify live URLs:
+After the merge, confirm the Vercel deployment finished, then verify live URLs:
 
 1. `GET https://kinggenministries.org/` returns `200`.
 2. `GET https://kinggenministries.org/services` returns `200`.
