@@ -4,7 +4,7 @@ A professional nonprofit website for KingGen Ministries, a 501(c)(3) organizatio
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.1 with App Router
+- **Framework**: Next.js 16.5 with App Router
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS 4
 - **Animations**: Framer Motion
@@ -98,16 +98,16 @@ Update `app/config/site.ts` with your organization's information:
 - Large source artwork files used for editing are stored under `/assets/brand-source` and are not served at runtime.
 - If source PNGs are updated, regenerate public WebP assets with `npm run optimize-brand-images`.
 
-## CI/CD
+## Checks
 
-This project uses GitHub Actions for continuous integration:
+Run these before opening a pull request:
 
-- **Linting**: ESLint runs on every push and pull request
-- **Type Checking**: TypeScript type checking ensures type safety
-- **Testing**: Vitest runs the test suite
-- **Building**: Production build is created and validated
+```bash
+npm run check          # ESLint and the test suite
+npm run verify:routes  # Production build with type checking, then a local route check
+```
 
-See `.github/workflows/ci.yml` for the complete workflow.
+Merging to `Claude/main` starts the Vercel production build. That build runs `npm run check` first, then type checking as part of `next build`. A failure stops the release and the current version stays live. Run these checks before opening a pull request.
 
 ### Add Favicon
 

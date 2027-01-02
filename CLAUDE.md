@@ -40,7 +40,10 @@ npm run dev      # Start development server
 npm run build    # Production build
 npm run test     # Run tests
 npm run lint     # Run ESLint
+npm run check    # Run ESLint and the tests once
 ```
+
+Run `npm run check` before opening a pull request. Vercel runs it again at the start of the production build. See `DEPLOYMENT.md`.
 
 ## Coding Conventions
 

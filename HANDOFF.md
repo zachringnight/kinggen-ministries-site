@@ -1,5 +1,11 @@
 # KingGen website handoff
 
+## January 1, 2027 build checks
+
+The Vercel build command is now `npm run check && npm run build`, set in `vercel.json`. Lint and tests run first and a failure keeps the current version live. A Vercel build sets `NODE_ENV` to `production` and adds the project settings, so `test:run` sets `NODE_ENV=test` and `vitest.config.ts` blanks the settings. Keep both or the tests behave differently there.
+
+Verified on Node 24 with a clean install of only the files Vercel receives. After the merge, confirm the deployment finished and the live pages respond. To go back, revert the merge through the same branch workflow.
+
 ## December 14, 2026 local runtime rehearsal
 
 Branch `codex/stack-dec14-kg` starts at `d13fbad899bd` on the cached `Claude/main`. The app, local version selector and CI target Node 24.x. The route check owns the production build and starts the local Next server on loopback. CI no longer builds twice. A run with no tests fails. Use the existing locked dependencies. Node typings still describe the older API floor.
